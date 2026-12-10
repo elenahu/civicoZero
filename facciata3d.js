@@ -1,0 +1,86 @@
+/* Home: facciata del Macao come nuvola di punti con leggero effetto di profondita'.
+   Muovi il mouse (o trascina / inclina il telefono) per guardare di lato, di pochissimo. */
+(function(){
+const home=document.getElementById('home'),img=document.getElementById('homeImg');
+if(!home)return;
+const cv=document.createElement('canvas');cv.id='homeGL';
+cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s';
+home.insertBefore(cv,img.nextSibling);
+const gl=cv.getContext('webgl',{antialias:false,alpha:false});
+if(!gl)return;img.style.display='none';                       // senza WebGL resta l'immagine
+// Vista dalla strada: la facciata intera, vista da lontano, come in Blender.
+const MAXYAW=0.07, MAXPITCH=0.025;    // rotazione col mouse (radianti)
+const PAN=1.3;                       // metri di spostamento laterale col mouse
+const DIST=5.8;                      // distanza dalla facciata in metri
+const PITCH0=0.0;const ZOFF=0;const EYE=1.6;                       // altezza degli occhi in metri
+const FOV=40;                        // gradi (verticale)
+const PT=0.011;                      // dimensione dei punti in metri
+const FRAC=0.45;                     // quota dei punti della facciata disegnata
+const F=1/Math.tan(FOV*Math.PI/360);
+const vs=`attribute vec3 p;attribute vec3 c;uniform vec3 ctr;uniform vec2 yp;uniform float asp;uniform float D,sz;uniform float scl;varying vec3 v;
+void main(){vec3 q=p-ctr+vec3(0.0,D,0.0);float cy=cos(yp.x),sy=sin(yp.x),cp=cos(yp.y),sp=sin(yp.y);
+ vec3 r=vec3(q.x*cy+q.y*sy,-q.x*sy+q.y*cy,q.z);        // rotazione intorno a z (yaw)
+ r=vec3(r.x,r.y*cp-r.z*sp,r.y*sp+r.z*cp);               // pitch intorno a x
+ float Z=r.y;gl_Position=vec4(r.x*${F.toFixed(4)}/asp,r.z*${F.toFixed(4)},(Z-1.2),Z);
+ gl_PointSize=clamp(sz*scl/Z,1.3,40.0);v=c;}`;
+const fs=`precision mediump float;varying vec3 v;void main(){if(length(gl_PointCoord-0.5)>0.5)discard;gl_FragColor=vec4(v,1.0);}`;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
+let pr;try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw gl.getProgramInfoLog(pr);}catch(e){console.warn('facciata3d',e);return}
+gl.useProgram(pr);
+const L=n=>gl.getUniformLocation(pr,n);
+let N=0,M=0,ctr=[0,0,0],ready=false;
+Promise.all([fetch('data/facciata.json').then(r=>r.json()),fetch('data/facciata.bin').then(r=>r.arrayBuffer())]).then(([m,buf])=>{
+  N=m.count;const q=new Int16Array(buf,0,N*3),col=new Uint8Array(buf,N*6,N*3);
+  const mn=m.min,mx=m.max;const fp=[],fc=[];
+  let sd=12345;const R=()=>{sd=(sd+0x6D2B79F5)|0;let t=Math.imul(sd^(sd>>>15),1|sd);t=(t+Math.imul(t^(t>>>7),61|t)^t)>>>0;return ((t^(t>>>14))>>>0)/4294967296;};
+  const add=(x,y,z,r,g,b,k)=>{const n=(R()-0.5)*k;fp.push(x,y,z);fc.push(Math.max(0,Math.min(255,r+n)),Math.max(0,Math.min(255,g+n)),Math.max(0,Math.min(255,b+n)));};
+  const X0=-7.1,X1=5.3,YF=-3.3;
+  // strada e marciapiede (piu' radi con la distanza)
+  for(let i=0;i<520000;i++){const d=Math.pow(R(),2.3)*58;const y=YF-d;const x=(R()-0.5)*(40+d*1.6);
+    const wk=d<3.2; if(wk)add(x,y,0,128,122,114,40);else{const l=(Math.abs(Math.sin(x*0.9))>0.99&&d>9&&d<10)?150:0;add(x,y,0,66+l,66+l,70+l,30);}}
+  // terreno vicino a chi guarda (riempie la parte bassa dello schermo)
+  for(let i=0;i<380000;i++){const y=-9.2+R()*6,x=(R()-0.5)*(26+(y+9.2)*3);add(x,y,0,70,70,74,30);}
+  // interno dell'edificio dietro i vuoti: pavimento, soffitto, pareti, fondo
+  for(let i=0;i<260000;i++){const x=X0+R()*(X1-X0),y=-0.6+R()*7.2,z=R()*3.95;
+    const w=R();let px=x,py=y,pz=z;
+    if(w<0.28)pz=0.02;else if(w<0.5)pz=3.9;else if(w<0.8)py=6.6;else if(w<0.9)px=X0+0.2;else px=X1-0.2;
+    const sh=0.36+0.18*R();add(px,py,pz,150*sh*1.6,128*sh*1.6,108*sh*1.6,34);}
+  // pavimento sotto il portico e davanti al portone
+  for(let i=0;i<90000;i++){add(X0+R()*(X1-X0),-3.45+R()*3.0,R()*0.05,150,142,130,36);}
+  // loggia: fondo piu' vicino e soffitto basso
+  for(let i=0;i<90000;i++){const x=X0+R()*(X1-X0),z=R()*3.95;add(x,-0.55,z,70,60,52,26);}
+  // cielo: punti sparsi su una sfera lontana, piu' chiari all'orizzonte
+  for(let i=0;i<300000;i++){const az=(R()-0.5)*2.4,el=0.12+Math.pow(R(),0.8)*1.2;const r=85;
+    const x=(X0+X1)/2+r*Math.sin(az)*Math.cos(el),y=-3+r*Math.cos(az)*Math.cos(el),z=EYE+r*Math.sin(el);
+    const t=Math.min(1,el/1.2);add(x,y,z,215-90*t,222-80*t,236-50*t,26);}
+  M=fp.length/3;
+  const pos=new Float32Array((N+M)*3);
+  for(let i=0;i<N*3;i++){const a=i%3;pos[i]=(q[i]+32768)/65535*(mx[a]-mn[a])+mn[a];}
+  pos.set(fp,N*3);const cc=new Uint8Array((N+M)*3);cc.set(col,0);cc.set(fc,N*3);
+  ctr=[(mn[0]+mx[0])/2+1.8,-1.8,EYE+ZOFF];
+  const mk=(d,loc,n,t,norm)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,loc);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,t,norm,0,0)};
+  mk(pos,'p',3,gl.FLOAT,false);mk(cc,'c',3,gl.UNSIGNED_BYTE,true);
+  gl.enable(gl.DEPTH_TEST);gl.clearColor(30/255,30/255,30/255,1);
+  ready=true;cv.style.opacity=1;setTimeout(()=>{img.style.visibility='hidden'},1300);
+}).catch(e=>console.warn('facciata3d',e));
+// movimento: target in [-1,1], smorzato
+let tx=0,ty=0,cx=0,cy=0,drag=false,lx=0,ly=0,t0=performance.now();
+addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&!drag)return;tx=(e.clientX/innerWidth)*2-1;ty=(e.clientY/innerHeight)*2-1;});
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){drag=true;}});
+addEventListener('pointerup',()=>{drag=false});
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;tx=Math.max(-1,Math.min(1,e.gamma/25));ty=Math.max(-1,Math.min(1,(e.beta-45)/25));});
+function frame(t){
+  requestAnimationFrame(frame);
+  if(!ready||home.classList.contains('out')||document.hidden)return;
+  const dpr=Math.min(devicePixelRatio||1,2),W=Math.round(innerWidth*dpr),H=Math.round(innerHeight*dpr);
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+  const s=(t-t0)/1000,idle=Math.min(1,Math.max(0,1-Math.hypot(tx,ty)*4));
+  const ax=tx+Math.sin(s*0.35)*0.12*idle, ay=ty+Math.cos(s*0.27)*0.07*idle;   // leggera oscillazione a riposo
+  cx+=(ax-cx)*0.035;cy+=(ay-cy)*0.035;
+  gl.viewport(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniform3fv(L('ctr'),[ctr[0]+cx*PAN,ctr[1],ctr[2]]);gl.uniform2f(L('yp'),-cx*MAXYAW,PITCH0+cy*MAXPITCH);
+  gl.uniform1f(L('asp'),W/H);gl.uniform1f(L('D'),DIST);gl.uniform1f(L('sz'),PT);gl.uniform1f(L('scl'),H/(2*Math.tan(FOV*Math.PI/360)));
+  gl.drawArrays(gl.POINTS,0,Math.floor(N*FRAC));gl.drawArrays(gl.POINTS,N,M);
+}
+requestAnimationFrame(frame);
+})();

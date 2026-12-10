@@ -1,0 +1,5 @@
+Metti qui i font con licenza (formato .woff2), con questi nomi esatti:
+  ABCMonumentGrotesk-Regular.woff2
+  ABCMonumentGrotesk-Bold.woff2
+  DrukCond-Super.woff2
+Finché mancano, il sito usa un font di riserva.

@@ -1,0 +1,44 @@
+{
+ "terra_cinema": {
+  "x": -15.24,
+  "y": -16.54,
+  "yaw": 3.067,
+  "pitch": 0.013
+ },
+ "semi_palestra": {
+  "x": -1.44,
+  "y": 14.62,
+  "yaw": 2.633,
+  "pitch": -0.2
+ },
+ "primo_lettura": {
+  "x": 2.61,
+  "y": -13.47,
+  "yaw": 2.713,
+  "pitch": -0.103
+ },
+ "primo_freeshop": {
+  "x": 13.92,
+  "y": 9.6,
+  "yaw": 0.573,
+  "pitch": -0.138
+ },
+ "terra_riunioni": {
+  "x": 15.44,
+  "y": 0.36,
+  "yaw": 5.109,
+  "pitch": 0.03
+ },
+ "secondo_soffitta1": {
+  "x": -14.86,
+  "y": 2.89,
+  "yaw": 1.488,
+  "pitch": -0.036
+ },
+ "secondo_soffitta": {
+  "x": -14.86,
+  "y": 2.89,
+  "yaw": 1.488,
+  "pitch": -0.036
+ }
+}
