@@ -349,7 +349,7 @@ const uni={size:{value:3},scale:{value:600},soft:uSoft,ed:uEd};
 const mat=new THREE.ShaderMaterial({
   uniforms:uni, vertexColors:true,
   vertexShader:`uniform float size;uniform float scale;uniform float soft;uniform float ed;varying vec3 vC;
-  void main(){float j1=fract(sin(dot(position,vec3(39.346,11.135,83.155)))*24634.6345);float j2=fract(sin(dot(position,vec3(73.156,52.235,9.151)))*31415.9265);float j3=fract(sin(dot(position,vec3(26.651,63.721,91.337)))*27182.8183);vC=color*(0.86+0.28*j2);vC*=mix(1.0,0.78,smoothstep(0.62,1.0,max(vC.r,max(vC.g,vC.b))))*mix(1.0,0.9,soft);vC=vC*(1.0-0.12*ed*(1.0-soft));vec4 mv=modelViewMatrix*vec4(position+(vec3(j1,j2,j3)-0.5)*0.045,1.0);
+  void main(){float j1=fract(sin(dot(position,vec3(39.346,11.135,83.155)))*24634.6345);float j2=fract(sin(dot(position,vec3(73.156,52.235,9.151)))*31415.9265);float j3=fract(sin(dot(position,vec3(26.651,63.721,91.337)))*27182.8183);vC=color*(0.86+0.28*j2)*mix(1.0,0.9,soft);vC=vC*(1.0-0.12*ed*(1.0-soft));vec4 mv=modelViewMatrix*vec4(position+(vec3(j1,j2,j3)-0.5)*0.045,1.0);
   gl_PointSize=clamp(size*0.01*scale/max(-mv.z,0.001)*(1.0+soft*1.6)*(1.0-0.3*ed)*mix(0.2,1.0,smoothstep(1.0,9.0,-mv.z))*mix(1.0,0.72,smoothstep(7.0,22.0,-mv.z))*(0.65+0.7*j1),1.5,40.0);gl_Position=projectionMatrix*mv;float hh=fract(sin(dot(position,vec3(12.9898,78.233,37.719)))*43758.5453);if(hh>mix(1.0,1.0,0.0))gl_Position=vec4(2.0,2.0,2.0,1.0);}`,
   fragmentShader:`uniform float soft;uniform float dimAmt;varying vec3 vC;
   void main(){vec2 d=gl_PointCoord-0.5;float r2=dot(d,d)*4.0;if(r2>1.0)discard;
@@ -680,8 +680,8 @@ function addPts(room,g,n,meta){
   const mn=meta.min,mx=meta.max;
   const pts=new THREE.Points(g,room.m);pts.frustumCulled=false;room.g.add(pts);scans.push({pts,n});room.scans.push({pts,n});scanN+=n;
   {const m2=room.m.clone();m2.uniforms=Object.assign({},room.m.uniforms,{uT:uT});
-    m2.vertexShader=room.m.vertexShader.replace("uniform float soft;","uniform float soft;uniform float uT;").replace("position+(vec3(j1,j2,j3)-0.5)*0.045","position+(vec3(j3,j1,j2)-0.5)*1.5*(0.02+0.55*j2*j2*j2*j2)").replace("if(hh>mix(1.0,1.0,0.0))","if(hh>2.0)").replace("gl_Position=projectionMatrix*mv;","gl_Position=projectionMatrix*mv;gl_PointSize*=mix(0.35,1.0,smoothstep(0.6,3.5,-mv.z));vC*=mix(1.0,0.45,smoothstep(0.5,0.95,max(vC.r,max(vC.g,vC.b))));");
-    const pa=g.attributes.position.array,ca=g.attributes.color.array,K=12,M=Math.floor(pa.length/3/K),p2=new Float32Array(M*3),c2=new Float32Array(M*3);
+    m2.vertexShader=room.m.vertexShader.replace("uniform float soft;","uniform float soft;uniform float uT;").replace("position+(vec3(j1,j2,j3)-0.5)*0.045","position+(vec3(j3,j1,j2)-0.5)*2.0*(0.02+0.55*j2*j2*j2*j2)").replace("if(hh>mix(1.0,1.0,0.0))","if(hh>2.0)").replace("gl_Position=projectionMatrix*mv;","gl_Position=projectionMatrix*mv;gl_PointSize*=0.7*mix(0.25,1.0,smoothstep(1.0,6.0,-mv.z));vC=mix(vec3(dot(vC,vec3(0.33))),vC,0.15)*0.6;");
+    const pa=g.attributes.position.array,ca=g.attributes.color.array,K=30,M=Math.floor(pa.length/3/K),p2=new Float32Array(M*3),c2=new Float32Array(M*3);
     for(let i=0;i<M;i++){const a=i*K*3,b=i*3;p2[b]=pa[a];p2[b+1]=pa[a+1];p2[b+2]=pa[a+2];c2[b]=ca[a];c2[b+1]=ca[a+1];c2[b+2]=ca[a+2];}
     const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.BufferAttribute(p2,3));g2.setAttribute('color',new THREE.BufferAttribute(c2,3));
     const d=new THREE.Points(g2,m2);d.frustumCulled=false;d.userData.dup=true;room.g.add(d);}
