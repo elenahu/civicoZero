@@ -1,0 +1,23 @@
+[
+  {
+    "n": "001",
+    "fonte": "YouTube",
+    "titolo": "Terra di nessuno",
+    "anno": "2014",
+    "autore": "Nome Cognome",
+    "link": "https://www.youtube.com/watch?v=XXXXXXXXXXX",
+    "stanza": "salone",
+    "pos": [0, -3],
+    "yaw": 90,
+    "pitch": 0
+  },
+  {
+    "n": "002",
+    "fonte": "Foto",
+    "titolo": "Il salone nel 2016",
+    "anno": "2016",
+    "autore": "",
+    "link": "materiali/salone_2016.jpg",
+    "stanza": "cinema"
+  }
+]
