@@ -1158,6 +1158,7 @@ function renderMenu(){
   fl.forEach((f,i)=>{
     const b=document.createElement('button');b.className='mi'+(focusF===f?' on':'');b.innerHTML=ARW+'<span>'+(FLN[f.key]||f.name)+'</span>';
     b.onclick=()=>{focusFloor(f);refreshMap();};
+    b.onmouseenter=()=>{if(focusF!==f){focusFloor(f);refreshMap();}};
     c1.appendChild(b);if(focusF===f)idx=i;
   });
   wrap.appendChild(c1);
