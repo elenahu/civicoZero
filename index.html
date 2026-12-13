@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
-canvas.look{cursor:crosshair}
+canvas.look{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2722%27%20height%3D%2722%27%20viewBox%3D%27-2%20-2%2026%2026%27%3E%3Cg%20fill%3D%27%23fff%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%279.7%27%20y%3D%272%27%20width%3D%272.6%27%20height%3D%2718%27%2F%3E%3Crect%20x%3D%272%27%20y%3D%279.7%27%20width%3D%2718%27%20height%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M11%200L15.2%206H6.8Z%27%2F%3E%3Cpath%20d%3D%27M11%2022L15.2%2016H6.8Z%27%2F%3E%3Cpath%20d%3D%27M0%2011L6%206.8V15.2Z%27%2F%3E%3Cpath%20d%3D%27M22%2011L16%206.8V15.2Z%27%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%27%23000%27%3E%3Crect%20x%3D%279.7%27%20y%3D%272%27%20width%3D%272.6%27%20height%3D%2718%27%2F%3E%3Crect%20x%3D%272%27%20y%3D%279.7%27%20width%3D%2718%27%20height%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M11%200L15.2%206H6.8Z%27%2F%3E%3Cpath%20d%3D%27M11%2022L15.2%2016H6.8Z%27%2F%3E%3Cpath%20d%3D%27M0%2011L6%206.8V15.2Z%27%2F%3E%3Cpath%20d%3D%27M22%2011L16%206.8V15.2Z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 11 11, move}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>@font-face{font-family:"ABC Monument Grotesk";src:url("fonts/ABCMonumentGrotesk-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
@@ -100,7 +100,7 @@ body.dev #setEntr:not([hidden]){display:block}
 #bar #lPart{margin-left:auto;margin-right:30px}
 
 /* ===== nuova UI (Figma) ===== */
-:root{--grigio:#1e1e1e;--fmono:"ABC Monument Grotesk Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+:root{--grigio:#121212;--fmono:"ABC Monument Grotesk Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 #bar,#bar *{color:#fff}
 #logo{color:#fff}
 #bar .lk{font:700 15px/22px var(--fnav);color:#fff}
@@ -206,9 +206,229 @@ body.map #logo{color:var(--rosso)}
 #mapMenu .mi>.mm2{display:none;position:absolute;left:100%;top:0;flex-direction:column}
 #mapMenu .mi:hover>.mm2{display:flex}
 #mapMenu div.mi{cursor:pointer}
+
+/* Entra (Figma 1435:4206): box grigio #121212, testo bianco 15px, freccia a sinistra; hover e click -> rosso */
+#enter{position:absolute!important;left:50%!important;top:calc(50% + 71.5px)!important;bottom:auto!important;transform:translate(-50%,-50%)!important;
+  height:var(--hh)!important;line-height:var(--ll)!important;padding:0 6px 0 15px!important;background:#121212!important;color:#fff!important;font:400 15px/15.5px var(--fnav)!important;white-space:nowrap}
+#enter svg.ar{position:absolute;left:4px;top:4.5px;color:#fff!important}
+#enter:hover,#enter:active{background:var(--rosso)!important;color:#fff!important}
+#enter:hover svg.ar,#enter:active svg.ar{color:#fff!important}
+/* sottotitoli (Figma 1435:4195): mono 18px bianco, centrati, a 31px dal fondo */
+#sub{bottom:31px!important}
+
+#audHint{position:absolute;right:21px;bottom:30px;color:#fff;font:400 13px/13px var(--fmono);letter-spacing:-.5px;text-shadow:0 0 6px rgba(0,0,0,.7);pointer-events:none}
+#audHint[hidden]{display:none}
+
+/* copertina: MACAO al centro in Druk Cond Super */
+#cover{position:fixed;inset:0;z-index:22;background:#121212;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .9s;user-select:none}
+#cover.out{opacity:0;pointer-events:none}
+#cover .mc{font:900 clamp(120px,19vw,300px)/.9 var(--flogo);color:#fff;letter-spacing:.02em;text-transform:uppercase;transform:scaleX(.92)}
+#cover .mh{position:absolute;left:0;right:0;bottom:31px;text-align:center;color:#7d7473;font:400 13px/13px var(--fmono);letter-spacing:-.5px}
+#cover:hover .mc{color:var(--rosso)}
+
+#enter{left:calc(50% + var(--ex,0px))!important}
+/* freccetta: solo in hover/click (evidenziato rosso), mai a riposo — vale per tutti i bottoni */
+#crumbs svg.ar,#enter svg.ar,.hv svg.ar{visibility:hidden!important}
+#crumbs button:hover svg.ar,#crumbs button.on svg.ar,#crumbs button:active svg.ar,#enter:hover svg.ar,#enter:active svg.ar,.hv button:hover svg.ar,.hv button:active svg.ar{visibility:visible!important}
+/* header da Figma: logo 1427:3838, Partecipa 1427:3856, Chi siamo 1427:3860 */
+#logo{font:900 36px/36px var(--flogo)!important;letter-spacing:1.08px!important;color:var(--rosso)!important;transform:none!important;margin-top:0!important}
+#bar #lPart,#bar #lDove{position:absolute!important;top:19px!important;right:auto!important;margin:0!important;transform:translateX(-50%);box-sizing:border-box;display:block;white-space:nowrap;height:var(--hh);line-height:var(--ll);padding:0 0 0 15px!important;background:var(--grigio);color:#fff;font:700 15px/var(--ll) var(--fnav)!important;text-decoration:none!important}
+#bar #lPart{left:calc(81.25% + 25px)!important}
+#bar #lDove{left:calc(93.75% + 18.5px)!important}
+#bar .lk svg.ar{position:absolute;left:3px;top:4.5px;width:7px;height:7px;color:#fff;visibility:hidden!important}
+#bar .lk:hover,#bar .lk:active{background:var(--rosso)!important}
+#bar .lk:hover svg.ar,#bar .lk:active svg.ar{visibility:visible!important}
+#bar .lk{pointer-events:auto!important}
+/* altezza del logo = due righe (Figma): righe da y=19px (2×14px), lettere del logo alte 28px = due righe */
+#bar{align-items:flex-start!important;padding-top:19px!important;height:70px}
+#logo{font-size:37.3px!important;line-height:37.3px!important;margin-top:-3.1px!important}
+#crumbs{align-items:flex-start!important;margin-top:0!important}
+/* guida (Figma 1329:31): testo 20px, tasti, 5 icone rosse con tratto uniforme (1px) */
+#guide .gcol{gap:0}
+#guide .g20{margin:0;font:400 20px/0.9 var(--fnav);color:#fff}
+#guide .keys{display:block;margin-top:20px;overflow:visible}
+#guide .g2{margin-top:34px}
+#guide .gicons{display:flex;gap:8px;margin-top:20px;align-items:center}
+#guide .gicons .ic{width:19px;height:19px;display:block}
+#guide #go{margin-top:48px}
+/* Salta intro: in basso a destra, stesso stile di Entra */
+#skip{all:unset;cursor:pointer;position:absolute!important;right:30px!important;bottom:31px!important;box-sizing:border-box;height:var(--hh);line-height:var(--ll);padding:0 6px 0 15px!important;background:#121212;color:#fff!important;font:400 15px/15.5px var(--fnav)!important;letter-spacing:0!important;text-shadow:none!important;white-space:nowrap;z-index:3}
+#skip[hidden]{display:none!important}
+#skip svg.ar{position:absolute;left:4px;top:4.5px;width:7px;height:7px;color:#fff;visibility:hidden}
+#skip:hover,#skip:active{background:var(--rosso)}
+#skip:hover svg.ar,#skip:active svg.ar{visibility:visible}
+#audHint{right:auto!important;left:30px!important;bottom:31px!important}
+#guide .gicons .ic.ptr{width:19px;height:19px}
+#guide #go{display:none!important}
+#guide{z-index:40!important}
+#guide .gicons{gap:14px;margin-top:22px}
+#guide .gicons .ic,#guide .gicons .ic.ptr{width:28px;height:28px}
+
+/* guida: icone piene da Figma (1443:xxxx) e tasti (1343:109) */
+#guide .keys{display:flex;gap:60px;margin-top:20px;align-items:flex-start;color:var(--rosso);font:700 20px/18px var(--fnav)}
+#guide .kg{display:grid;grid-template-columns:repeat(3,17px);grid-auto-rows:18px;justify-items:center;align-items:center}
+#guide .gicons{gap:14px;margin-top:22px;align-items:center}
+#guide .gicons .ic,#guide .gicons .ic.ptr{width:auto;height:auto}
+/* ===== navigazione stanze (Figma 1427:2104 / 2123 / 2149 / 2206) ===== */
+#nMac,#nArc,#nRow2{display:none}
+body.rnav #nMac,body.rnav #nArc{display:block}
+body.rnav #nRow2{display:flex}
+body.rnav #crumbs{display:none!important}
+#nMac,#nArc,#nRoom,#nNext{appearance:none;border:0;margin:0;cursor:pointer;color:#fff;text-decoration:none;box-sizing:border-box;height:var(--hh);line-height:var(--ll);white-space:nowrap}
+#nMac,#nArc{position:absolute;top:19px;padding:0 0 0 15px;background:var(--grigio);font:700 15px/var(--ll) var(--fnav)}
+#nMac{left:139px}
+#nArc{left:calc(18.75% + 5px);transform:translateX(-50%)}
+#nMac:hover~#nArc{left:calc(18.75% + 23px)}
+#nMac .t2{display:none}
+#nMac:hover,#nMac:active{background:var(--rosso)}
+#nMac:hover .t1,#nMac:active .t1{display:none}
+#nMac:hover .t2,#nMac:active .t2{display:inline}
+#nMac .ci{position:absolute;left:3px;top:3px;width:9px;height:9px;visibility:hidden}
+#nMac:hover .ci,#nMac:active .ci{visibility:visible}
+#nArc:hover{background:var(--rosso)}
+#nRow2{position:absolute;left:154px;top:34px;gap:13px;align-items:flex-start}
+#nRoom{position:relative;padding:0 0 0 15px;background:var(--grigio);font:400 15px/var(--ll) var(--fnav)}
+#nRoom .ar{position:absolute;left:4px;top:4.5px;width:7px;height:7px;color:#fff;visibility:hidden}
+#nRoom:hover,#nRoom:active{background:var(--rosso)}
+#nRoom:hover .ar,#nRoom:active .ar{visibility:visible}
+#nNext{position:relative;display:flex;align-items:center;padding:0;background:transparent;font:400 15px/var(--ll) var(--fnav)}
+#nNext[hidden]{display:none}
+#nNext .nx{width:13px;height:12px;flex:none}
+#nNext span{display:none}
+#nNext:hover,#nNext:active{background:var(--rosso);padding-right:6px}
+#nNext:hover span,#nNext:active span{display:inline;margin-left:6px}
+#nDesc{position:absolute;left:0;top:15px;display:none;flex-direction:column;align-items:flex-start;pointer-events:none}
+#nRoom:hover~#nDesc{display:flex}
+#nDesc div{height:var(--hh);line-height:var(--ll);background:var(--rosso);color:#fff;font:400 15px/var(--ll) var(--fnav);padding:0;margin-bottom:1px;white-space:nowrap}
+#nDesc div:first-child{padding-left:15px}
+#nMac,#nArc,#nRoom,#nNext{border-radius:0!important}
+#nMac{padding-right:3px}
+/* layout a griglia: distanze 5px come nel Figma */
+#nWrap{display:none;grid-template-columns:auto auto;grid-template-rows:14px 14px;row-gap:1px;column-gap:5px;margin-left:-11px;align-self:flex-start;pointer-events:none}
+body.rnav #nWrap{display:grid}
+#nWrap>*{pointer-events:auto}
+body.rnav #nMac,body.rnav #nArc{display:block}
+#nMac,#nArc,#nRow2{position:relative!important;left:auto!important;top:auto!important;transform:none!important}
+#nMac{grid-column:1;grid-row:1;justify-self:start}
+#nArc{grid-column:2;grid-row:1}
+#nRow2{grid-column:1;grid-row:2;margin-left:15px;gap:5px!important;justify-self:start}
+#nNext{background:var(--grigio)!important;padding:0 5px!important;gap:6px}
+#nNext:hover,#nNext:active{background:var(--rosso)!important}
+#nNext span{white-space:nowrap}
+#nDesc{left:0!important;top:15px!important}
+#nNext:hover span,#nNext:active span{margin-left:0!important}
+#bar{zoom:var(--bk,1)}
+/* animazioni hover navigazione stanze */
+:root{--ez:cubic-bezier(.22,.8,.25,1)}
+#nMac,#nArc,#nRoom,#nNext{transition:background-color .28s var(--ez),color .28s var(--ez)}
+#nMac .t2{display:inline-block!important;max-width:0;overflow:hidden;white-space:pre;vertical-align:top;transition:max-width .38s var(--ez)}
+#nMac .t1{display:inline!important}
+#nMac:hover .t2,#nMac:active .t2{max-width:80px}
+#nMac .ci{visibility:visible!important;opacity:0;transition:opacity .25s var(--ez)}
+#nMac:hover .ci,#nMac:active .ci{opacity:1}
+#nMac{transition:background-color .28s var(--ez),padding .3s var(--ez)}
+#nRoom .ar{visibility:visible!important;opacity:0;transition:opacity .25s var(--ez)}
+#nRoom:hover .ar,#nRoom:active .ar{opacity:1}
+#nNext span{display:inline-block!important;max-width:0;overflow:hidden;margin-left:0!important;opacity:0;transition:max-width .4s var(--ez),opacity .3s var(--ez),margin .4s var(--ez)}
+#nNext{transition:background-color .28s var(--ez),padding .4s var(--ez)}
+#nNext:hover span,#nNext:active span{max-width:140px;opacity:1;margin-left:0!important}
+#nNext:hover,#nNext:active{padding-right:6px!important}
+#nWrap{column-gap:5px}
+#nDesc{display:flex!important;visibility:hidden}
+#nDesc div{opacity:0;transform:translateY(-4px);transition:opacity .3s var(--ez),transform .3s var(--ez)}
+#nRoom:hover~#nDesc{visibility:visible}
+#nRoom:hover~#nDesc div{opacity:1;transform:none}
+#nRoom:hover~#nDesc div:nth-child(2){transition-delay:.05s}
+#nRoom:hover~#nDesc div:nth-child(3){transition-delay:.1s}
+#logo{letter-spacing:0!important}
+/* testi istruzioni e sottotitoli = stessa grandezza della barra */
+#guide .g20{font-size:calc(15px*var(--bk,1))!important}
+#guide .keys{font-size:calc(15px*var(--bk,1))!important;line-height:calc(18px*var(--bk,1))!important;gap:calc(60px*var(--bk,1))!important}
+#guide .kg{grid-template-columns:repeat(3,calc(17px*var(--bk,1)))!important;grid-auto-rows:calc(18px*var(--bk,1))!important}
+#sub span,.boxw{font-size:calc(15px*var(--bk,1))!important;letter-spacing:calc(-.75px*var(--bk,1))!important}
+/* nessuna barra né logo durante intro e istruzioni */
+#bar{transition:opacity .7s ease}
+body.nobar #bar{opacity:0!important}
+body.nobar #bar,body.nobar #bar *{pointer-events:none!important}
+#sub{position:fixed!important;z-index:35;pointer-events:none}
+#skip{position:fixed!important;z-index:36}
+/* sottotitoli più grandi (20px come Figma, in scala) */
+#sub span,.boxw{font-size:calc(20px*var(--bk,1))!important;letter-spacing:calc(-1px*var(--bk,1))!important}
+#sub{max-width:80vw!important}
+/* riga 2 della navigazione: highlight grigio 808080 */
+#nRoom:hover,#nRoom:active,#nNext:hover,#nNext:active{background:#808080!important}
+#nDesc div{background:#808080!important}
+/* logo bianco dentro le stanze */
+#logo{transition:color .5s ease}
+body.rnav #logo{color:#fff!important}
+/* riga 2: a riposo grigio 808080, al hover rosso */
+#nRoom,#nNext{background:#808080!important}
+#nRoom:hover,#nRoom:active,#nNext:hover,#nNext:active{background:var(--rosso)!important}
+#nDesc div{background:var(--rosso)!important}
+body.rnav #logo{color:var(--rosso)!important}
+/* ===== navigazione della mappa (Figma 1427:1593) ===== */
+#nMap{display:none;grid-column:1;grid-row:2;align-self:start;height:29px;gap:5px;align-items:flex-start}
+body.mnav #nWrap{display:grid}
+body.mnav #nMac,body.mnav #nArc{display:block}
+body.mnav #nRow2{display:none!important}
+body.mnav #nMap{display:flex}
+body.mnav #crumbs{display:none!important}
+body.mnav #nMac{background:var(--rosso)!important}
+body.mnav #nMac .t2{max-width:80px}
+body.mnav #nMac .ci{opacity:1}
+#nMap .mg{display:flex;flex-direction:column;gap:1px;align-items:flex-start}
+#nMap .mrow{display:flex;gap:5px;margin-left:15px}
+#nMap .mf,#nMap .mr{appearance:none;border:0;margin:0;cursor:pointer;position:relative;box-sizing:border-box;height:var(--hh);padding:0 0 0 15px;background:#808080;color:#fff;border-radius:0;white-space:nowrap;font:400 15px/var(--ll) var(--fnav);transition:background-color .28s var(--ez)}
+#nMap .mf:hover,#nMap .mr:hover,#nMap .mf.on,#nMap .mf:active,#nMap .mr:active{background:var(--rosso)}
+#nMap svg.ar{position:absolute;left:4px;top:4.5px;width:7px;height:7px;color:#fff;opacity:0;visibility:visible!important;transition:opacity .25s var(--ez)}
+#nMap .mf:hover svg.ar,#nMap .mr:hover svg.ar,#nMap .mf.on svg.ar,#nMap .mf:active svg.ar,#nMap .mr:active svg.ar{opacity:1}
+/* mappa: stanze solo del piano selezionato; logo bianco con un piano aperto (Figma 1427:1485) */
+#nMap .mg:not(.sel) .mrow{display:none}
+body.mnav.mfocus #logo{color:#fff!important}
+body.mnav #nArc{font-weight:400!important}
+body.mnav.mfocus #logo,body.rnav #logo,#logo{color:var(--rosso)!important}
+#nNext{padding:0 0 0 15px!important;gap:6px}
+#nNext .nx{width:12px;margin-right:0}
+#nNext:hover,#nNext:active{padding-right:0!important}
+#nNext svg.nx{display:block}
+#nNext{gap:0!important}
+#nNext:hover span,#nNext:active span{margin-left:6px!important}
+#nMap{margin-left:15px}
+/* uniformità: freccetta + rosso su hover e click ovunque; etichetta sul modello grigio chiaro */
+#nArc{position:relative}
+#nArc .ar{position:absolute;left:4px;top:4.5px;width:7px;height:7px;color:#fff;opacity:0;visibility:visible!important;transition:opacity .25s var(--ez)}
+#nArc:hover .ar,#nArc:active .ar{opacity:1}
+#nArc{transition:background-color .28s var(--ez)}
+#nArc:hover,#nArc:active{background:var(--rosso)!important}
+#nMac:active,#nRoom:active,#nNext:active,#nMap .mf:active,#nMap .mr:active{background:var(--rosso)!important}
+#tip{background:#808080!important}
+#tip.dn{background:var(--rosso)!important}
+
+/* descrizioni stanza: una riga, parte dall'inizio della parola; mai cattura il mouse */
+#nDesc{left:15px!important}
+#nDesc div:first-child{padding-left:0!important}
+#nDesc{width:max-content;max-width:calc(100vw - 260px)}
+#nDesc div{width:max-content;max-width:100%;white-space:normal;height:auto;min-height:var(--hh)}
+#nDesc,#nDesc *{pointer-events:none!important}
+/* zona sensibile dei bottoni un po' più larga (copre i 5px tra uno e l'altro) */
+#nMac,#nArc,#nRoom,#nNext{position:relative}
+#nMac::after,#nArc::after,#nRoom::after,#nNext::after{content:'';position:absolute;inset:-2px}
+/* puntatore più piccolo */
+#cur{width:22px;height:22px;margin:-11px 0 0 -11px}
+#cur svg{width:22px;height:22px!important}
+
+/* sottotitoli al centro dello schermo, interlinea più larga */
+#sub{top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;max-width:70vw!important}
+#sub span,.boxw{line-height:1.2!important}
+
+#sub span{white-space:pre-line!important}
+#enter{font-family:var(--flogo)!important;font-weight:400!important;font-size:calc(20px*var(--bk,1))!important;line-height:calc(22px*var(--bk,1))!important;letter-spacing:.02em!important}
+/* Entra: lettere come CIVICOZERO / MACAO */
+#enter{font:900 clamp(48px,5.2vw,84px)/.9 var(--flogo)!important;letter-spacing:.02em!important;text-transform:uppercase!important;background:none!important;color:#fff!important;padding:0!important;top:calc(50% + 80px)!important;transform:translate(-50%,-50%) scaleX(.92)!important}
+#enter:hover,#enter:active{background:none!important;color:var(--rosso)!important}
 </style>
 </head>
-<body>
+<body class="nobar">
 <style>
 #hud{position:fixed;left:16px;top:16px;max-width:min(340px,calc(100vw - 32px));padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #hud h1{margin:0 0 2px;font-size:15px;font-weight:600;letter-spacing:.01em}
@@ -252,26 +472,41 @@ input[type=range]{flex:1;accent-color:#e9e7e2}
 <header id="bar">
   <a id="logo" href="#" aria-label="CIVICOZERO">CIVICOZERO</a>
   <nav id="crumbs" aria-label="Percorso"></nav>
-  <a class="lk" id="lPart" href="#">Partecipa</a>
-  <a class="lk" id="lDove" href="#">Chi siamo</a>
+  <div id="nWrap"><button id="nMac" class="nb" type="button"><svg class="ci" viewBox="0 0 9 9" aria-hidden="true"><circle cx="4.5" cy="4.5" r="3.7" fill="none" stroke="#fff" stroke-width="1.2"/></svg><span class="t2">Mappa </span><span class="t1">Macao</span></button>
+  <div id="nRow2">
+    <button id="nRoom" type="button"><svg class="ar" viewBox="0 0 7 7" aria-hidden="true"><use href="#ic-ar"/></svg><span id="nRoomT"></span></button>
+    <button id="nNext" type="button" hidden><svg class="nx" viewBox="0 0 13 12" aria-hidden="true"><path d="M0 6H12M7 1L12 6L7 11" fill="none" stroke="#fff" stroke-width="1.1"/></svg><span id="nNextT"></span></button>
+    <div id="nDesc"></div>
+  </div>
+  <div id="nMap"></div>
+  <a id="nArc" class="nb" href="#"><svg class="ar" viewBox="0 0 7 7" aria-hidden="true"><use href="#ic-ar"/></svg>Archivio</a>
+  </div>
+  <a class="lk" id="lPart" href="#"><svg class="ar" viewBox="0 0 7 7" aria-hidden="true"><use href="#ic-ar"/></svg>Partecipa</a>
+  <a class="lk" id="lDove" href="#"><svg class="ar" viewBox="0 0 7 7" aria-hidden="true"><use href="#ic-ar"/></svg>Chi siamo</a>
 </header>
+<div id="cover" role="button" tabindex="0" aria-label="Entra"><span class="mc">MACAO</span><span class="mh">Clicca per entrare</span></div>
 <section id="home" aria-label="Macao, facciata">
   <div id="homeImg" role="img" aria-label="La facciata del Macao come nuvola di punti"></div>
   <div id="sub" aria-live="polite"><span></span></div>
   <button id="enter" hidden><svg class="ar" viewBox="0 0 7 7" aria-hidden="true"><use href="#ic-ar"/></svg>Entra</button>
-  <button id="skip">Salta l’intro</button>
+  <button id="skip" hidden><svg class="ar" viewBox="0 0 7 7" aria-hidden="true"><use href="#ic-ar"/></svg>Salta intro</button>
   <div id="hload">Carico l’edificio…</div>
 </section>
 <section id="guide" hidden aria-label="Come muoversi">
   <div class="gcol">
     <p class="g20">Per muoverti in Macao usa la tastiera</p>
-    <div class="keys">
-      <div class="ak"><span class="u">↑</span><span class="r2"><span>←</span><span>↓</span><span>→</span></span></div>
-      <div class="wasd"><span>W</span><span>ASD</span></div>
+    <div class="keys" aria-hidden="true">
+      <div class="kg"><span></span><span>↑</span><span></span><span>←</span><span>↓</span><span>→</span></div>
+      <div class="kg"><span></span><span>W</span><span></span><span>A</span><span>S</span><span>D</span></div>
     </div>
-    <p class="g20 g2">o clicca i punti che compaiono sullo schermo</p>
-    <div class="gi"><svg class="ic" viewBox="0 0 34 34" style="transform:rotate(0deg)" aria-hidden="true"><use href="#ic-ring" width="34" height="34"/><circle cx="17" cy="17" r="6.5" fill="none" stroke="#c50a0a" stroke-width="1"/></svg><span class="gm">Click materiali</span></div>
-    <div class="gi"><span class="dirs"><svg class="ic" viewBox="0 0 34 34" style="transform:rotate(-90deg)" aria-hidden="true"><use href="#ic-ring" width="34" height="34"/><g transform="translate(10 10)"><use href="#ic-arr" width="14" height="14"/></g></svg><svg class="ic" viewBox="0 0 34 34" style="transform:rotate(-45deg)" aria-hidden="true"><use href="#ic-ring" width="34" height="34"/><g transform="translate(10 10)"><use href="#ic-arr" width="14" height="14"/></g></svg><svg class="ic" viewBox="0 0 34 34" style="transform:rotate(0deg)" aria-hidden="true"><use href="#ic-ring" width="34" height="34"/><g transform="translate(10 10)"><use href="#ic-arr" width="14" height="14"/></g></svg><svg class="ic" viewBox="0 0 34 34" style="transform:rotate(45deg)" aria-hidden="true"><use href="#ic-ring" width="34" height="34"/><g transform="translate(10 10)"><use href="#ic-arr" width="14" height="14"/></g></svg><svg class="ic" viewBox="0 0 34 34" style="transform:rotate(90deg)" aria-hidden="true"><use href="#ic-ring" width="34" height="34"/><g transform="translate(10 10)"><use href="#ic-arr" width="14" height="14"/></g></svg></span><span class="gm">Frecce direzione</span></div>
+    <p class="g20 g2">o clicca sullo schermo seguendo il puntatore del mouse</p>
+    <div class="gicons">
+      <svg class="ic" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="#c50a0a"><rect x="9.7" y="2" width="2.6" height="18"/><rect x="2" y="9.7" width="18" height="2.6"/><path d="M11 0L15.2 6H6.8Z"/><path d="M11 22L15.2 16H6.8Z"/><path d="M0 11L6 6.8V15.2Z"/><path d="M22 11L16 6.8V15.2Z"/></g></svg>
+      <svg class="ic" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><g fill="#c50a0a"><path d="M7 0L14 8.5H8.6V20H5.4V8.5H0Z"/></g></svg>
+      <svg class="ic" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><g fill="#c50a0a"><path transform="rotate(180 7 10)" d="M7 0L14 8.5H8.6V20H5.4V8.5H0Z"/></g></svg>
+      <svg class="ic" width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><g fill="#c50a0a"><path transform="translate(9 10) rotate(-30) scale(.85) translate(-7 -10)" d="M7 0L14 8.5H8.6V20H5.4V8.5H0Z"/></g></svg>
+      <svg class="ic" width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><g fill="#c50a0a"><path transform="translate(9 10) rotate(30) scale(.85) translate(-7 -10)" d="M7 0L14 8.5H8.6V20H5.4V8.5H0Z"/></g></svg>
+    </div>
     <button id="go" disabled>Carico…</button>
   </div>
 </section>
@@ -292,6 +527,8 @@ input[type=range]{flex:1;accent-color:#e9e7e2}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="ic-ring" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16.2" fill="none" stroke="#c50a0a" stroke-width="1.6" stroke-dasharray="2.6 2.2"/></symbol>
 <symbol id="ic-arr" viewBox="0 0 14 14"><path d="M7 13.4V1M1.3 6.6L7 .9l5.7 5.7" fill="none" stroke="#c50a0a" stroke-width="1.6"/></symbol>
+<symbol id="ic-arr2" viewBox="0 0 14 14"><path d="M7 13.5V1M1.8 6.2L7 1l5.2 5.2" fill="none" stroke="#c50a0a" stroke-width="1.5" vector-effect="non-scaling-stroke"/></symbol>
+<symbol id="ic-k" viewBox="0 0 10 10"><path d="M5 9.5V.5M1.8 3.7L5 .5l3.2 3.2" vector-effect="non-scaling-stroke"/></symbol>
 <symbol id="ic-ar" viewBox="0 0 7 7"><path d="M.6.6l5.6 5.6M1.6 6.4h4.8V1.6" fill="none" stroke="currentColor" stroke-width=".9"/></symbol>
 </defs></svg>
 <div id="cur" class="m-ring" hidden><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16.5" fill="#fff"/><g class="cA"><path d="M17 25.5V9.5M10.2 16.3L17 9.5l6.8 6.8" fill="none" stroke="#c50a0a" stroke-width="2.6"/></g><circle class="cD" cx="17" cy="17" r="8.6" fill="none" stroke="#c50a0a" stroke-width="2.4" stroke-dasharray="3.4 3.4"/><circle class="cC" cx="17" cy="17" r="8.6" fill="#c50a0a"/></svg></div>
@@ -345,7 +582,8 @@ const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(72,1,0.03,300);
 camera.up.set(0,0,1);
 const uSoft={value:0};const uEd={value:0};const uT={value:0};const allMats=[];
-const uni={size:{value:3},scale:{value:600},soft:uSoft,ed:uEd};
+const uAsm={value:1};window.setAsm=v=>{uAsm.value=v;};
+const uni={size:{value:3},scale:{value:600},soft:uSoft,ed:uEd,uAsm:uAsm};
 const mat=new THREE.ShaderMaterial({
   uniforms:uni, vertexColors:true,
   vertexShader:`uniform float size;uniform float scale;uniform float soft;uniform float ed;varying vec3 vC;
@@ -355,7 +593,13 @@ const mat=new THREE.ShaderMaterial({
   void main(){vec2 d=gl_PointCoord-0.5;float r2=dot(d,d)*4.0;if(r2>1.0)discard;
   float a=mix(1.0,exp(-r2*3.2)*0.55,soft);gl_FragColor=vec4(vC*(1.0-dimAmt),a);}`
 });
-const uniW={size:{value:1.5},scale:uni.scale,soft:uSoft,ed:uEd};allMats.push(mat);
+{const V=mat.vertexShader;
+ mat.vertexShader=V.replace("varying vec3 vC;","uniform float uAsm;varying vec3 vC;")
+ .replace("vC=color*(0.86","float lumA=dot(color,vec3(0.33));float prA=clamp(uAsm,0.0,1.0);prA=prA*prA*(3.0-2.0*prA);float keyA=0.97*j2;float tkA=smoothstep(keyA*0.9,keyA*0.9+0.22,prA*1.12);vC=color*(0.86")
+ 
+ .replace("gl_Position=projectionMatrix*mv;float hh","gl_Position=projectionMatrix*mv;if(tkA<=0.0)gl_Position=vec4(2.0,2.0,2.0,1.0);gl_PointSize*=mix(0.45,1.0,tkA);vC*=mix(0.25,1.0,prA);float hh");
+ mat.needsUpdate=true;}
+const uniW={size:{value:1.5},scale:uni.scale,soft:uSoft,ed:uEd,uAsm:uAsm};allMats.push(mat);
 const matW=mat.clone();matW.uniforms=uniW;allMats.push(matW);
 let center=new THREE.Vector3(),radius=20;
 const scans=[];let wallPts=null,scanN=0;
@@ -403,10 +647,10 @@ function buildWalls(forme){
 
 // ---------- edificio intero (piante + muri dei piani) ----------
 const bGroup=new THREE.Group();bGroup.visible=false;scene.add(bGroup);
-const uniB={size:{value:2.5},scale:uni.scale,soft:uSoft,ed:uEd};const matB=mat.clone();matB.uniforms=uniB;allMats.push(matB);
+const uniB={size:{value:2.5},scale:uni.scale,soft:uSoft,ed:uEd,uAsm:uAsm};const matB=mat.clone();matB.uniforms=uniB;allMats.push(matB);
 const floorG=[];let spread=1.6;
 function mkFloorMat(){const m=matB.clone();
-  m.uniforms={size:uniB.size,scale:uni.scale,soft:uSoft,hb:{value:[new THREE.Vector4(),new THREE.Vector4(),new THREE.Vector4(),new THREE.Vector4()]},hn:{value:0},hA:{value:0}};
+  m.uniforms={size:uniB.size,scale:uni.scale,soft:uSoft,hb:{value:[new THREE.Vector4(),new THREE.Vector4(),new THREE.Vector4(),new THREE.Vector4()]},hn:{value:0},hA:{value:0},uAsm:uAsm};
   m.vertexShader=mat.vertexShader.replace("varying vec3 vC;","varying vec3 vC;varying vec3 vP;").replace("vC=color;","vC=color;vP=position;").replace("if(hh>mix(","if(hh>0.6*mix(");
   m.fragmentShader=mat.fragmentShader.replace("varying vec3 vC;","varying vec3 vC;varying vec3 vP;uniform vec4 hb[4];uniform float hn;uniform float hA;").replace("if(r2>1.0)discard;","if(r2>1.0)discard;if(hA>0.01){for(int i=0;i<4;i++){if(float(i)<hn){vec4 b=hb[i];if(vP.x>b.x&&vP.x<b.z&&vP.y>b.y&&vP.y<b.w){float h=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);if(h<hA)discard;}}}}");
   allMats.push(m);return m;}
@@ -587,7 +831,7 @@ const DUPN={palestra:2};
 function dqOf(r){const n=r.placement?r.placement.room:r.key;return DQ[n]!==undefined?DQ[n]:100;}
 function mkRoom(key,label,parent){
   const g=new THREE.Group();g.matrixAutoUpdate=false;(parent||scene).add(g);
-  const m=mat.clone();m.uniforms={size:{value:3},scale:uni.scale,soft:{value:0},ed:uEd,dimAmt:{value:0}};allMats.push(m);
+  const m=mat.clone();m.uniforms={size:{value:3},scale:uni.scale,soft:{value:0},ed:uEd,dimAmt:{value:0},uAsm:uAsm};allMats.push(m);
   const r={key,label,g,m,scans:[],base:new THREE.Matrix4(),pivot:new THREE.Vector3(),cfg:Object.assign({},DEF,cfgAll[key]||{})};
   rooms[key]=r;const o=document.createElement('option');o.value=key;o.textContent=label;$('adjRoom').appendChild(o);return r;
 }
@@ -1081,7 +1325,7 @@ function tick(now){
   requestAnimationFrame(tick);uT.value=performance.now()/1000;
   const dt=Math.min(0.05,(now-last)/1000);last=now;
   if(mode==='walk'){
-    const sp=1.4*(keys.ShiftLeft?2.6:1)*dt;
+    const sp=1.0*(keys.ShiftLeft?2.6:1)*dt;
     const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)+tF;
     const s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
     if(Math.abs(rotV)>0.01||Math.abs(pitV)>0.01){
@@ -1112,14 +1356,20 @@ function tick(now){
   siteTick&&siteTick(dt);
 }
 orbit.enabled=false;canvas.classList.add('look');resize();help();
+let asmNow=1;const setA=v=>{asmNow=v;if(window.setAsm)window.setAsm(v);};const splitS=t=>t.split(/(?<=[.!?…])\s+/).filter(Boolean);
+const expandS=a=>a.flatMap(([t,d])=>{const p=splitS(t),n=p.reduce((x,y)=>x+y.length,0)||1;return p.map(y=>[y,Math.round(d*y.length/n)]);});
+const fmtSub=t=>t.replace(/([.!?…])\s+/g,'$1\n');
 // ================= CIVICOZERO · layer del sito =================
 const SAL=()=>Object.values(rooms).find(o=>o.placement&&o.placement.room==='salone');
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
+document.body.classList.remove('nobar');
+['sub','skip'].forEach(i=>document.body.appendChild(document.getElementById(i)));   // fuori da #home, così restano visibili quando la facciata sfuma
 let ENTRY_DEF={};
 fetch('data/ingressi.json').then(r=>r.json()).then(j=>{ENTRY_DEF=j||{};}).catch(()=>{});
-let introDone=false,guideOpen=false,popOpen=false,cool=0,doors=[];
+let guideWant=false,introDone=false,guideOpen=false,popOpen=false,cool=0,doors=[];
 let mapOpen=false,mapCur=null;
 function setCrumbs(list){
+  document.body.classList.remove('rnav','mnav','mfocus');
   mapCur=list;
   const n=$('crumbs');n.innerHTML='';
   list.forEach((c,i)=>{
@@ -1133,7 +1383,17 @@ function setCrumbs(list){
   });
   if(mapOpen)n.appendChild(renderMenu());
 }
-const MENU={semi:['palestra'],terra:['salone','cinema','riunioni'],primo:['freeshop','lettura'],secondo:['soffitta']};
+const DESC={salone:['Il grande salone liberty balconato, che accoglie','chi entra, lascia a bocca aperta con la sua bellezza.','A Berlino non ce l’hanno un posto così.']};
+function setRoomNav(r){
+  document.body.classList.add('rnav');
+  const key=r.placement?r.placement.room:r.key;
+  $('nRoomT').textContent=roomName(r);
+  const d=$('nDesc');d.innerHTML='';(DESC[key]||[]).forEach(t=>{const e=document.createElement('div');e.textContent=t;d.appendChild(e);});
+  const list=roomsOf(r.floorKey),i=list.indexOf(r),nx=list.length>1?list[(i+1)%list.length]:null;
+  const b=$('nNext');b.hidden=!nx;if(nx){$('nNextT').textContent=roomName(nx);b.onclick=()=>enterDirect(nx);}
+}
+$('nMac').onclick=()=>{if(document.body.classList.contains('mnav')&&focusF){focusFloor(focusF);syncMapNav();}else goOverview();};
+const MENU={semi:['palestra'],terra:['salone','riunioni','cinema'],primo:['lettura','freeshop'],secondo:['soffitta']};
 const roomsOf=key=>(MENU[key]||[]).map(nm=>Object.values(rooms).find(r=>r.floorKey===key&&((r.placement&&r.placement.room===nm)||r.key===nm))).filter(Boolean);
 const roomName=r=>r.title||(NAMES[r.placement?r.placement.room:r.key]||r.key);
 function hvMenu(curKey){
@@ -1150,7 +1410,49 @@ function hvMenu(curKey){
 }
 const ARW='<svg class="ar" viewBox="0 0 7 7" aria-hidden="true"><use href="#ic-ar"/></svg>';
 function mapCrumbs(){return [{t:'Macao',on:true,go:()=>{if(focusF){focusFloor(focusF);}refreshMap();}}];}
-function refreshMap(){setCrumbs(mapCrumbs());}
+function refreshMap(){setCrumbs(mapCrumbs());if(mapOpen)setMapNav();}
+// --- navigazione della mappa (Figma 1427:1593): piani in alto, stanze sotto ---
+Object.assign(NAMES,{cinema:'Cinemacello',riunioni:'Sala riunioni',freeshop:'Freeshop',lettura:'Caffè letterario',soffitta:'Hangar',soffitta1:'Hangar',palestra:'Palestra',salone:'Salone'});
+// passando sul nome di una stanza il modello si porta sulla stanza e si ferma per mostrarla
+let vrT=0,navHov=false;
+function viewRoom(r){
+  clearTimeout(vrT);if(mode!=='edificio')return;
+  const bb=new THREE.Box3();let any=false;
+  for(const o of groupOfRoom(r)){if(!o.box||!o.g)continue;o.g.updateWorldMatrix(true,false);bb.union(o.box.clone().applyMatrix4(o.g.matrixWorld));any=true;}
+  if(!any)return;
+  const c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3());
+  const dist=Math.min(34,Math.max(13,Math.max(sz.x,sz.y)*1.5));
+  const dir=camera.position.clone().sub(orbit.target).normalize();
+  camTw={t:0,p0:camera.position.clone(),t0:orbit.target.clone(),p1:c.clone().add(dir.multiplyScalar(dist)),t1:c};
+}
+function unviewRoom(){
+  clearTimeout(vrT);
+  vrT=setTimeout(()=>{if(mode!=='edificio'||!focusF)return;
+    const toT=new THREE.Vector3(0,0,focusF.level*spread+1.5);
+    const dir=camera.position.clone().sub(orbit.target).normalize();
+    camTw={t:0,p0:camera.position.clone(),t0:orbit.target.clone(),p1:toT.clone().add(dir.multiplyScalar(34)),t1:toT};},350);
+}
+function syncMapNav(){$('nMap').querySelectorAll('.mf').forEach(b=>{const on=!!focusF&&focusF.key===b.dataset.k;b.classList.toggle('on',on);b.parentNode.classList.toggle('sel',on);});document.body.classList.toggle('mfocus',!!focusF);}
+function setMapNav(){
+  document.body.classList.add('mnav');
+  const m=$('nMap');m.innerHTML='';
+  floorG.slice().sort((a,b)=>a.level-b.level).forEach(f=>{
+    const g=document.createElement('div');g.className='mg';
+    const fb=document.createElement('button');fb.className='mf';fb.dataset.k=f.key;fb.innerHTML=ARW+'<span>'+(FLN[f.key]||f.name)+'</span>';
+    fb.onclick=()=>{focusFloor(f);syncMapNav();};   // clic: mostra le stanze del piano (di nuovo clic: torna alla vista generale)
+    g.appendChild(fb);
+    const row=document.createElement('div');row.className='mrow';const seen=new Set();
+    roomsOf(f.key).forEach(r=>{
+      const nm=roomName(r);if(seen.has(nm))return;seen.add(nm);
+      const b=document.createElement('button');b.className='mr';b.innerHTML=ARW+'<span>'+nm+'</span>';
+      b.onclick=()=>{setHov(null);enterDirect(r);};
+      b.onmouseenter=()=>{navHov=true;setHov(r);viewRoom(r);};b.onmouseleave=()=>{navHov=false;setHov(null);unviewRoom();};
+      row.appendChild(b);
+    });
+    g.appendChild(row);m.appendChild(g);
+  });
+  syncMapNav();
+}
 function renderMenu(){
   const wrap=document.createElement('div');wrap.id='mapMenu';
   const c1=document.createElement('div');c1.className='mm1'+(focusF?' cmp':'');
@@ -1192,14 +1494,32 @@ async function showHome(){
   $('floorsBox').style.visibility='hidden';
   await fade(false);
 }
-function goOverview(){
+function goOverviewNow(){
   resetFocus();hidePop();$('btnEdif').hidden=true;
   setMode('edificio');camTw=null;resetView();
   mapOpen=true;document.body.classList.add('map');
   refreshMap();
   $('floorsBox').style.visibility='hidden';
 }
+let ovBusy=false;
+async function goOverview(){
+  if(typeof roomIntroOn!=='undefined'&&roomIntroOn&&roomIntroCancel)roomIntroCancel();
+  const fromRoom=(mode==='walk'||ctx.type==='room');
+  if(!fromRoom){goOverviewNow();return;}
+  if(ovBusy)return;ovBusy=true;
+  try{
+    await fade(true);                                   // dissolvenza al nero dalla stanza
+    setA(0);goOverviewNow();    // edificio: parte "scomposto"
+    const p1=camera.position.clone(),t1=orbit.target.clone();
+    camera.position.copy(t1.clone().add(p1.clone().sub(t1).multiplyScalar(0.4)));orbit.update();   // si parte vicini...
+    camTw={t:0,d:2.2,p0:camera.position.clone(),t0:orbit.target.clone(),p1,t1};                      // ...e ci si allontana piano
+    const t0=performance.now(),D=2000;
+    const step=()=>{const k=Math.min(1,(performance.now()-t0)/D);setA(k);if(k<1)requestAnimationFrame(step);};step();
+    await fade(false);
+  }finally{ovBusy=false;window.setAsm&&setTimeout(()=>window.setAsm(1),2200);}
+}
 $('btnEdif').onclick=goOverview;
+const SWEEP=2*Math.PI/70;
 let swAmp=0,swPh=0,idleOn=false,idleRun=false,idleT=0,idlePrev=0,lastAct=0;
 const idleStop=()=>{lastAct=performance.now();idleRun=false;};
 addEventListener('keydown',e=>{if(/^(Arrow|Key[WASDQE]|Space|Shift)/.test(e.code))idleStop();});
@@ -1209,48 +1529,120 @@ canvas.addEventListener('pointermove',e=>{if(e.buttons)idleStop();});
 onRoomChanged=r=>{
   idleOn=true;idleRun=false;lastAct=performance.now()-1500;
   mapOpen=false;document.body.classList.remove('map');
-  setCrumbs([...crumbBase(),...(FLN[r.floorKey]?[{t:FLN[r.floorKey],hv:r.floorKey,go:()=>{goOverview();const f=floorG.find(x=>x.key===r.floorKey);if(f){focusFloor(f);refreshMap();}}}]:[]),{t:r.title||(NAMES[r.placement.room]||r.placement.room)}]);
+  setCrumbs([...crumbBase(),...(FLN[r.floorKey]?[{t:FLN[r.floorKey],hv:r.floorKey,go:()=>{goOverview();const f=floorG.find(x=>x.key===r.floorKey);if(f){focusFloor(f);refreshMap();}}}]:[]),{t:r.title||(NAMES[r.placement.room]||r.placement.room)}]);setRoomNav(r);
   $('btnEdif').hidden=false;$('floorsBox').style.visibility='hidden';
   cool=performance.now()+2500;doors.forEach(d=>d._seen=false);hidePop();
 };
 
-// --- intro con sottotitoli ---
-let introSkip=false;
-async function runIntro(){
-  let subs=[{t:0.8,d:6,text:'Macao nasce nel 2012 dall’occupazione di Torre Galfa'}];
-  try{const r=await fetch('intro/sottotitoli.json');if(r.ok){const j=await r.json();if(Array.isArray(j)&&j.length)subs=j;}}catch(e){}
-  const el=$('sub').firstChild;let t=0;
-  for(const s of subs){
-    const w=(s.t-t)*1000;if(w>0)await wait(w);
-    if(introSkip)break;
-    el.textContent=s.text;el.classList.add('on');
-    await wait(s.d*1000);el.classList.remove('on');await wait(500);
-    t=s.t+s.d+0.5;
-    if(introSkip)break;
-  }
-  el.classList.remove('on');
+// --- intro: audio + sottotitoli sincronizzati ---
+let introSkip=false,introAudio=null,introSubs=[],introTimer=null,START=54,ENTRA_AT=70;
+window.introClock=()=>(introAudio&&!introAudio.paused&&introAudio.currentTime>=START-0.5)?introAudio.currentTime-START:null;
+function startIntro(){
+  fetch('intro/sottotitoli.json').then(r=>r.ok?r.json():[]).then(j=>{if(Array.isArray(j))introSubs=j.flatMap(x=>{const p=splitS(x.text),n=p.reduce((a,b)=>a+b.length,0)||1;let t=x.t;return p.map(y=>{const d=x.d*y.length/n;const o={t:t,d:d,text:y};t+=d;return o;});});}).catch(()=>{});
+  const a=introAudio=new Audio('intro/intro.m4a');a.preload='auto';
+  const el=$('sub').firstChild;let started=false,cur=-1;
+  const hint=document.createElement('div');hint.id='audHint';hint.textContent='Clicca per attivare l’audio';hint.hidden=true;$('home').appendChild(hint);setTimeout(()=>{if(!started)hint.hidden=false;},3000);
+  const tick=()=>{
+    const c=a.currentTime;let k=-1;
+    if(!introDone&&c>=ENTRA_AT){introDone=true;tryReady();}   // Entra compare quando viene detto «Macao»
+    for(let i=0;i<introSubs.length;i++)if(c>=introSubs[i].t&&c<introSubs[i].t+introSubs[i].d){k=i;break;}
+    if(k!==cur){cur=k;if(k<0)el.classList.remove('on');else{el.textContent=fmtSub(introSubs[k].text);el.classList.add('on');}}
+  };
+  const begin=()=>{
+    if(started)return;started=true;hint.remove();
+    introTimer=setInterval(tick,120);
+  };
+  const play=()=>{
+    const go=()=>{try{a.currentTime=START;}catch(e){}return a.play();};
+    const kick=()=>{go().then(begin).catch(()=>{});};
+    if(a.readyState>=1)kick();else a.addEventListener('loadedmetadata',kick,{once:true});
+  };
+  play();
+  // se il browser blocca l'audio automatico, parte al primo gesto
+  const g=()=>{if(!started){const go2=()=>{try{a.currentTime=START;}catch(e){}a.play().then(begin).catch(()=>{});};go2();}removeEventListener('pointerdown',g,true);removeEventListener('keydown',g,true);};
+  addEventListener('pointerdown',g,true);addEventListener('keydown',g,true);
+  // senza audio (bloccato) l'Entra compare comunque dopo qualche secondo
+  setTimeout(()=>{if(!started){introDone=true;tryReady();}},8000);
 }
-$('skip').onclick=()=>{introSkip=true;};
+function stopIntro(){
+  clearInterval(introTimer);const a=introAudio;if(!a)return;
+  const el=$('sub').firstChild;el.classList.remove('on');
+  let v=a.volume;const f=setInterval(()=>{v-=0.1;if(v<=0.02){clearInterval(f);a.pause();}else a.volume=v;},80);
+}
+$('skip').onclick=()=>{if(roomIntroOn&&roomIntroCancel){roomIntroCancel();return;}introDone=true;$('skip').hidden=true;try{window.facSkip&&window.facSkip();}catch(e){}tryReady();};
 function tryReady(){
-  if(introDone&&siteReady){$('enter').hidden=false;$('skip').hidden=true;$('hload').textContent='';
+  if(introSkip&&siteReady){introSkip=false;$('skip').hidden=true;$('hload').textContent='';$('enter').onclick();return;}
+  if(introDone&&siteReady){document.body.classList.remove('nobar');$('enter').hidden=false;$('skip').hidden=true;$('hload').textContent='';
     setTimeout(()=>{try{streamRoom('salone',()=>{});}catch(e){}},500);}
   else if(introDone)$('hload').textContent='Carico l’edificio…';
 }
 
 // --- entrata nel salone + spiegazione ---
-$('enter').onclick=async()=>{
-  const r=SAL();if(!r)return;
-  $('enter').hidden=true;
-  $('guide').hidden=false;guideOpen=true;requestAnimationFrame(()=>$('guide').classList.add('on'));
-  $('home').classList.add('out');
-  $('go').disabled=true;$('go').textContent='Carico…';
-  try{
-    await enterRoom(r,x=>{$('go').textContent='Carico '+Math.round(x*100)+'%';});
-    $('go').disabled=false;$('go').textContent='Inizia';
-  }catch(e){console.error(e);$('go').textContent='Errore, riprova';$('enter').hidden=false;}
+let roomIntroOn=false,roomIntroCancel=null;
+const _sb=t=>[[t,Math.max(5000,t.length*60)]];const seenIntro=new Set();
+const ROOM_TXT={
+ palestra:'Alessandro, Valerio e Andrea scendono le scale con il chiarore che ancora filtra dal lucernaio. Un gradino alla volta di questa palazzina liberty fino al seminterrato, dove sorge la palestra.',
+ riunioni:'Qui c’è un’assemblea generale di lunedì e una pista stracolma di sabato, gestite dalle stesse persone, sotto la stessa sigla.',
+ cinema:'C’è un cinema che pulsa, anche fuori dai meccanismi del mercato: uno che resiste, produce, crea.',
+ lettura:'È uno spazio nato dalla coprogettazione, che ha permesso di trascorrere intere giornate lavorando in una comunità coesa per un luogo che potrà essere abitato anche da altri.',
+ freeshop:'I freeshop sono nati come luoghi di rivendicazione e di critica al moderno e insensato consumismo, per invogliare le persone a scambiarsi abiti, libri e oggetti piuttosto che acquistarli.',
+ soffitta:'Al livello più alto si trovano due hangar impressionanti, sotto il tetto sostenuto da archi di cemento, di una bellezza sospesa.'
 };
+const ROOM_SUBS={};const SALONE_SUBS_TXT='Il grande salone liberty balconato, che accoglie chi entra, lascia a bocca aperta con la sua bellezza. A Berlino non ce l’hanno un posto così.';for(const k in ROOM_TXT)ROOM_SUBS[k]=expandS(_sb(ROOM_TXT[k]));
+// righe mostrate al passaggio sul nome della stanza
+(function(){const wrap=(t,n)=>{const o=[];let l='';t.split(' ').forEach(w=>{if((l+' '+w).trim().length>n&&l){o.push(l);l=w;}else l=(l+' '+w).trim();});if(l)o.push(l);return o;};
+ for(const k in ROOM_TXT)DESC[k]=[ROOM_TXT[k]];DESC.salone=[SALONE_SUBS_TXT];})();
+const roomNeedsIntro=r=>{const k=r.placement?r.placement.room:r.key;return !!ROOM_SUBS[k]&&!seenIntro.has(k);};
+function introFor(r){
+  const key=r.placement?r.placement.room:r.key;const subs=ROOM_SUBS[key];
+  if(!subs||seenIntro.has(key)){setA(1);return;}
+  seenIntro.add(key);
+  roomIntro(subs,6000);   // non blocca: si può già guardare e muoversi
+}
+const SALONE_SUBS=[['Il grande salone liberty balconato, che accoglie chi entra, lascia a bocca aperta con la sua bellezza.',6500],['Ogni frammento del grande salone porta in superficie il suo carico di memoria, quella della vita dell’edificio e di chi lo ha abitato.',8000],['A Berlino non ce l’hanno un posto così.',4000]];
+ROOM_SUBS.salone=expandS(SALONE_SUBS);
+const voiceOn=()=>!!(introAudio&&!introAudio.paused&&!introAudio.ended);
+function roomIntro(SUBS=SALONE_SUBS,APP=8000){
+  return new Promise(res=>{
+    roomIntroOn=true;const el=$('sub').firstChild;let done=false,raf=0,tm=[];
+    const t0=performance.now();
+    const finish=()=>{if(done)return;done=true;cancelAnimationFrame(raf);tm.forEach(clearTimeout);if(!voiceOn())el.classList.remove('on');setA(1);roomIntroOn=false;roomIntroCancel=null;res();};
+    roomIntroCancel=finish;
+    const a0=asmNow;const step=()=>{const k=Math.min(1,(performance.now()-t0)/APP);setA(a0+(1-a0)*k);if(k<1)raf=requestAnimationFrame(step);};step();
+    let at=600;
+    SUBS.forEach(([t,d],i)=>{
+      tm.push(setTimeout(()=>{if(voiceOn())return;el.textContent=fmtSub(t);el.classList.add('on');},at));
+      tm.push(setTimeout(()=>{if(!voiceOn())el.classList.remove('on');},at+d));
+      at+=d+700;
+    });
+    tm.push(setTimeout(finish,at+300));
+  });
+}
+function showGuide(){
+  $('go').disabled=false;$('go').textContent='Inizia';document.body.classList.remove('nobar');
+  $('guide').hidden=false;guideOpen=true;requestAnimationFrame(()=>$('guide').classList.add('on'));
+  document.body.classList.remove('nobar');   // la barra riappare, oscurata dalle istruzioni
+}
+$('enter').onclick=async()=>{
+  stopIntro();   // l'audio della facciata finisce
+  const r=SAL();if(!r)return;
+  $('enter').hidden=true;$('skip').hidden=true;
+  guideOpen=true;guideWant=false;setA(0);
+  $('home').classList.add('out');
+  try{
+    await enterRoom(r,null);
+    seenIntro.add('salone');
+    showGuide();                         // le istruzioni subito
+    pendSalone=true;preAssemble();                    // l'intro del salone parte quando si chiude la guida
+    if(guideWant){guideWant=false;$('go').click();}
+  }catch(e){console.error(e);$('enter').hidden=false;setA(1);}
+};
+let pendSalone=false,preRaf=0;
+function preAssemble(){cancelAnimationFrame(preRaf);const t0=performance.now();const f=()=>{const t=Math.min(1,(performance.now()-t0)/14000);setA(0.4*(1-Math.pow(1-t,2)));if(t<1)preRaf=requestAnimationFrame(f);};f();}
 $('go').onclick=()=>{
+  if(pendSalone){pendSalone=false;cancelAnimationFrame(preRaf);roomIntro(ROOM_SUBS.salone,6000);}   // non blocca la navigazione
   guideRestore();guideOpen=false;$('guide').classList.remove('on');
+  document.body.classList.remove('nobar');
   setTimeout(()=>{$('guide').hidden=true;},900);
 };
 
@@ -1265,8 +1657,11 @@ async function goToRoom(name){
   const tgt=Object.values(rooms).find(o=>o.placement&&o.placement.room===name);if(!tgt)return;
   hidePop();await fade(true);
   leaveRoomCtx();
-  try{await enterRoom(tgt,null);}catch(e){console.error(e);}
+  if(roomIntroOn&&roomIntroCancel)roomIntroCancel();
+  setA(roomNeedsIntro(tgt)?0:1);
+  try{await enterRoom(tgt,null);}catch(e){console.error(e);setA(1);}
   await fade(false);
+  try{introFor(tgt);}catch(e){console.error(e);setA(1);}
 }
 let popDoor=null;
 $('dpGo').onclick=()=>{const d=popDoor;hidePop();if(d)goToRoom(d.a);};
@@ -1331,15 +1726,19 @@ let entering=false;
 async function enterDirect(r){
   if(entering)return;entering=true;
   setHov(null);commitHov(null);$('rc').hidden=true;$tipHide();
+  if(roomIntroOn&&roomIntroCancel)roomIntroCancel();
   await fade(true);
-  try{resetFocus();await enterRoom(r,null);}catch(e){console.error(e);}
-  await fade(false);entering=false;
+  setA(roomNeedsIntro(r)?0:1);
+  try{resetFocus();await enterRoom(r,null);}catch(e){console.error(e);setA(1);}
+  await fade(false);
+  try{introFor(r);}catch(e){console.error(e);setA(1);}
+  entering=false;
 }
 function hoverTick(dt){
   if(candR!==hovR){candT+=dt;if(candT>(candR?0.18:0.35))commitHov(candR);}
-  orbit.autoRotate=(mode==='edificio'&&!orbDown&&!hovR&&!camTw&&$('rc').hidden);
+  orbit.autoRotate=(mode==='edificio'&&!orbDown&&(!hovR||navHov)&&!camTw&&$('rc').hidden);
   const k=1-Math.exp(-dt*3.5),ed=mode==='edificio';
-  if(camTw){camTw.t=Math.min(1,camTw.t+dt/0.9);const e=camTw.t*camTw.t*(3-2*camTw.t);
+  if(camTw){camTw.t=Math.min(1,camTw.t+dt/(camTw.d||0.9));const e=camTw.t*camTw.t*(3-2*camTw.t);
     camera.position.lerpVectors(camTw.p0,camTw.p1,e);orbit.target.lerpVectors(camTw.t0,camTw.t1,e);orbit.update();if(camTw.t>=1)camTw=null;}
   const inHov=r=>ed&&hovR&&hovG.includes(r);
   for(const n in rooms){const r=rooms[n];if(!r.m.uniforms.dimAmt)continue;
@@ -1349,7 +1748,7 @@ function hoverTick(dt){
     r.m.uniforms.dimAmt.value=r.dm;r.m.uniforms.soft.value=uSoft.value*(1-r.hl);
     if(Math.abs(r.hl-(r.hlA||0))>0.02||(r.hl<0.02&&r.hlA)){r.hlA=r.hl<0.02?0:r.hl;applyRoom(r);}}
   // la planimetria sopra la stanza evidenziata sfuma via
-  hA+=(((ed&&hovR)?1:0)-hA)*k;
+  hA+=(0-hA)*k;   // i muri non spariscono più sopra la stanza evidenziata
   for(const f of floorG){const u=f.mat&&f.mat.uniforms;if(!u)continue;
     const on=f.level>=hLevel;u.hA.value=on?hA:0;u.hn.value=Math.min(4,hBoxes.length);
     for(let i=0;i<4;i++){const b=hBoxes[i]||[0,0,0,0];u.hb.value[i].set(b[0],b[1],b[2],b[3]);}}
@@ -1380,7 +1779,7 @@ siteTick=dt=>{
   {const act=idleOn&&mode==='walk'&&ctx.type==='room'&&!popOpen&&(guideOpen||performance.now()-lastAct>1500);
    if(mode!=='walk')swAmp=0;
    swAmp+=((act?1:0)-swAmp)*(1-Math.exp(-dt*(act?1.2:5)));
-   if(swAmp>0.002&&mode==='walk'){swPh+=dt*0.5;walk.yaw+=0.075*Math.cos(swPh)*swAmp*dt;applyWalk();}}
+   if(swAmp>0.002&&mode==='walk'){walk.yaw+=SWEEP*swAmp*dt;applyWalk();}}
   if(guideOpen||popOpen){for(const k in keys)keys[k]=false;}
   if(mode!=='walk'||ctx.type!=='room'||!curKeyName||guideOpen||popOpen||performance.now()<cool)return;
   for(const d of doors){
@@ -1426,7 +1825,12 @@ loadDoors();
 load(p=>{$('hload').textContent='Carico l’edificio… '+Math.round(p*100)+'%';})
   .then(()=>{$('hload').textContent='';tryReady();})
   .catch(err=>{console.error(err);$('hload').textContent='Errore nel caricamento: '+err.message+' (non aprire index.html con doppio clic: usa avvia_con_chrome.command o avvia.command)';});
-$('skip').hidden=true;introDone=true;tryReady();
+$('skip').hidden=true;
+{const cv=$('cover');let go=false;
+ const enter=()=>{if(go)return;go=true;cv.classList.add('out');setTimeout(()=>cv.remove(),1000);try{window.facStart&&window.facStart();}catch(e){}document.body.classList.add('nobar');$('skip').hidden=false;startIntro();};
+ cv.addEventListener('click',enter);
+ cv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter();}});
+ addEventListener('keydown',e=>{if(!go&&(e.key==='Enter'||e.key===' ')){e.preventDefault();enter();}},true);}
 
 
 // ===== cursore personalizzato + navigazione con il mouse (stile Street View) =====
@@ -1450,7 +1854,7 @@ function turnCur(z){
   }
   return curCache[k];
 }
-const zoneOf=(x,y)=>x<innerWidth*0.12?'L':x>innerWidth*0.88?'R':y>innerHeight*0.85?'B':y<innerHeight*0.15?'T':null;
+const zoneOf=(x,y)=>null;
 const walkOK=()=>mode==='walk'&&ctx.type==='room'&&!guideOpen&&!popOpen;
 addEventListener('pointermove',e=>{
   if(e.pointerType&&e.pointerType!=='mouse')return;
@@ -1465,7 +1869,7 @@ addEventListener('pointermove',e=>{
     if(key!==curRot){curRot=key;canvas.style.cursor=val;}
   }else if(curRot!==null){curRot=null;canvas.style.cursor='';}
 },{passive:true});
-$('guide').addEventListener('click',e=>{if(!$('go').disabled&&e.target!==$('go'))$('go').click();});
+$('guide').addEventListener('click',e=>{if(e.target===$('go'))return;if(!$('go').disabled)$('go').click();else guideWant=true;});
 
 // click sulla scena = vai in quel punto (trascinare continua a ruotare lo sguardo)
 let cmDown=null,mvA=null;
@@ -1511,6 +1915,9 @@ siteTick=dt=>{
   }
   _st(dt);
 };
+
+// barra di navigazione in scala con la larghezza (Figma 1440): più piccola su schermi stretti
+(function(){const f=()=>document.documentElement.style.setProperty('--bk',String(Math.max(.5,Math.min(.95,innerWidth/1440*.95))));f();addEventListener('resize',f);})();
 
 requestAnimationFrame(tick);
 })();

@@ -9,7 +9,9 @@ home.insertBefore(cv,img.nextSibling);
 const gl=cv.getContext('webgl',{antialias:false,alpha:false});
 if(!gl)return;img.style.display='none';                       // senza WebGL resta l'immagine
 // Vista dalla strada: la facciata intera, vista da lontano, come in Blender.
-const MAXYAW=0.1, MAXPITCH=0.0;    // rotazione col mouse (radianti)
+const ZOOM=0.3,ZOOM_T=18;   // zoom in lento verso la porta (centro schermo): +30% in 18 s
+const APP_T=14;   // secondi (audio) alla comparsa completa = inizio 3° sottotitolo (68 s - 54 s)
+const MAXYAW=0.055, MAXPITCH=0.0;    // rotazione col mouse (radianti)
 const PAN=0.0;                       // metri di spostamento laterale col mouse
 const DIST=5.8;                      // distanza dalla facciata in metri
 const PITCH0=-0.04;const ZOFF=0;const EYE=0.9;                       // altezza degli occhi in metri
@@ -17,12 +19,12 @@ const FOV=30;                        // gradi (verticale)
 const PT=0.0034;                      // dimensione dei punti in metri
 const FRAC=1.0;                     // quota dei punti della facciata disegnata
 const F=1/Math.tan(FOV*Math.PI/360);
-const vs=`attribute vec3 p;attribute vec3 c;uniform vec3 ctr;uniform vec2 yp;uniform float asp;uniform float D,sz;uniform float scl;uniform float uD;varying vec3 v;
-void main(){float j1=fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453),j2=fract(sin(dot(p,vec3(39.346,11.135,83.155)))*24634.6345),j3=fract(sin(dot(p,vec3(26.651,63.721,91.337)))*27182.8183);vec3 q=p-ctr+vec3(0.0,D,0.0)+((uD>0.5)?(vec3(j3,j1,j2)-0.5)*2.0*(0.02+0.5*j2*j2*j2*j2):(vec3(j1,j2,j3)-0.5)*0.022);float cy=cos(yp.x),sy=sin(yp.x),cp=cos(yp.y),sp=sin(yp.y);
+const vs=`attribute vec3 p;attribute vec3 c;uniform vec3 ctr;uniform vec2 yp;uniform float asp;uniform float D,sz;uniform float scl;uniform float uD;uniform float uA;uniform float kp;uniform float uZ;varying vec3 v;
+void main(){float j1=fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453),j2=fract(sin(dot(p,vec3(39.346,11.135,83.155)))*24634.6345),j3=fract(sin(dot(p,vec3(26.651,63.721,91.337)))*27182.8183);vec3 q=p-ctr+vec3(0.0,D,0.0)+((uD>0.5)?(vec3(j3,j1,j2)-0.5)*2.0*(0.02+0.5*j2*j2*j2*j2):(vec3(j1,j2,j3)-0.5)*vec3(0.05,0.16,0.05));float lum=dot(c,vec3(0.33));float pr=clamp(uA,0.0,1.0);pr=pr*pr*(3.0-2.0*pr);float key=0.82*j2+0.18*(1.0-lum);float tk=smoothstep(key*0.9,key*0.9+0.22,pr*1.12);float cy=cos(yp.x),sy=sin(yp.x),cp=cos(yp.y),sp=sin(yp.y);
  vec3 r=vec3(q.x*cy+q.y*sy,-q.x*sy+q.y*cy,q.z);        // rotazione intorno a z (yaw)
  r=vec3(r.x,r.y*cp-r.z*sp,r.y*sp+r.z*cp);               // pitch intorno a x
- float Z=r.y;gl_Position=vec4(r.x*${F.toFixed(4)}/asp,r.z*${F.toFixed(4)},(Z-1.2),Z);
- gl_PointSize=clamp(sz*scl/Z*mix(0.6,1.0,smoothstep(1.0,9.0,Z))*(0.8+0.4*j1),2.0,40.0);v=min(c*(0.9+0.4*j2)*1.1,vec3(1.0));if(uD>0.5&&j1>0.12)gl_Position=vec4(2.0,2.0,2.0,1.0);}`;
+ float Z=r.y;gl_Position=vec4(r.x*${F.toFixed(4)}*uZ/asp,r.z*${F.toFixed(4)}*uZ,(Z-1.2),Z);
+ gl_PointSize=clamp(uZ*sz*scl/Z*mix(0.6,1.0,smoothstep(1.0,9.0,Z))*(0.62+0.76*j1),2.0,40.0);v=min(c*(0.9+0.4*j2)*1.1,vec3(1.0));if(uD>0.5&&j1>0.05)gl_Position=vec4(2.0,2.0,2.0,1.0);if(j3>kp)gl_Position=vec4(2.0,2.0,2.0,1.0);gl_PointSize*=mix(0.45,1.0,tk);v*=mix(0.25,1.0,pr);if(tk<=0.0)gl_Position=vec4(2.0,2.0,2.0,1.0);}`;
 const fs=`precision mediump float;varying vec3 v;void main(){if(length(gl_PointCoord-0.5)>0.5)discard;gl_FragColor=vec4(v,1.0);}`;
 function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
 let pr;try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw gl.getProgramInfoLog(pr);}catch(e){console.warn('facciata3d',e);return}
@@ -57,14 +59,14 @@ Promise.all([fetch('data/facciata.json').then(r=>r.json()),fetch('data/facciata.
   const pos=new Float32Array((N+M)*3);
   for(let i=0;i<N*3;i++){const a=i%3;pos[i]=(q[i]+32768)/65535*(mx[a]-mn[a])+mn[a];}
   pos.set(fp,N*3);const cc=new Uint8Array((N+M)*3);cc.set(col,0);cc.set(fc,N*3);
-  ctr=[(mn[0]+mx[0])/2+1.55,-1.8,EYE+ZOFF];
+  ctr=[(mn[0]+mx[0])/2+1.55-0.07,-1.8,EYE+ZOFF];
   const mk=(d,loc,n,t,norm)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,loc);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,t,norm,0,0)};
   mk(pos,'p',3,gl.FLOAT,false);mk(cc,'c',3,gl.UNSIGNED_BYTE,true);
   gl.enable(gl.DEPTH_TEST);gl.clearColor(18/255,18/255,18/255,1);
   ready=true;cv.style.opacity=1;setTimeout(()=>{img.style.visibility='hidden'},1300);
 }).catch(e=>console.warn('facciata3d',e));
 // movimento: target in [-1,1], smorzato
-let tx=0,ty=0,cx=0,cy=0,drag=false,lx=0,ly=0,t0=performance.now();
+let tA=0,started=false,tx=0,ty=0,cx=0,cy=0,drag=false,lx=0,ly=0,t0=performance.now();
 addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){drag=true;}});
 addEventListener('pointerup',()=>{drag=false});
 function frame(t){
@@ -73,12 +75,14 @@ function frame(t){
   const dpr=Math.min(devicePixelRatio||1,2),W=Math.round(innerWidth*dpr),H=Math.round(innerHeight*dpr);
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
   const s=(t-t0)/1000,idle=Math.min(1,Math.max(0,1-Math.hypot(tx,ty)*4));
-  const ax=Math.sin(s*0.25)*0.85, ay=0;   // leggera oscillazione a riposo
-  cx+=(ax-cx)*0.035;cy+=(ay-cy)*0.035;
+  const ax=0, ay=0;   // nessuna rotazione: solo zoom in
+  cx+=(ax-cx)*0.05;cy+=(ay-cy)*0.05;
   gl.viewport(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.uniform3fv(L('ctr'),[ctr[0]+cx*PAN,ctr[1],ctr[2]]);gl.uniform2f(L('yp'),-cx*MAXYAW,PITCH0+cy*MAXPITCH);
-  gl.uniform1f(L('asp'),W/H);gl.uniform1f(L('D'),DIST);gl.uniform1f(L('sz'),PT);gl.uniform1f(L('scl'),H/(2*Math.tan(FOV*Math.PI/360)));
-  gl.uniform1f(L('uD'),0);gl.drawArrays(gl.POINTS,0,Math.floor(N*FRAC));gl.uniform1f(L('uD'),1);gl.drawArrays(gl.POINTS,0,Math.floor(N*0.13));gl.uniform1f(L('uD'),0);gl.drawArrays(gl.POINTS,N,M);
+  {let el=started?(t-tA)/1000:0;const ck=window.introClock&&window.introClock();if(ck!=null&&started&&!skipped)el=Math.max(0,ck);gl.uniform1f(L('uA'),started?Math.min(1,el/APP_T):0);{const k=Math.min(1,el/ZOOM_T);const br=0.13*Math.min(1,Math.max(0,(el-ZOOM_T)/4))*Math.sin(Math.max(0,el-ZOOM_T)*0.4);gl.uniform1f(L('uZ'),1+ZOOM*(1-Math.pow(1-k,2))+br);}}gl.uniform1f(L('asp'),W/H);gl.uniform1f(L('D'),DIST);gl.uniform1f(L('sz'),PT);gl.uniform1f(L('scl'),H/(2*Math.tan(FOV*Math.PI/360)));
+  gl.uniform1f(L('uD'),0);gl.uniform1f(L('kp'),0.6);gl.drawArrays(gl.POINTS,0,Math.floor(N*FRAC));gl.uniform1f(L('uD'),1);gl.uniform1f(L('kp'),1.0);gl.drawArrays(gl.POINTS,0,N);gl.uniform1f(L('uD'),0);gl.drawArrays(gl.POINTS,N,M);
 }
+let skipped=false;window.facSkip=()=>{skipped=true;started=true;tA=performance.now()-APP_T*1000;};
+window.facStart=()=>{if(!started){started=true;tA=performance.now();}};
 requestAnimationFrame(frame);
 })();
