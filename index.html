@@ -14,9 +14,10 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 canvas.look{cursor:crosshair}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style>@font-face{font-family:"ABC Monument Grotesk";src:url("fonts/ABCMonumentGrotesk-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"ABC Monument Grotesk";src:url("fonts/ABCMonumentGrotesk-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Druk Cond";src:url("fonts/DrukCond-Super.woff2") format("woff2");font-weight:900;font-display:swap}
+<style>@font-face{font-family:"ABC Monument Grotesk";src:url("fonts/ABCMonumentGrotesk-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"ABC Monument Grotesk";src:url("fonts/ABCMonumentGrotesk-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Druk Cond";src:url("fonts/Druk%20Cond%20Super.otf") format("opentype");font-weight:900;font-display:swap}
+@font-face{font-family:"ABC Monument Grotesk Mono";src:url("fonts/ABCMonumentGroteskMono-Regular.otf") format("opentype");font-weight:400;font-display:swap}
 :root{--rosso:#c50a0a;--nero:#090808;--fnav:"ABC Monument Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;--flogo:"Druk Cond","Anton","Impact","Haettenschweiler","Arial Narrow",sans-serif}
 html,body{background:var(--nero)}
 #bar{position:fixed;left:0;right:0;top:0;height:60px;z-index:30;pointer-events:none;font:700 15px/13px var(--fnav);color:var(--rosso)}
@@ -169,6 +170,33 @@ body.map #logo{color:var(--rosso)}
 #mapMenu{height:22px}
 
 #cur{display:none!important}
+
+/* ===== evidenziatori uniformi: altezza 14px, dal rigo di base poco sopra le maiuscole ===== */
+:root{--hh:14px;--ll:15.5px}
+#crumbs{align-items:flex-start!important;gap:0}
+#crumbs button,#crumbs span.cur{height:var(--hh)!important;line-height:var(--ll)!important;padding:0 0 0 15px!important;margin:0!important;display:block!important;white-space:nowrap}
+#crumbs svg.ar{top:4.5px!important}
+#crumbs button:hover,#crumbs button:active{text-decoration:none!important}
+#crumbs button.on,#crumbs button:active{background:var(--rosso)!important}
+#mapMenu{margin-top:0!important;height:var(--hh)!important}
+#mapMenu .mm1,#mapMenu .mm2{display:flex;flex-direction:column;align-items:stretch}
+#mapMenu .mi{height:var(--hh)!important;line-height:var(--ll)!important;min-width:0!important;padding:0 0 0 15px!important;margin:0}
+#mapMenu .mi svg{top:4.5px!important}
+#mapMenu .mi::before{top:0!important;bottom:0!important;height:auto!important;background:var(--grigio)}
+#mapMenu .mi:hover::before{opacity:1}
+#mapMenu .mi.on::before,#mapMenu .mi:active::before{opacity:1;background:var(--rosso)}
+#mapMenu .mm2 .mi:hover svg,#mapMenu .mm1 .mi:hover svg{display:block}
+#mapMenu .mi span{text-decoration:none!important}
+#tip{height:var(--hh)!important;line-height:var(--ll)!important;background:var(--grigio)!important;padding:0 0 0 15px!important;transform:translate(22px,-7px)!important}
+#tip.dn{background:var(--rosso)!important}
+#tip::before{left:3px!important;top:4.5px!important}
+/* frecce solo su voce evidenziata (hover o selezionata); hover = colore dello sfondo */
+#mapMenu .mi svg{display:none!important}
+#mapMenu .mi:hover svg,#mapMenu .mi.on svg,#mapMenu .mi:active svg{display:block!important}
+#mapMenu .mi::before{background:#121212!important}
+#mapMenu .mi.on::before,#mapMenu .mi:active::before{background:var(--rosso)!important}
+#tip{background:#121212!important}
+#tip.dn{background:var(--rosso)!important}
 </style>
 </head>
 <body>
@@ -1108,7 +1136,7 @@ function renderMenu(){
   });
   wrap.appendChild(c1);
   if(focusF){
-    const c2=document.createElement('div');c2.className='mm2';c2.style.marginTop=(idx*19)+'px';
+    const c2=document.createElement('div');c2.className='mm2';c2.style.marginTop=(idx*14)+'px';
     const seen=new Set();
     Object.values(rooms).filter(r=>r.placement&&r.floorKey===focusF.key).forEach(r=>{
       const nm=r.title||(NAMES[r.placement.room]||r.placement.room);if(seen.has(nm))return;seen.add(nm);
@@ -1384,6 +1412,8 @@ function arrowCur(rot){
   }
   return curCache[q];
 }
+addEventListener('pointerdown',()=>{$('tip').classList.add('dn');},true);
+addEventListener('pointerup',()=>{$('tip').classList.remove('dn');},true);
 addEventListener('pointermove',e=>{
   if(e.pointerType&&e.pointerType!=='mouse')return;
   const on=e.target===canvas&&mode==='walk'&&ctx.type==='room'&&!guideOpen&&!popOpen&&!e.buttons;
