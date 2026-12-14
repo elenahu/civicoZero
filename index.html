@@ -506,6 +506,89 @@ body.arch #nArc{background:var(--rosso)!important}
 #arch .ar:hover::before{opacity:1}
 
 #enter{top:calc(50% + 62px)!important}
+
+/* logo: riquadro rosso con scritta bianca (Figma 490:707) */
+body #logo,body.rnav #logo,body.map #logo,body.mnav.mfocus #logo{background:var(--rosso)!important;color:#fff!important;display:inline-block!important;padding:.045em .035em .02em!important;line-height:.74!important;box-sizing:content-box!important;margin-top:0!important;letter-spacing:0!important;transform:none!important}
+
+/* ENTRA: bottone come nella UI (nav), ingrandito x2.2 (Figma 1477:1042) */
+#enter{font:400 33px/34px var(--fnav)!important;letter-spacing:0!important;text-transform:none!important;height:31px!important;padding:0 13px 0 33px!important;background:#121212!important;color:#fff!important;transform:translate(-50%,-50%)!important;top:calc(50% + 62px)!important}
+#enter:hover,#enter:active{background:var(--rosso)!important;color:#fff!important}
+#enter svg.ar{display:block!important;width:15.4px!important;height:15.4px!important;left:9px!important;top:10px!important;color:#fff!important}
+
+/* sottotitoli su sfondo chiaro */
+#sub span{transition:opacity .5s,color .35s ease,text-shadow .35s ease!important}
+#sub.lt span{color:#121212!important;text-shadow:0 0 6px rgba(255,255,255,.55)!important}
+#enter svg.ar,#enter:hover svg.ar,#enter:active svg.ar{display:block!important}
+#enter:hover svg.ar,#enter:active svg.ar{visibility:visible!important;color:#fff!important}
+body #logo,body.rnav #logo,body.map #logo,body.mnav.mfocus #logo{padding:.075em .06em .005em .04em!important}
+body #logo,body.rnav #logo,body.map #logo,body.mnav.mfocus #logo{padding:.13em .07em .035em .05em!important;line-height:.72!important}
+
+/* Archivio: all'hover si allunga e scrive "Archivio <stanza>" */
+#nArc .ax{display:inline-block;overflow:hidden;vertical-align:top;white-space:pre;max-width:0;opacity:0;transition:max-width .35s var(--ez),opacity .25s var(--ez)}
+#nArc:hover .ax,#nArc:active .ax,body.arch #nArc .ax{max-width:14em;opacity:1}
+#nArc{padding-right:0;transition:background-color .28s var(--ez),padding .35s var(--ez)!important}
+#nArc:hover,#nArc:active,body.arch #nArc{padding-right:6px!important}
+
+/* logo = altezza delle due righe di nav */
+body #logo,body.rnav #logo,body.map #logo,body.mnav.mfocus #logo{font-size:calc(35.9px*var(--bk,1))!important;line-height:.72!important}
+#nRow2{margin-top:calc(1px*var(--bk,1))!important}
+
+/* Archivio hover: evidenziazione a filo con fine testo (destra) e base, un po' più alta sopra e lunga a sinistra */
+#nArc:hover,#nArc:active,body.arch #nArc{padding-right:0!important;box-shadow:0 -2px 0 var(--rosso)}
+#nArc:hover .ar,#nArc:active .ar{top:auto!important;bottom:1.5px}
+#clist .it{transition:transform .28s cubic-bezier(.22,.8,.25,1),font-size .28s cubic-bezier(.22,.8,.25,1),color .15s ease!important}
+
+/* ENTRA: stessa regola di Archivio (a filo a destra e sulla base, più alto sopra, lungo a sinistra) */
+#enter{padding-right:0!important;box-shadow:0 -4.4px 0 #121212}
+#enter:hover,#enter:active{box-shadow:0 -4.4px 0 var(--rosso)}
+#enter:hover svg.ar,#enter:active svg.ar{top:auto!important;bottom:3.5px!important}
+body #logo,body.rnav #logo,body.map #logo,body.mnav.mfocus #logo{background:#121212!important}
+body #logo{transition:background-color .28s var(--ez)}
+body #logo:hover,body.rnav #logo:hover,body.map #logo:hover,body.mnav.mfocus #logo:hover{background:var(--rosso)!important}
+
+/* ===== INTRO al sito (Figma Intro 1-5) ===== */
+#intro{position:fixed;inset:0;z-index:90;background:#121212;color:#fff;overflow:hidden;transition:opacity .8s ease;user-select:none}
+#intro[hidden]{display:none}
+#intro.out{opacity:0;pointer-events:none}
+#intro .il{position:absolute;left:0;right:0;top:26.3vh;text-align:center}
+#intro .il p,#intro .ic p{margin:0;font-family:var(--flogo);font-weight:900;text-transform:uppercase;white-space:nowrap;color:#fff}
+#intro .il p{font-size:min(120px,8.333vw,13.33vh);line-height:1;letter-spacing:.01em;opacity:0;transition:opacity 1s ease}
+#intro .il p.on{opacity:1}
+#intro .il.off p{opacity:0!important;transition:opacity .7s ease}
+#intro .ic{position:absolute;left:0;right:0;top:calc(50% - 29px);transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+#intro .ic .it1{font-size:min(220px,15.28vw,24.4vh);line-height:1;letter-spacing:.01em;opacity:0;transition:opacity 1s ease}
+#intro .ic .it2{font:400 min(36px,2.5vw,4vh)/1 var(--fnav);text-transform:none;letter-spacing:.01em;margin-top:min(10px,.7vw);opacity:0;transition:opacity 1s ease}
+#intro .ic.on1 .it1,#intro .ic.on2 .it2{opacity:1}
+#intro .ic.off .it1,#intro .ic.off .it2{opacity:0!important;transition:opacity .7s ease}
+#intro .idw{position:absolute;left:0;right:0;bottom:calc(52px*var(--bk,1));display:flex;flex-direction:column;align-items:center;gap:calc(13px*var(--bk,1));opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s var(--ez,ease)}
+#intro .idw.on{opacity:1;transform:none}
+#intro .idis{display:inline-block;background:var(--rosso);color:#fff;font:400 calc(15px*var(--bk,1))/calc(15.5px*var(--bk,1)) var(--fmono);letter-spacing:calc(-.75px*var(--bk,1));height:calc(14px*var(--bk,1));padding:0 calc(6px*var(--bk,1));white-space:nowrap}
+#intro .ibar{position:absolute;left:0;right:0;bottom:0;height:12px;background:#363636}
+#intro .ibar i{display:block;height:100%;width:0;background:#fff}
+#intro #iEnter,#intro #iSkip{all:unset;cursor:pointer;box-sizing:border-box;position:absolute;color:#fff;white-space:nowrap}
+#intro #iEnter[hidden],#intro #iSkip[hidden]{display:none}
+#intro #iEnter{left:50%;top:50%;transform:translate(-50%,-50%);font:400 33px/34px var(--fnav);height:31px;padding:0 0 0 33px;background:#121212;box-shadow:0 -4.4px 0 #121212;opacity:0;transition:opacity .9s ease,background-color .28s var(--ez,ease),box-shadow .28s var(--ez,ease)}
+#intro #iEnter.on{opacity:1}
+#intro #iEnter:hover,#intro #iEnter:active{background:var(--rosso);box-shadow:0 -4.4px 0 var(--rosso)}
+#intro #iEnter svg.ar{position:absolute;left:9px;bottom:3.5px;width:15.4px;height:15.4px;color:#fff;opacity:0;transition:opacity .25s var(--ez,ease)}
+#intro #iEnter:hover svg.ar,#intro #iEnter:active svg.ar{opacity:1}
+#intro #iSkip{right:30px;bottom:calc(31px*var(--bk,1));height:calc(14px*var(--bk,1));line-height:calc(15.5px*var(--bk,1));padding:0 0 0 calc(15px*var(--bk,1));background:#363636;box-shadow:0 -2px 0 #363636;font:400 calc(15px*var(--bk,1))/calc(15.5px*var(--bk,1)) var(--fnav);transition:background-color .28s var(--ez,ease),box-shadow .28s var(--ez,ease)}
+#intro #iSkip:hover,#intro #iSkip:active{background:var(--rosso);box-shadow:0 -2px 0 var(--rosso)}
+#intro #iSkip svg.ar{position:absolute;left:4px;bottom:1.5px;width:7px;height:7px;color:#fff;opacity:0;transition:opacity .25s var(--ez,ease)}
+#intro #iSkip:hover svg.ar,#intro #iSkip:active svg.ar{opacity:1}
+#intro .ibar{display:none!important}
+#intro .ic .it1{color:var(--rosso)}
+#intro .ic .it2{margin-top:max(-18px,-1.25vw)}
+
+/* uscita intro / entrata home piu' morbide e non sovrapposte */
+body.ih #cover,body.ih #bar{opacity:0!important}
+#cover{transition:opacity 1.1s ease .1s!important}
+#bar{transition:opacity 1.1s ease .1s}
+#intro.fin .il,#intro.fin .ic,#intro.fin .idw,#intro.fin #iSkip{opacity:0!important;transition:opacity .8s ease!important}
+#intro #iSkip{background:#808080;box-shadow:0 -2px 0 #808080}
+#intro #iSkip:hover,#intro #iSkip:active{background:var(--rosso);box-shadow:0 -2px 0 var(--rosso)}
+#nArc:hover,#nArc:active,body.arch #nArc{box-shadow:none!important}
+#intro #iSkip,#intro #iSkip:hover,#intro #iSkip:active{box-shadow:none}
 </style>
 </head>
 <body class="nobar">
@@ -559,7 +642,7 @@ input[type=range]{flex:1;accent-color:#e9e7e2}
     <div id="nDesc"></div>
   </div>
   <div id="nMap"></div>
-  <a id="nArc" class="nb" href="#"><svg class="ar" viewBox="0 0 7 7" aria-hidden="true"><use href="#ic-ar"/></svg>Archivio</a>
+  <a id="nArc" class="nb" href="#"><svg class="ar" viewBox="0 0 7 7" aria-hidden="true"><use href="#ic-ar"/></svg>Archivio<span class="ax"></span></a>
   </div>
   <a class="lk" id="lPart" href="#"><svg class="ar" viewBox="0 0 7 7" aria-hidden="true"><use href="#ic-ar"/></svg>Partecipa</a>
   <a class="lk" id="lDove" href="#"><svg class="ar" viewBox="0 0 7 7" aria-hidden="true"><use href="#ic-ar"/></svg>Chi siamo</a>
@@ -576,6 +659,14 @@ input[type=range]{flex:1;accent-color:#e9e7e2}
 <section id="aView" hidden aria-label="Materiale">
   <button id="aClose" type="button">Chiudi</button>
   <div class="am"></div><div class="ab"></div>
+</section>
+<section id="intro" aria-label="Intro" hidden>
+  <div class="il"><p data-i="1">Ci sono spazi che possono essere</p><p data-i="2">chiusi, svuotati, abbattuti.</p><p data-i="3">La cultura che li ha resi vivi, no.</p></div>
+  <div class="ic"><p class="it1">Civico zero</p><p class="it2">La memoria è una forma di resistenza</p></div>
+  <button id="iEnter" hidden><svg class="ar" viewBox="0 0 7 7" aria-hidden="true"><use href="#ic-ar"/></svg>Entra</button>
+  <div class="idw"><span class="idis">Esperienza visiva a 360°</span><span class="idis">Alza il volume o indossa le cuffie per un’esperienza reale</span></div>
+  <button id="iSkip"><svg class="ar" viewBox="0 0 7 7" aria-hidden="true"><use href="#ic-ar"/></svg>Salta intro</button>
+  <div class="ibar"><i></i></div>
 </section>
 <section id="home" aria-label="Macao, facciata">
   <div id="homeImg" role="img" aria-label="La facciata del Macao come nuvola di punti"></div>
@@ -1435,7 +1526,7 @@ function tick(now){
   uSoft.value=sf;uEd.value=mode==='edificio'?1:0;{const ge=mode==='edificio'?Math.round((0.4+0.6*sf)*10)/10:1;if(ge!==gEd){gEd=ge;for(const k in rooms)applyRoom(rooms[k]);}}const tr=sf>0.03;
   const lod=1-0.92*sf;if(Math.abs(lod-gLod)>0.03||(lod===1&&gLod!==1)){gLod=lod;for(const k in rooms)applyRoom(rooms[k]);}
   if(tr!==lastTr){lastTr=tr;for(const m of allMats){m.transparent=tr;m.depthWrite=!tr;m.needsUpdate=true;}}
-  if(!(window.archOpen&&!window.archFly&&(window.archHover||window.archHold)))renderer.render(scene,camera);
+  if(!(window.archOpen&&!window.archFly&&(window.archHover||window.archHold)))renderer.render(scene,camera);window.__subLum&&window.__subLum();
   frames++;acc+=dt;
   if(acc>=0.5){
     const fp=frames/acc;frames=0;acc=0;
@@ -1475,7 +1566,7 @@ function setCrumbs(list){
   });
   if(mapOpen)n.appendChild(renderMenu());
 }
-const DESC={salone:['Il grande salone liberty balconato, che accoglie','chi entra, lascia a bocca aperta con la sua bellezza.','A Berlino non ce l’hanno un posto così.']};
+const DESC={salone:['Ogni frammento del grande salone porta in superficie il suo carico di memoria, quella della vita dell’edificio e di chi lo ha abitato. A Berlino non ce l’hanno un posto così.']};
 function setRoomNav(r){
   document.body.classList.add('rnav');
   const key=r.placement?r.placement.room:r.key;
@@ -1680,7 +1771,7 @@ const ROOM_TXT={
  freeshop:'I freeshop sono nati come luoghi di rivendicazione e di critica al moderno e insensato consumismo, per invogliare le persone a scambiarsi abiti, libri e oggetti piuttosto che acquistarli.',
  soffitta:'Al livello più alto si trovano due hangar impressionanti, sotto il tetto sostenuto da archi di cemento, di una bellezza sospesa.'
 };
-const ROOM_SUBS={};const SALONE_SUBS_TXT='Il grande salone liberty balconato, che accoglie chi entra, lascia a bocca aperta con la sua bellezza. A Berlino non ce l’hanno un posto così.';for(const k in ROOM_TXT)ROOM_SUBS[k]=expandS(_sb(ROOM_TXT[k]));
+const ROOM_SUBS={};const SALONE_SUBS_TXT='Ogni frammento del grande salone porta in superficie il suo carico di memoria, quella della vita dell’edificio e di chi lo ha abitato. A Berlino non ce l’hanno un posto così.';for(const k in ROOM_TXT)ROOM_SUBS[k]=expandS(_sb(ROOM_TXT[k]));
 // righe mostrate al passaggio sul nome della stanza
 (function(){const wrap=(t,n)=>{const o=[];let l='';t.split(' ').forEach(w=>{if((l+' '+w).trim().length>n&&l){o.push(l);l=w;}else l=(l+' '+w).trim();});if(l)o.push(l);return o;};
  for(const k in ROOM_TXT)DESC[k]=[ROOM_TXT[k]];DESC.salone=[SALONE_SUBS_TXT];})();
@@ -1691,15 +1782,16 @@ function introFor(r){
   seenIntro.add(key);
   roomIntro(subs,6000);   // non blocca: si può già guardare e muoversi
 }
-const SALONE_SUBS=[['Il grande salone liberty balconato, che accoglie chi entra, lascia a bocca aperta con la sua bellezza.',6500],['Ogni frammento del grande salone porta in superficie il suo carico di memoria, quella della vita dell’edificio e di chi lo ha abitato.',8000],['A Berlino non ce l’hanno un posto così.',4000]];
+const SALONE_SUBS=[['Ogni frammento del grande salone porta in superficie il suo carico di memoria, quella della vita dell’edificio e di chi lo ha abitato. A Berlino non ce l’hanno un posto così.',12000]];
 ROOM_SUBS.salone=expandS(SALONE_SUBS);
 const voiceOn=()=>!!(introAudio&&!introAudio.paused&&!introAudio.ended);
 function roomIntro(SUBS=SALONE_SUBS,APP=8000){
   return new Promise(res=>{
     roomIntroOn=true;const el=$('sub').firstChild;let done=false,raf=0,tm=[];
     const t0=performance.now();
-    const finish=()=>{if(done)return;done=true;cancelAnimationFrame(raf);tm.forEach(clearTimeout);if(!voiceOn())el.classList.remove('on');setA(1);roomIntroOn=false;roomIntroCancel=null;res();};
+    const finish=()=>{if(done)return;done=true;window.roomIntroHide=null;cancelAnimationFrame(raf);tm.forEach(clearTimeout);if(!voiceOn())el.classList.remove('on');setA(1);roomIntroOn=false;roomIntroCancel=null;res();};
     roomIntroCancel=finish;
+    window.roomIntroHide=()=>{if(done)return;tm.forEach(clearTimeout);tm=[];el.classList.remove('on');tm.push(setTimeout(finish,Math.max(0,APP-(performance.now()-t0))+50));window.roomIntroHide=null;};
     const a0=asmNow;const step=()=>{const k=Math.min(1,(performance.now()-t0)/APP);setA(a0+(1-a0)*k);if(k<1)raf=requestAnimationFrame(step);};step();
     let at=600;
     SUBS.forEach(([t,d],i)=>{
@@ -1948,7 +2040,7 @@ $('skip').hidden=true;
  function want(t){            // aspetta un attimo prima di cambiare: niente reazioni nervose
   if(t===h){clearTimeout(candT);cand=-2;return;}
   if(t===cand)return;
-  cand=t;clearTimeout(candT);candT=setTimeout(()=>{cand=-2;setH(t);},t<0?100:150);}
+  cand=t;clearTimeout(candT);candT=setTimeout(()=>{cand=-2;setH(t);},t<0?60:45);}
  function pick(){
   if(py==null)return;
   const sl=SL(),t0=T0(),sc=LS.scrollTop;
@@ -1965,7 +2057,7 @@ $('skip').hidden=true;
  cv.addEventListener('pointerleave',()=>{py=null;clearTimeout(candT);cand=-2;setH(-1);});
  LS.addEventListener('scroll',()=>{pick();info();},{passive:true});
  cv.addEventListener('click',()=>{if(h>=0&&CENTRI[h][3])enter();});
- addEventListener('keydown',e=>{if(!go&&e.key==='Enter'){e.preventDefault();enter();}},true);}
+ addEventListener('keydown',e=>{if(!go&&!window.introOn&&e.key==='Enter'){e.preventDefault();enter();}},true);}
 
 
 // ===== cursore personalizzato + navigazione con il mouse (stile Street View) =====
@@ -2174,6 +2266,59 @@ siteTick=dt=>{
 
 // barra di navigazione in scala con la larghezza (Figma 1440): più piccola su schermi stretti
 (function(){const f=()=>document.documentElement.style.setProperty('--bk',String(Math.max(.5,Math.min(.95,innerWidth/1440*.95))));f();addEventListener('resize',f);})();
+
+// logo -> home con la lista dei centri sociali (ricarica senza hash)
+(function(){const lg=document.getElementById('logo');if(!lg)return;
+lg.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();try{sessionStorage.setItem('noIntro','1');}catch(_){}location.href=location.pathname+location.search;},true);})();
+
+// sottotitoli: neri/grigio scuro quando lo sfondo dietro è chiaro
+(function(){const sub=document.getElementById('sub');if(!sub)return;
+const c=document.createElement('canvas');c.width=24;c.height=6;const x=c.getContext('2d',{willReadFrequently:true});let n=0,lum=0.2,dark=false;
+window.__subLum=function(){if(++n%8)return;
+ const sp=sub.firstChild;if(!sp||!sp.classList.contains('on')){return;}
+ try{const cv=renderer.domElement,r=sp.getBoundingClientRect();if(!r.width)return;
+  const k=cv.width/innerWidth,pad=12;
+  x.drawImage(cv,(r.left-pad)*k,(r.top-pad)*k,(r.width+2*pad)*k,(r.height+2*pad)*k,0,0,24,6);
+  const d=x.getImageData(0,0,24,6).data;let s=0;for(let i=0;i<d.length;i+=4)s+=(0.2126*d[i]+0.7152*d[i+1]+0.0722*d[i+2])/255;
+  lum+=(s/(d.length/4)-lum)*0.35;
+  if(!dark&&lum>0.5)dark=true;else if(dark&&lum<0.38)dark=false;
+  sub.classList.toggle('lt',dark);}catch(e){}};})();
+
+// Archivio: all'hover si aggiunge il nome della stanza
+(function(){const a=document.getElementById('nArc');if(!a)return;const ax=a.querySelector('.ax');if(!ax)return;
+const set=()=>{let t='';try{if(ctx&&ctx.type==='room'&&curKeyName)t=' '+String(NAMES[curKeyName]||curKeyName).toLowerCase();}catch(e){}ax.textContent=t;};
+a.addEventListener('mouseenter',set);a.addEventListener('focus',set);})();
+
+
+// intro: il testo sparisce quando si apre un altro contenuto (UI, archivio, popup), non quando ci si muove nello spazio
+(function(){const hide=()=>{if(roomIntroOn&&window.roomIntroHide)window.roomIntroHide();};
+document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;if(t.closest('canvas'))return;if(t.closest('a,button,[role=button],.nb,#crumbs,#arch,#aView'))hide();},true);
+setInterval(()=>{if(window.archOpen||popOpen)hide();},150);})();
+
+// ===== INTRO al sito (Figma Intro 1-5): parte prima della home con la lista =====
+(function(){
+ const I=document.getElementById('intro');if(!I)return;
+ let skipIt=false;try{skipIt=!!location.hash||sessionStorage.getItem('noIntro')==='1';sessionStorage.removeItem('noIntro');}catch(e){skipIt=!!location.hash;}
+ if(skipIt){I.remove();return;}
+ window.introOn=true;I.hidden=false;document.body.classList.add('ih');
+ const q=s=>I.querySelector(s),L=[...I.querySelectorAll('.il p')],IL=q('.il'),IC=q('.ic'),IDW=q('.idw'),EN=q('#iEnter'),SK=q('#iSkip'),BAR=q('.ibar i');
+ const KF=[[0,0],[1.2,.0007],[5,.314],[11,.8125],[13.4,1]];     // tempo (s) -> avanzamento barra
+ const prog=t=>{for(let i=1;i<KF.length;i++){if(t<=KF[i][0]){const a=KF[i-1],b=KF[i];return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]);}}return 1;};
+ const t0=performance.now();let raf=0,done=false;const tm=[];
+ const at=(s,f)=>tm.push(setTimeout(f,s*1000));
+ const step=()=>{BAR.style.width=(prog((performance.now()-t0)/1000)*100)+'%';if(!done)raf=requestAnimationFrame(step);};step();
+ at(.3,()=>IDW.classList.add('on'));
+ at(1.2,()=>L[0].classList.add('on'));at(2.6,()=>L[1].classList.add('on'));at(4,()=>L[2].classList.add('on'));
+ at(8,()=>IL.classList.add('off'));
+ at(8.9,()=>IC.classList.add('on1'));
+ at(10.8,()=>IC.classList.add('on2'));
+ at(14.2,()=>close());
+ function close(){if(done)return;done=true;cancelAnimationFrame(raf);tm.forEach(clearTimeout);window.introOn=false;
+  I.classList.add('fin');                                              // 1) escono i contenuti dell'intro
+  setTimeout(()=>{I.style.transition='none';I.remove();document.body.classList.remove('ih');},900);}   // 2) poi entra la home
+ SK.addEventListener('click',close);
+ addEventListener('keydown',e=>{if(!window.introOn)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopImmediatePropagation();}},true);
+})();
 
 requestAnimationFrame(tick);
 })();
