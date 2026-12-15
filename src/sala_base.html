@@ -286,6 +286,8 @@ function buildCollision(forme){
 }
 const RAD=0.3;
 let foot=null,curRoom=null;const FC=0.4;
+// passo del mouse (clic e rotella) in proporzione alla stanza: lato medio dell'area calpestabile rispetto al salone (circa 20 m, foot=null → 1)
+const stepK=()=>foot?Math.max(0.2,Math.min(1,Math.sqrt(foot.info.n)*FC/20)):1;
 const fk=(a,b)=>(a+4000)*10000+(b+4000);
 function dilS(S){const o=new Set();for(const k of S){const a=Math.floor(k/10000)-4000,b=k%10000-4000;for(let da=-1;da<=1;da++)for(let db=-1;db<=1;db++)o.add(fk(a+da,b+db));}return o;}
 function eroS(S){const o=new Set();for(const k of S){const a=Math.floor(k/10000)-4000,b=k%10000-4000;let ok=true;for(let da=-1;da<=1&&ok;da++)for(let db=-1;db<=1;db++)if(!S.has(fk(a+da,b+db))){ok=false;break;}if(ok)o.add(k);}return o;}
@@ -861,7 +863,7 @@ canvas.addEventListener('pointermove',e=>{
 canvas.addEventListener('pointerup',()=>{drag=null;});
 canvas.addEventListener('wheel',e=>{
   if(mode!=='walk')return;e.preventDefault();
-  walk.pos.x+=Math.cos(walk.yaw)*-e.deltaY*0.003;walk.pos.y+=Math.sin(walk.yaw)*-e.deltaY*0.003;collide(walk.pos);applyWalk();
+  const ws=0.003*stepK();walk.pos.x+=Math.cos(walk.yaw)*-e.deltaY*ws;walk.pos.y+=Math.sin(walk.yaw)*-e.deltaY*ws;collide(walk.pos);applyWalk();
 },{passive:false});
 window.addEventListener('keydown',e=>{
   if(mode==='walk'&&(e.metaKey||e.altKey)){
@@ -878,6 +880,9 @@ const hold=(id,v)=>{const b=$(id);const on=()=>{tF=v;},off=()=>{tF=0;};
 hold('tFwd',1);hold('tBack',-1);
 
 let last=performance.now(),acc=0,frames=0,lastTr=false;
+// dietro la facciata la scena non si vede: non va disegnata (i primi fotogrammi sì, per preparare shader e memoria video)
+let warm=0;const homeEl=document.getElementById('home');
+function hidden3d(){if(!homeEl||homeEl.classList.contains('out')||!siteReady)return false;return ++warm>20;}
 function tick(now){
   requestAnimationFrame(tick);uT.value=performance.now()/1000;
   const dt=Math.min(0.05,(now-last)/1000);last=now;uFine.value=(mode==='walk')?0.5:0;
@@ -900,7 +905,7 @@ function tick(now){
   uSoft.value=sf;uEd.value=mode==='edificio'?1:0;{const ge=mode==='edificio'?Math.round((0.4+0.6*sf)*10)/10:1;if(ge!==gEd){gEd=ge;for(const k in rooms)applyRoom(rooms[k]);}}const tr=sf>0.03;
   const lod=1-0.92*sf;if(Math.abs(lod-gLod)>0.03||(lod===1&&gLod!==1)){gLod=lod;for(const k in rooms)applyRoom(rooms[k]);}
   if(tr!==lastTr){lastTr=tr;for(const m of allMats){m.transparent=tr;m.depthWrite=!tr;m.needsUpdate=true;}}
-  if(!(window.archOpen&&!window.archFly&&(window.archHover||window.archHold)))renderer.render(scene,camera);window.__subLum&&window.__subLum();
+  if(!hidden3d()&&!(window.archOpen&&!window.archFly&&(window.archHover||window.archHold)))renderer.render(scene,camera);window.__subLum&&window.__subLum();
   frames++;acc+=dt;
   if(acc>=0.5){$('fps').textContent=Math.round(frames/acc)+' fps';frames=0;acc=0;}
 }

@@ -51,8 +51,19 @@ Elena decide lei quando fare commit e push: non farli senza che lo chieda.
 - Facciata: punti piccoli, rosso ridotto verso il beige; `BASEYAW=-0.45`; stile alternativo "stanze" con `?fac=stanze` o tasto P.
 - L'apparizione dei punti accelera mentre l'utente si muove (`window.__lastMove`, ×3,5).
 
+## Prestazioni (da non rompere)
+
+- Dietro la facciata la scena three.js non viene disegnata (`hidden3d` in `sala_base.html`).
+- In memoria resta solo la stanza in cui si è: `releaseOthers` in `build.py` riporta le altre ad anteprima, `clrG` in `site_layer.js` libera i buffer. Nuovi oggetti aggiunti a `r.g` devono poter essere liberati lì.
+- `data/pavimenti.json` si scarica solo se `FP_ON` è attivo.
+- Facciata: la "polvere" disegna solo il primo 1,5% dei punti (il file è già mescolato).
+- Particelle per stanza: `KEEP` in `build.py` (scelte di Elena: Salone 85%, Freeshop 90%, Hangar 75%; le altre 100%). `T` nei decoder = punti totali del blocco.
+- Non ancora fatto: ridurre i punti in base al computer, alleggerire i `.bin` delle stanze.
+
 ## Altro
 
+- L'intro della facciata (audio, sottotitoli, Entra) parte solo con `#home` visibile: controllo in `enter` e `startIntro`, `leaveHome` per avanti/indietro del browser. `showHome` ferma la voce della stanza.
+- Passo del mouse (clic e rotella) proporzionale alla stanza: `stepK` in `sala_base.html` (Salone = 1, circa 3,8 m al massimo; Freeshop circa 0,3). Le frecce/WASD hanno velocità uguale ovunque.
 - Sottotitoli intro (`intro/sottotitoli.json`): `fmtSub` lega le parole funzionali italiane alla parola seguente (spazio non separabile) e va a capo dopo `.!?…:`. Bottone "Entra" grigio sotto i sottotitoli, compare dopo 7 s.
 - Audio intro: se viene messo in pausa da fuori (es. cuffie Bluetooth con sensore) i sottotitoli proseguono con `introExt` e compare `#audHint` per riattivarlo.
 - Voce delle intro delle stanze: `ROOM_VOICE` in `site_layer.js` (file in `intro/`, `t` = secondi di ogni frase, `end` = fine del parlato). Ora Salone e Sala riunioni; le altre stanze hanno solo il testo. Se l'audio è bloccato o in pausa il testo prosegue e compare `#roomHint`. Gli originali sono `Intro*.mpeg` nella radice; le copie `.m4a` hanno il volume alzato.

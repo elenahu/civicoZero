@@ -251,6 +251,7 @@ function hidePop(){popOpen=false;$('doorPop').hidden=true;}
 // --- home (facciata) ---
 async function showHome(){
   if(!$('home').classList.contains('out'))return;
+  if(roomIntroOn&&roomIntroCancel)roomIntroCancel();   // la voce della stanza non continua in facciata
   await fade(true);
   hidePop();$('guide').hidden=true;guideOpen=false;$('btnEdif').hidden=true;
   if(ctx.type==='room')leaveRoomCtx();
@@ -307,6 +308,7 @@ let introExt=null,introEnd=false;
 const introNow=()=>introExt?introExt.c+(performance.now()-introExt.p)/1000:introAudio.currentTime;
 window.introClock=()=>(introAudio&&!introEnd&&(introExt||!introAudio.paused)&&introNow()>=START-0.5)?introNow()-START:null;
 function startIntro(){
+  if($('home').classList.contains('out'))return;   // già dentro
   $('skip').classList.remove('show');setTimeout(()=>$('skip').classList.add('show'),7000);   // Entra compare qualche secondo dopo i sottotitoli
   fetch('intro/sottotitoli.json').then(r=>r.ok?r.json():[]).then(j=>{if(Array.isArray(j)){const DG=new RegExp('\\s+('+FW+')$','i');for(let i=0;i<j.length-1;i++){let m;while((m=j[i].text.match(DG))){j[i].text=j[i].text.slice(0,m.index);j[i+1].text=m[1]+' '+j[i+1].text;}}}
   if(Array.isArray(j))introSubs=j.flatMap(x=>{const p=splitS(x.text),n=p.reduce((a,b)=>a+b.length,0)||1;let t=x.t;return p.map(y=>{const d=x.d*y.length/n;const o={t:t,d:d,text:y};t+=d;return o;});}).filter(s=>s.t<END_AT);}).catch(()=>{});
@@ -345,6 +347,8 @@ function startIntro(){
   // senza audio (bloccato) l'Entra compare comunque dopo qualche secondo
   setTimeout(()=>{if(!started){introDone=true;tryReady();}},8000);
 }
+// avanti/indietro del browser verso una stanza o la mappa: la facciata (audio, sottotitoli, Entra) si chiude
+function leaveHome(){if($('home').classList.contains('out'))return;stopIntro();$('home').classList.add('out');$('enter').hidden=true;$('skip').hidden=true;document.body.classList.remove('nobar');}
 function stopIntro(){
   clearInterval(introTimer);introEnd=true;{const h=$('audHint');if(h)h.hidden=true;}const a=introAudio;if(!a)return;
   const el=$('sub').firstChild;el.classList.remove('on');
@@ -569,8 +573,11 @@ function hoverTick(dt){
 }
 
 // --- piano colorato sotto il pavimento (sfuma con la distanza) ---
-let FPD=null;const FP_ON=false;fetch('data/pavimenti.json').then(r=>r.json()).then(j=>{FPD=j;}).catch(()=>{FPD={};});
-function clrG(r){for(const c of r.g.children.slice())if(!(c.userData&&c.userData.fp))r.g.remove(c);}
+let FPD=null;const FP_ON=false;if(FP_ON)fetch('data/pavimenti.json').then(r=>r.json()).then(j=>{FPD=j;}).catch(()=>{FPD={};});
+// svuota una stanza e libera la memoria (video e non); l'anteprima proxyG resta perché viene riusata
+function clrG(r){for(const c of r.g.children.slice()){if(c.userData&&c.userData.fp)continue;r.g.remove(c);
+  if(!c.isPoints)continue;if(c.geometry!==r.proxyG)c.geometry.dispose();if(c.userData.dup)c.material.dispose();
+  const i=scans.findIndex(s=>s.pts===c);if(i>=0){scanN-=scans[i].n;scans.splice(i,1);}}}
 function mkFP(d){
   const w=d.w,h=d.h,bin=atob(d.rgba),u8=new Uint8Array(w*h*4);for(let i=0;i<u8.length;i++)u8[i]=bin.charCodeAt(i);
   const tex=new THREE.DataTexture(u8,w,h,THREE.RGBAFormat,THREE.UnsignedByteType);
@@ -641,7 +648,8 @@ load(p=>{$('hload').textContent='Carico l’edificio… '+Math.round(p*100)+'%';
   .catch(err=>{console.error(err);$('hload').textContent='Errore nel caricamento: '+err.message+' (apri il sito da un server, vedi LEGGIMI)';});
 $('skip').hidden=true;
 {const cv=$('cover');let go=false;
- const enter=()=>{if(go)return;go=true;try{window.__introClose&&window.__introClose();}catch(e){}cv.classList.add('out');setTimeout(()=>cv.remove(),1000);setTimeout(()=>{try{window.facStart&&window.facStart();window.facHover&&window.facHover(0);}catch(e){}$('skip').hidden=false;startIntro();},1050);};
+ const enter=()=>{if(go||$('home').classList.contains('out'))return;go=true;   // dentro una stanza o in mappa l'intro non parte (es. Invio)
+  try{window.__introClose&&window.__introClose();}catch(e){}cv.classList.add('out');setTimeout(()=>cv.remove(),1000);setTimeout(()=>{try{window.facStart&&window.facStart();window.facHover&&window.facHover(0);}catch(e){}$('skip').hidden=false;startIntro();},1050);};
  // lista dei centri sociali: [nome, nascita - sgombero, costruzione %, entrabile]
  const CENTRI=[['casa loca','2003 - 2024',3],['pergola tribe','',2],['spazio libero tortuga','',4],['leoncavallo','1975 - 2025',14],['rock squat','',1],['metropolix','',3],['v33','',2],['Macao','2012 - 2021',23,true],['Bulk','1999 - 2005',12],['mandragora','',5],['stecca degli artigliani','',10],['stamperia occupata','2010 - 2011',2],['virus','1982 - 1984',1],['blackout','',4],['lambretta ex','',3],['ex cuem','',2],['laboratorio anarchico occupato','',5],['fabbrikone','',1],['la cueva','',3],['bottiglieria occupata','2010',0],['ardita','',2],['adrenaline','',1],['lab zero','',4],['orso','',2],['base di solidarieta popolare','',3],['golgonooza','',5],['csa torricelli','',1],['latteria occupta','',2],['corvaccio','',3]];
  const LS=$('clist'),IN=LS.firstElementChild,iL=$('cInfoL'),iR=$('cInfoR');
@@ -745,6 +753,7 @@ canvas.addEventListener('pointerup',e=>{
   let dist=1.8;
   if(v.z<-0.03){dist=Math.min(3.8,EYE*hl/-v.z);}
   if(dist<0.5)return;
+  dist*=stepK();
   const hx=v.x/hl,hy=v.y/hl;
   mvA={t:0,x0:walk.pos.x,y0:walk.pos.y,x1:walk.pos.x+hx*dist,y1:walk.pos.y+hy*dist,T:0.35+dist*0.12};
   idleStop();
@@ -866,8 +875,8 @@ siteTick=dt=>{
     if(!siteReady||restoring)return;
     const h=hashOf();restoring=true;
     try{
-      if(h==='mappa'){if(!mapOpen)await goOverview();}
-      else if(h&&roomByName(h)){seenIntro.add(h);if(!(ctx.type==='room'&&curKeyName===h&&!mapOpen))await goToRoom(h);}
+      if(h==='mappa'){leaveHome();if(!mapOpen)await goOverview();}
+      else if(h&&roomByName(h)){leaveHome();seenIntro.add(h);if(!(ctx.type==='room'&&curKeyName===h&&!mapOpen))await goToRoom(h);}
       else await showHome();
     }catch(e){console.error(e);}
     restoring=false;

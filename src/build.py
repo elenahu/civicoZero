@@ -19,13 +19,16 @@ exec(open(P('dec3.py')).read())
 # ---------- streaming ----------
 cut("let buildP=Promise.resolve();const floorLoaded={};","let floorData=[];","""let buildP=Promise.resolve();let placements=null;
 const streams={};let streaming=0;
+// quota di particelle caricate per stanza (1 = tutte). I punti nei file sono mescolati: fermarsi prima dirada in modo uniforme
+const KEEP={salone:0.85,freeshop:0.9,soffitta:0.75,soffitta1:0.75};
+function keepChunks(name,ch){let left=Math.round(ch.reduce((a,b)=>a+b,0)*(KEEP[name]||1));const o=[];for(const n of ch){if(left<=0)break;o.push(Math.min(n,left));left-=n;}return o;}
 function streamRoom(name,onChunk){
   let st=streams[name];
   if(!st){
     st={gs:[],cb:[],cm:null,cancel:false};streams[name]=st;streaming++;
     st.p=(async()=>{
       try{
-        st.cm=await (await fetch('data/'+name+'.json')).json();
+        st.cm=await (await fetch('data/'+name+'.json')).json();st.cm.chunks=keepChunks(name,st.cm.chunks);
         for(let k=0;k<st.cm.chunks.length&&!st.cancel;k++){
           const g=await decodeChunk(k,st.cm.chunks[k],st.cm,()=>{},name+'_');
           if(st.cancel){g.dispose();break;}
@@ -114,6 +117,12 @@ function revertAll(){
   for(const k in streams){streams[k].cancel=true;streams[k].gs.forEach(g=>g.dispose());delete streams[k];}
   for(const k in rooms)revertRoom(rooms[k]);
 }
+// entrando in una stanza le altre tornano anteprime: in memoria resta solo quella in cui si è
+function releaseOthers(rs){
+  const keep=rs.map(r=>r.placement.room);
+  for(const k in streams)if(!keep.includes(k)){streams[k].cancel=true;streams[k].gs.forEach(g=>g.dispose());delete streams[k];}
+  for(const k in rooms)if(!rs.includes(rooms[k]))revertRoom(rooms[k]);
+}
 function ensureFull(r,onprog){
   if(!r.placement||r.full)return Promise.resolve();
   return new Promise(res=>{
@@ -129,7 +138,7 @@ function ensureFull(r,onprog){
 let curKeyName=null;
 async function enterRoom(r,onprog){
   if(!r||!r.placement)return;
-  const rs=[r,...companions(r)];
+  const rs=[r,...companions(r)];releaseOthers(rs);
   for(let i=0;i<rs.length;i++)await ensureFull(rs[i],onprog);
   const isSalone=r.placement.room==='salone';
   const fl=floorG.find(x=>x.key===r.floorKey);
