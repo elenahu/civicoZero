@@ -1,0 +1,59 @@
+# CIVICOZERO / Macao — istruzioni per Claude
+
+Sito 3D navigabile (nuvole di punti da Blender/Metashape) del progetto CIVICOZERO, edificio Macao.
+Autrice: Elena. **Rispondi sempre in italiano, in modo conciso.**
+
+## Come è fatto il sito
+
+- `index.html` (radice) è **generato**: non modificarlo a mano.
+- I sorgenti stanno in `src/`:
+  - `src/site_layer.js` — tutta la logica del sito (barra, menu piani/stanze, archivio, intro, mappa).
+  - `src/site_css.css` — stili. Molte regole sono aggiunte in coda e sovrascrivono quelle precedenti: controlla le ultime righe prima di aggiungerne altre.
+  - `src/site_html.html` — markup della barra, intro e pannelli.
+  - `src/sala_base.html` — visualizzatore three.js di base (shader dei punti, navigazione `walk`).
+  - `src/build.py` + `src/dec3.py` — uniscono tutto in `index.html`.
+- `facciata3d.js` (radice) è la facciata in WebGL puro: si modifica direttamente, non passa dal build.
+
+**Dopo ogni modifica in `src/`:** `python3 src/build.py` (stampa `ok <byte>`).
+
+Attenzione: `build.py` patcha `sala_base.html` cercando **stringhe esatte** (`rep(...)` con assert). Se modifichi una riga di `sala_base.html` che `build.py` sostituisce, l'assert fallisce: modifica la stringa in `build.py` insieme alla riga.
+
+## Provare
+
+Non aprire `index.html` con doppio clic: usa `avvia_con_chrome.command` o `avvia.command`, oppure `python3 -m http.server` nella radice e apri `http://localhost:8000`. Ricarica con Cmd+Maiusc+R.
+Elena decide lei quando fare commit e push: non farli senza che lo chieda.
+
+## Regole di design (valgono per ogni nuovo elemento)
+
+- **Palette:** solo grigio chiaro `#808080`, grigio scuro `#121212`, rosso `#c50a0a` (`--rosso`) e bianco.
+- Il nome si scrive sempre **CIVICOZERO**, tutto attaccato.
+- **Margini generali:** un solo margine per tutti i lati, `--mg0` (16px) in fondo a `site_css.css`. Dentro `#bar` usa `--mg0` (la barra ha già lo zoom), altrove `--mg`. Ogni contenuto vicino ai bordi si allinea lì; niente valori a mano.
+- **Bottoni:** grigi, rossi all'hover o quando sono attivi. Quando sono rossi hanno la **freccetta** (`#ic-ar`) in basso a sinistra. Testo e frecce allineati in basso; l'highlight rosso è poco più alto delle maiuscole e finisce sulla linea di base del testo (vale anche per i sottotitoli `#sub span` e i disclaimer `.idis`).
+- **Coerenza (richiesta esplicita di Elena):** se chiede una modifica o una transizione per un elemento, applicarla a tutti quelli dello stesso tipo. Hover dei bottoni unico: sfondo .28s `--ez`, freccetta in dissolvenza .25s (blocco "HOVER DEI BOTTONI" in fondo a `site_css.css`).
+- **Macao / Archivio** sempre in bold. In mappa "Mappa Macao" (rosso, freccetta); con l'archivio aperto torna "Macao".
+- **Transizioni del menu = Smart Animate di Figma:** 0,3 s ease-out. I bottoni esistenti scorrono nella nuova posizione, i nuovi compaiono in dissolvenza. È la funzione `window.smartNav(fn)` in `site_layer.js`: avvolgi in `smartNav` ogni cambiamento della barra.
+- Figma: file "civico zero - design" (`C7t0iEHCNlf9dfqnM9RUub`), es. frame 1427:1674 → 1427:1485.
+
+## Comportamento attuale della barra (da non rompere)
+
+- Dentro una stanza: riga 2 = piano, riga 3 = stanza. Clic sul piano → tutti i piani; clic sulla stanza → stanze di quel piano. Ordine = menu generale (`MENU`, `FLN`).
+- Con Archivio chiuso, il menu aperto torna corto quando si riprende a navigare (clic/trascinamento fuori dalla barra, frecce/WASD/QE, rotella).
+- Con Archivio aperto il menu filtro **resta aperto** dopo una scelta (non collassa) e all'hover su Archivio la freccetta diventa una **X** (= chiudi).
+- In chiusura i bottoni che escono si dissolvono sul posto (`.gh` in `smartNav2`), gli altri scorrono: l'inverso dell'apertura.
+- Partecipa e Chi siamo stanno in `#nLk`, a 5px l'uno dall'altro come logo/Macao/Archivio. Logo: tracking 2,5%.
+- Con Archivio aperto i bottoni piano/stanza si spostano sotto Archivio e fanno da **filtro** (`window.archFilter`). Scegliere una stanza porta anche lì nello spazio. In mappa idem, con "Tutte le stanze". Primo bottone della riga dei piani: "Tutti" = archivio di tutto Macao (solo con Archivio aperto; `archFilter={all:true}` nelle stanze, `null` in mappa).
+- Nessuna descrizione rossa all'hover della stanza e nessun nome accanto ad Archivio (tolti su richiesta).
+- Archivio: hover su una riga per 0,6 s (`DWELL`) → volo al punto nella stanza (2,6 s).
+
+## Punti nello spazio
+
+- Stanze: uniform `uFine` = 0,5 (la "via di mezzo"). Versione "messy" = 0 (tolta, ma da ricordare se Elena la richiede). Mappa: `uFineMap` = 0 (aspetto originale).
+- Facciata: punti piccoli, rosso ridotto verso il beige; `BASEYAW=-0.45`; stile alternativo "stanze" con `?fac=stanze` o tasto P.
+- L'apparizione dei punti accelera mentre l'utente si muove (`window.__lastMove`, ×3,5).
+
+## Altro
+
+- Sottotitoli intro (`intro/sottotitoli.json`): `fmtSub` lega le parole funzionali italiane alla parola seguente (spazio non separabile) e va a capo dopo `.!?…:`. Bottone "Entra" grigio sotto i sottotitoli, compare dopo 7 s.
+- Audio intro: se viene messo in pausa da fuori (es. cuffie Bluetooth con sensore) i sottotitoli proseguono con `introExt` e compare `#audHint` per riattivarlo.
+- Voce delle intro delle stanze: `ROOM_VOICE` in `site_layer.js` (file in `intro/`, `t` = secondi di ogni frase, `end` = fine del parlato). Ora Salone e Sala riunioni; le altre stanze hanno solo il testo. Se l'audio è bloccato o in pausa il testo prosegue e compare `#roomHint`. Gli originali sono `Intro*.mpeg` nella radice; le copie `.m4a` hanno il volume alzato.
+- In sospeso: date mancanti di alcuni centri; refusi "LATTERIA OCCUPTA" e "STECCA DEGLI ARTIGLIANI".

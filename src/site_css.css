@@ -1,0 +1,755 @@
+@font-face{font-family:"ABC Monument Grotesk";src:url("fonts/ABCMonumentGrotesk-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"ABC Monument Grotesk";src:url("fonts/ABCMonumentGrotesk-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Druk Cond";src:url("fonts/Druk%20Cond%20Super.otf") format("opentype");font-weight:900;font-display:swap}
+@font-face{font-family:"ABC Monument Grotesk Mono";src:url("fonts/ABCMonumentGroteskMono-Regular.otf") format("opentype");font-weight:400;font-display:swap}
+:root{--rosso:#c50a0a;--nero:#090808;--fnav:"ABC Monument Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;--flogo:"Druk Cond","Anton","Impact","Haettenschweiler","Arial Narrow",sans-serif}
+html,body{background:var(--nero)}
+#bar{position:fixed;left:0;right:0;top:0;height:60px;z-index:30;pointer-events:none;font:700 15px/13px var(--fnav);color:var(--rosso)}
+#bar *{pointer-events:auto}
+#logo{position:absolute;left:16.6px;top:15px;font:900 24px/22px var(--flogo);letter-spacing:.72px;color:var(--rosso);text-decoration:none;text-transform:uppercase;transform:scaleX(.92);transform-origin:left}
+#crumbs{position:absolute;left:98px;top:24px;display:flex;gap:10px;align-items:center;pointer-events:none}
+#crumbs>*{pointer-events:auto}
+#crumbs button,#bar .lk{all:unset;cursor:pointer;color:var(--rosso);font:700 15px/13px var(--fnav);padding-top:2px}
+#crumbs span.cur{color:var(--rosso);padding-top:2px}
+#crumbs i{font-style:normal;color:#fff;background:#0d0d0d;padding-top:2px}
+#bar #lPart{position:absolute;right:192px;top:24px}
+#bar #lDove{position:absolute;right:21px;top:25px}
+#bar .lk:hover,#crumbs button:hover{text-decoration:underline}
+@media (max-width:760px){#bar #lPart{right:100px}#bar #lDove{right:12px}#crumbs{left:84px}}
+#home{position:fixed;inset:0;z-index:20;background:#121212;overflow:hidden;transition:opacity .9s}
+#home.out{opacity:0;pointer-events:none}
+#homeImg{position:absolute;inset:-3%;background:var(--nero) url(assets/facciata.png) center/cover no-repeat;animation:kb 50s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.05)}}
+#sub{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);max-width:92vw;text-align:center}
+#sub span,.boxw{display:inline-block;background:#fff;color:var(--rosso);font:400 24px/.9 var(--fnav);padding:6px 2px 2px}
+#sub span{opacity:0;transition:opacity .5s}
+#sub span.on{opacity:1}
+#enter{all:unset;cursor:pointer;position:absolute;left:50%;bottom:30px;transform:translateX(-50%);background:#fff;color:var(--rosso);font:400 24px/.9 var(--fnav);padding:6px 6px 2px;white-space:nowrap}
+#enter[hidden],#skip[hidden]{display:none}
+#enter:hover{background:var(--rosso);color:#fff}
+#skip{all:unset;cursor:pointer;position:absolute;right:21px;bottom:30px;color:var(--rosso);font:700 15px/13px var(--fnav)}
+#hload{position:absolute;left:16px;bottom:12px;font:400 12px/1 var(--fnav);color:#7d7473}
+#guide{position:fixed;inset:0;z-index:25;background:radial-gradient(ellipse at 30% 60%,rgba(18,18,18,.8),rgba(18,18,18,.5));display:flex;align-items:center;justify-content:center;transition:opacity .9s;opacity:0}
+#guide.on{opacity:1}
+#guide[hidden]{display:none}
+#guide .box{max-width:min(620px,88vw);padding:6px;color:#fff;font:400 18px/1.3 var(--fnav)}
+#guide h2{margin:0 0 18px;font:700 15px/1 var(--fnav);color:var(--rosso);letter-spacing:0}
+#guide ul{list-style:none;margin:0 0 26px;padding:0}
+#guide li{margin:0 0 10px}
+#guide li b{color:var(--rosso);font-weight:700}
+#go{all:unset;cursor:pointer;display:inline-block;background:#fff;color:var(--rosso);font:400 24px/.9 var(--fnav);padding:6px 6px 2px}
+#go[disabled]{opacity:.55;cursor:default}
+#go:not([disabled]):hover{background:var(--rosso);color:#fff}
+#doorPop{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:12;background:var(--nero);border:1px solid var(--rosso);padding:16px 20px;display:flex;gap:18px;align-items:center;font:400 18px/1.2 var(--fnav);color:#fff}
+#doorPop[hidden]{display:none}
+#doorPop b{color:var(--rosso)}
+#doorPop button,#btnEdif{all:unset;cursor:pointer;font:700 15px/13px var(--fnav);color:var(--rosso);padding:7px 10px 5px;border:1px solid var(--rosso)}
+#doorPop button:hover,#btnEdif:hover{background:var(--rosso);color:#fff}
+#btnEdif{position:fixed;left:16px;bottom:16px;z-index:12;background:var(--nero)}
+#btnEdif[hidden]{display:none}
+#floorsBox{position:fixed;left:16px;bottom:16px;z-index:12;font-family:var(--fnav)}
+#floorsBox .row{margin-top:0}
+#floorsBox button{border-radius:0;border:1px solid var(--rosso);color:var(--rosso);background:var(--nero);font:700 13px var(--fnav);padding:6px 10px}
+#floorsBox button[aria-pressed="true"]{background:var(--rosso);color:#fff}
+#floorsBox label{color:var(--rosso);font:700 12px var(--fnav)}
+#floorsBox input[type=range]{accent-color:var(--rosso)}
+#rc{background:var(--nero);border:1px solid var(--rosso);border-radius:0;color:#fff;font-family:var(--fnav);z-index:12}
+#rc b{color:var(--rosso)}
+#rc button{border-radius:0;border-color:var(--rosso);color:var(--rosso);font-family:var(--fnav);font-weight:700}
+#rc button:hover{background:var(--rosso);color:#fff}
+#tip{background:var(--nero);border:1px solid var(--rosso);border-radius:0;color:var(--rosso);font:700 13px var(--fnav);z-index:12}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:40;transition:opacity .5s}
+#fade.on{opacity:1;pointer-events:auto}
+#doorEd{position:fixed;right:16px;bottom:16px;z-index:13;width:min(320px,calc(100vw - 32px));padding:14px;background:rgba(9,8,8,.92);border:1px solid var(--rosso);color:#fff;font:12px/1.4 var(--fnav)}
+#doorEd[hidden]{display:none}
+#doorEd select,#doorEd input,#doorEd textarea{width:100%;font:inherit;color:#fff;background:#1a1a1a;border:1px solid #444;padding:4px 6px;margin:4px 0}
+#doorEd textarea{height:80px;font:11px ui-monospace,monospace}
+#doorEd button{border-radius:0;border:1px solid var(--rosso);color:var(--rosso);background:transparent;padding:5px 9px;margin-right:6px}
+#touch{z-index:12}
+#exitRoom{display:none!important}
+#setEntr{display:none;z-index:13}
+body.dev #setEntr:not([hidden]){display:block}
+#bar{display:flex;align-items:flex-start;gap:16px;padding:15px 16px 0;box-sizing:border-box}
+#logo{position:relative;left:0;top:0;white-space:nowrap;flex:none}
+#crumbs{position:relative;left:0;top:9px;white-space:nowrap}
+@media (max-width:760px){#crumbs{left:0}}
+
+#floorsBox label[for=spread],#floorsBox #spread{display:none}
+/* barra allineata: tutto centrato sulla stessa linea */
+#bar{display:flex;align-items:center;gap:16px;height:60px;padding:0 16px;box-sizing:border-box}
+#logo{position:static;transform:scaleX(.92);transform-origin:left center;line-height:22px;margin-top:-1px}
+#crumbs{position:static;top:auto;left:auto;align-items:center}
+#crumbs button,#crumbs span.cur,#crumbs i,#bar .lk{padding-top:0;line-height:22px;display:inline-block}
+#bar #lPart,#bar #lDove{position:static;right:auto;top:auto}
+#bar #lPart{margin-left:auto;margin-right:30px}
+
+/* ===== nuova UI (Figma) ===== */
+:root{--grigio:#121212;--fmono:"ABC Monument Grotesk Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+#bar,#bar *{color:#fff}
+#logo{color:#fff}
+#bar .lk{font:700 15px/22px var(--fnav);color:#fff}
+#bar #lPart{margin-left:auto;margin-right:106px}
+#bar{padding-right:30px}
+#crumbs{gap:0}
+#crumbs button,#crumbs span.cur{all:unset;box-sizing:border-box;position:relative;display:inline-block;background:var(--grigio);color:#fff;font:400 15px/22px var(--fnav);padding:2px 0 0 15px;margin-right:0;cursor:pointer}
+#crumbs span.cur{cursor:default}
+#crumbs .b{font-weight:700}
+#crumbs svg.ar{position:absolute;left:3px;top:10px;width:7px;height:7px;color:#fff}
+#crumbs button:hover{text-decoration:underline}
+#crumbs i{display:none}
+#bar .lk:hover{text-decoration:underline}
+svg.ar{width:7px;height:7px}
+#enter{background:var(--rosso);color:#fff;font:400 15px/22px var(--fnav);padding:2px 6px 0 18px;left:50%;top:calc(60% + 123px);bottom:auto;position:absolute;transform:translateX(-50%)}
+#enter svg.ar{position:absolute;left:5px;top:8px;color:#fff}
+#enter:hover{background:#fff;color:var(--rosso)}
+#enter:hover svg.ar{color:var(--rosso)}
+#sub{bottom:26px}
+#sub span,.boxw{background:none;color:#fff;font:400 18px/.9 var(--fmono);letter-spacing:-.9px;padding:0;text-shadow:0 0 6px rgba(0,0,0,.7)}
+#skip{color:#fff;font:400 13px/13px var(--fmono);letter-spacing:-.5px;text-shadow:0 0 6px rgba(0,0,0,.7)}
+#hload{color:#bbb;font-family:var(--fmono)}
+#guide{background:rgba(9,8,8,.5);cursor:default}
+#guide .gcol{display:flex;flex-direction:column;align-items:center;color:#fff;text-align:center}
+#guide .g20{margin:0;font:400 20px/.9 var(--fnav);color:#fff}
+#guide .g2{margin-top:56px}
+#guide .keys{display:flex;gap:46px;align-items:center;margin-top:24px;font:400 20px/.9 var(--fnav);color:var(--rosso)}
+#guide .ak,#guide .wasd{display:flex;flex-direction:column;align-items:center;gap:1px}
+#guide .r2{display:flex;gap:7px}
+#guide .wasd span{letter-spacing:.5px}
+#guide .gi{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:22px}
+#guide .gi:first-of-type{margin-top:22px}
+#guide .dirs{display:flex;gap:19px}
+#guide .ic{width:34px;height:34px;display:block}
+#guide .gm{font:400 20px/.9 var(--fmono);letter-spacing:-1px;color:#fff}
+#go{all:unset;cursor:pointer;margin-top:40px;font:400 16px/1 var(--fmono);letter-spacing:-.6px;color:#fff;border-bottom:1px solid transparent}
+#go[disabled]{opacity:.6;cursor:default}
+#go:not([disabled]):hover{background:none;color:var(--rosso);border-color:var(--rosso)}
+/* cursore personalizzato */
+
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;z-index:200;will-change:transform}
+#cur[hidden]{display:none}
+#cur svg{display:block;width:34px;height:34px;transition:transform .12s ease-out}
+#cur svg{display:block;width:34px;height:34px}
+#cur .cA,#cur .cC,#cur .cD{display:none}
+#cur.m-dir .cA{display:inline}
+#cur.m-ring .cD{display:inline}
+#cur.m-click .cC,#cur.down .cC{display:inline}
+#cur.down .cD,#cur.down .cA{display:none}
+
+/* ===== mappa dell'edificio (Figma) ===== */
+#floorsBox,#btnEdif,#rc{display:none!important}
+body.map #logo{color:var(--rosso)}
+#crumbs button.on,#crumbs button:active{background:var(--rosso)}
+#mapMenu{display:flex;align-items:flex-start;align-self:flex-start;margin-top:0}
+#mapMenu .mm1,#mapMenu .mm2{display:flex;flex-direction:column}
+#mapMenu .mi{all:unset;box-sizing:border-box;position:relative;isolation:isolate;display:block;min-width:116px;height:19px;padding:2px 14px 0 15px;cursor:pointer;color:#fff;font:400 15px/15px var(--fnav);white-space:nowrap}
+#mapMenu .mi svg{position:absolute;left:3px;top:7px;width:7px;height:7px;color:#fff}
+#mapMenu .mm1.cmp .mi:not(.on) svg,#mapMenu .mm2 .mi:not(:hover) svg{display:none}
+#mapMenu .mi::before{content:"";position:absolute;left:0;right:0;top:3px;height:14px;background:var(--rosso);z-index:-1;opacity:0}
+#mapMenu .mi.on::before,#mapMenu .mi:hover::before,#mapMenu .mi:active::before{opacity:1}
+#tip{background:none!important;border:0!important;border-radius:0!important;color:#fff!important;font:400 15px/15px var(--fnav)!important;padding:0 0 0 13px!important;transform:translate(24px,-8px)!important;white-space:nowrap}
+#tip::before{content:"";position:absolute;left:0;top:4px;width:7px;height:7px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Cpath d='M.6.6l5.6 5.6M1.6 6.4h4.8V1.6' fill='none' stroke='white' stroke-width='.9'/%3E%3C/svg%3E") no-repeat}
+
+#crumbs{align-items:flex-start!important}
+#mapMenu{margin-top:2px}
+#mapMenu{height:22px}
+
+#cur{display:none!important}
+
+/* ===== evidenziatori uniformi: altezza 14px, dal rigo di base poco sopra le maiuscole ===== */
+:root{--hh:14px;--ll:15.5px}
+#crumbs{align-items:flex-start!important;gap:0}
+#crumbs button,#crumbs span.cur{height:var(--hh)!important;line-height:var(--ll)!important;padding:0 0 0 15px!important;margin:0!important;display:block!important;white-space:nowrap}
+#crumbs svg.ar{top:4.5px!important}
+#crumbs button:hover,#crumbs button:active{text-decoration:none!important}
+#crumbs button.on,#crumbs button:active{background:var(--rosso)!important}
+#mapMenu{margin-top:0!important;height:var(--hh)!important}
+#mapMenu .mm1,#mapMenu .mm2{display:flex;flex-direction:column;align-items:stretch}
+#mapMenu .mi{height:var(--hh)!important;line-height:var(--ll)!important;min-width:0!important;padding:0 0 0 15px!important;margin:0}
+#mapMenu .mi svg{top:4.5px!important}
+#mapMenu .mi::before{top:0!important;bottom:0!important;height:auto!important;background:var(--grigio)}
+#mapMenu .mi:hover::before{opacity:1}
+#mapMenu .mi.on::before,#mapMenu .mi:active::before{opacity:1;background:var(--rosso)}
+
+#mapMenu .mi span{text-decoration:none!important}
+#tip{height:var(--hh)!important;line-height:var(--ll)!important;background:var(--grigio)!important;padding:0 0 0 15px!important;transform:translate(22px,-7px)!important}
+#tip.dn{background:var(--rosso)!important}
+#tip::before{left:3px!important;top:4.5px!important}
+/* frecce solo su voce evidenziata (hover o selezionata); hover = colore dello sfondo */
+#mapMenu .mi svg{display:none!important}
+#mapMenu .mi:hover>svg,#mapMenu .mi.on>svg,#mapMenu .mi:active>svg{display:block!important}
+#mapMenu .mi::before{background:#121212!important}
+#mapMenu .mi.on::before,#mapMenu .mi:active::before{background:var(--rosso)!important}
+#tip{background:#121212!important}
+#tip.dn{background:var(--rosso)!important}
+
+/* menu a comparsa dalla briciola del piano (nelle stanze) */
+.hv{display:flex;align-items:flex-start}
+.hv>#mapMenu{display:none}
+.hv:hover>#mapMenu{display:flex}
+.hv:hover+span.cur{display:none}
+#mapMenu .mi>.mm2{display:none;position:absolute;left:100%;top:0;flex-direction:column}
+#mapMenu .mi:hover>.mm2{display:flex}
+#mapMenu div.mi{cursor:pointer}
+
+/* Entra (Figma 1435:4206): box grigio #121212, testo bianco 15px, freccia a sinistra; hover e click -> rosso */
+#enter{position:absolute!important;left:50%!important;top:calc(50% + 71.5px)!important;bottom:auto!important;transform:translate(-50%,-50%)!important;
+  height:var(--hh)!important;line-height:var(--ll)!important;padding:0 6px 0 15px!important;background:#121212!important;color:#fff!important;font:400 15px/15.5px var(--fnav)!important;white-space:nowrap}
+#enter svg.ar{position:absolute;left:4px;top:4.5px;color:#fff!important}
+#enter:hover,#enter:active{background:var(--rosso)!important;color:#fff!important}
+#enter:hover svg.ar,#enter:active svg.ar{color:#fff!important}
+/* sottotitoli (Figma 1435:4195): mono 18px bianco, centrati, a 31px dal fondo */
+#sub{bottom:31px!important}
+
+#audHint{position:absolute;right:21px;bottom:30px;color:#fff;font:400 13px/13px var(--fmono);letter-spacing:-.5px;text-shadow:0 0 6px rgba(0,0,0,.7);pointer-events:none}
+#audHint[hidden]{display:none}
+
+/* copertina: MACAO al centro in Druk Cond Super */
+#cover{position:fixed;inset:0;z-index:22;background:#121212;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .9s;user-select:none}
+#cover.out{opacity:0;pointer-events:none}
+#cover .mc{font:900 clamp(120px,19vw,300px)/.9 var(--flogo);color:#fff;letter-spacing:.02em;text-transform:uppercase;transform:scaleX(.92)}
+#cover .mh{position:absolute;left:0;right:0;bottom:31px;text-align:center;color:#7d7473;font:400 13px/13px var(--fmono);letter-spacing:-.5px}
+#cover:hover .mc{color:var(--rosso)}
+
+#enter{left:calc(50% + var(--ex,0px))!important}
+/* freccetta: solo in hover/click (evidenziato rosso), mai a riposo — vale per tutti i bottoni */
+#crumbs svg.ar,#enter svg.ar,.hv svg.ar{visibility:hidden!important}
+#crumbs button:hover svg.ar,#crumbs button.on svg.ar,#crumbs button:active svg.ar,#enter:hover svg.ar,#enter:active svg.ar,.hv button:hover svg.ar,.hv button:active svg.ar{visibility:visible!important}
+/* header da Figma: logo 1427:3838, Partecipa 1427:3856, Chi siamo 1427:3860 */
+#logo{font:900 36px/36px var(--flogo)!important;letter-spacing:1.08px!important;color:var(--rosso)!important;transform:none!important;margin-top:0!important}
+#bar #lPart,#bar #lDove{position:absolute!important;top:19px!important;right:auto!important;margin:0!important;transform:translateX(-50%);box-sizing:border-box;display:block;white-space:nowrap;height:var(--hh);line-height:var(--ll);padding:0 0 0 15px!important;background:var(--grigio);color:#fff;font:700 15px/var(--ll) var(--fnav)!important;text-decoration:none!important}
+#bar #lPart{left:calc(81.25% + 25px)!important}
+#bar #lDove{left:calc(93.75% + 18.5px)!important}
+#bar .lk svg.ar{position:absolute;left:3px;top:4.5px;width:7px;height:7px;color:#fff;visibility:hidden!important}
+#bar .lk:hover,#bar .lk:active{background:var(--rosso)!important}
+#bar .lk:hover svg.ar,#bar .lk:active svg.ar{visibility:visible!important}
+#bar .lk{pointer-events:auto!important}
+/* altezza del logo = due righe (Figma): righe da y=19px (2×14px), lettere del logo alte 28px = due righe */
+#bar{align-items:flex-start!important;padding-top:19px!important;height:70px}
+#logo{font-size:37.3px!important;line-height:37.3px!important;margin-top:-3.1px!important}
+#crumbs{align-items:flex-start!important;margin-top:0!important}
+/* guida (Figma 1329:31): testo 20px, tasti, 5 icone rosse con tratto uniforme (1px) */
+#guide .gcol{gap:0}
+#guide .g20{margin:0;font:400 20px/0.9 var(--fnav);color:#fff}
+#guide .keys{display:block;margin-top:20px;overflow:visible}
+#guide .g2{margin-top:34px}
+#guide .gicons{display:flex;gap:8px;margin-top:20px;align-items:center}
+#guide .gicons .ic{width:19px;height:19px;display:block}
+#guide #go{margin-top:48px}
+/* Salta intro: in basso a destra, stesso stile di Entra */
+#skip{all:unset;cursor:pointer;position:absolute!important;right:30px!important;bottom:31px!important;box-sizing:border-box;height:var(--hh);line-height:var(--ll);padding:0 6px 0 15px!important;background:#121212;color:#fff!important;font:400 15px/15.5px var(--fnav)!important;letter-spacing:0!important;text-shadow:none!important;white-space:nowrap;z-index:3}
+#skip[hidden]{display:none!important}
+#skip svg.ar{position:absolute;left:4px;top:4.5px;width:7px;height:7px;color:#fff;visibility:hidden}
+#skip:hover,#skip:active{background:var(--rosso)}
+#skip:hover svg.ar,#skip:active svg.ar{visibility:visible}
+#audHint{right:auto!important;left:30px!important;bottom:31px!important}
+#guide .gicons .ic.ptr{width:19px;height:19px}
+#guide #go{display:none!important}
+#guide{z-index:40!important}
+#guide .gicons{gap:14px;margin-top:22px}
+#guide .gicons .ic,#guide .gicons .ic.ptr{width:28px;height:28px}
+
+/* guida: icone piene da Figma (1443:xxxx) e tasti (1343:109) */
+#guide .keys{display:flex;gap:60px;margin-top:20px;align-items:flex-start;color:var(--rosso);font:700 20px/18px var(--fnav)}
+#guide .kg{display:grid;grid-template-columns:repeat(3,17px);grid-auto-rows:18px;justify-items:center;align-items:center}
+#guide .gicons{gap:14px;margin-top:22px;align-items:center}
+#guide .gicons .ic,#guide .gicons .ic.ptr{width:auto;height:auto}
+/* ===== navigazione stanze (Figma 1427:2104 / 2123 / 2149 / 2206) ===== */
+#nMac,#nArc,#nRow2{display:none}
+body.rnav #nMac,body.rnav #nArc{display:block}
+body.rnav #nRow2{display:flex}
+body.rnav #crumbs{display:none!important}
+#nMac,#nArc,#nRoom,#nNext{appearance:none;border:0;margin:0;cursor:pointer;color:#fff;text-decoration:none;box-sizing:border-box;height:var(--hh);line-height:var(--ll);white-space:nowrap}
+#nMac,#nArc{position:absolute;top:19px;padding:0 0 0 15px;background:var(--grigio);font:700 15px/var(--ll) var(--fnav)}
+#nMac{left:139px}
+#nArc{left:calc(18.75% + 5px);transform:translateX(-50%)}
+#nMac:hover~#nArc{left:calc(18.75% + 23px)}
+#nMac .t2{display:none}
+#nMac:hover,#nMac:active{background:var(--rosso)}
+#nMac:hover .t1,#nMac:active .t1{display:none}
+#nMac:hover .t2,#nMac:active .t2{display:inline}
+#nMac .ci{position:absolute;left:3px;top:3px;width:9px;height:9px;visibility:hidden}
+#nMac:hover .ci,#nMac:active .ci{visibility:visible}
+#nArc:hover{background:var(--rosso)}
+#nRow2{position:absolute;left:154px;top:34px;gap:13px;align-items:flex-start}
+#nRoom{position:relative;padding:0 0 0 15px;background:var(--grigio);font:400 15px/var(--ll) var(--fnav)}
+#nRoom .ar{position:absolute;left:4px;top:4.5px;width:7px;height:7px;color:#fff;visibility:hidden}
+#nRoom:hover,#nRoom:active{background:var(--rosso)}
+#nRoom:hover .ar,#nRoom:active .ar{visibility:visible}
+#nNext{position:relative;display:flex;align-items:center;padding:0;background:transparent;font:400 15px/var(--ll) var(--fnav)}
+#nNext[hidden]{display:none}
+#nNext .nx{width:13px;height:12px;flex:none}
+#nNext span{display:none}
+#nNext:hover,#nNext:active{background:var(--rosso);padding-right:6px}
+#nNext:hover span,#nNext:active span{display:inline;margin-left:6px}
+#nDesc{position:absolute;left:0;top:15px;display:none;flex-direction:column;align-items:flex-start;pointer-events:none}
+#nRoom:hover~#nDesc{display:flex}
+#nDesc div{height:var(--hh);line-height:var(--ll);background:var(--rosso);color:#fff;font:400 15px/var(--ll) var(--fnav);padding:0;margin-bottom:1px;white-space:nowrap}
+#nDesc div:first-child{padding-left:15px}
+#nMac,#nArc,#nRoom,#nNext{border-radius:0!important}
+#nMac{padding-right:3px}
+/* layout a griglia: distanze 5px come nel Figma */
+#nWrap{display:none;grid-template-columns:auto auto;grid-template-rows:14px 14px;row-gap:1px;column-gap:5px;margin-left:-11px;align-self:flex-start;pointer-events:none}
+body.rnav #nWrap{display:grid}
+#nWrap>*{pointer-events:auto}
+body.rnav #nMac,body.rnav #nArc{display:block}
+#nMac,#nArc,#nRow2{position:relative!important;left:auto!important;top:auto!important;transform:none!important}
+#nMac{grid-column:1;grid-row:1;justify-self:start}
+#nArc{grid-column:2;grid-row:1}
+#nRow2{grid-column:1;grid-row:2;margin-left:15px;gap:5px!important;justify-self:start}
+#nNext{background:var(--grigio)!important;padding:0 5px!important;gap:6px}
+#nNext:hover,#nNext:active{background:var(--rosso)!important}
+#nNext span{white-space:nowrap}
+#nDesc{left:0!important;top:15px!important}
+#nNext:hover span,#nNext:active span{margin-left:0!important}
+#bar{zoom:var(--bk,1)}
+/* animazioni hover navigazione stanze */
+:root{--ez:cubic-bezier(.22,.8,.25,1)}
+#nMac,#nArc,#nRoom,#nNext{transition:background-color .28s var(--ez),color .28s var(--ez)}
+#nMac .t2{display:inline-block!important;max-width:0;overflow:hidden;white-space:pre;vertical-align:top;transition:max-width .38s var(--ez)}
+#nMac .t1{display:inline!important}
+#nMac:hover .t2,#nMac:active .t2{max-width:80px}
+#nMac .ci{visibility:visible!important;opacity:0;transition:opacity .25s var(--ez)}
+#nMac:hover .ci,#nMac:active .ci{opacity:1}
+#nMac{transition:background-color .28s var(--ez),padding .3s var(--ez)}
+#nRoom .ar{visibility:visible!important;opacity:0;transition:opacity .25s var(--ez)}
+#nRoom:hover .ar,#nRoom:active .ar{opacity:1}
+#nNext span{display:inline-block!important;max-width:0;overflow:hidden;margin-left:0!important;opacity:0;transition:max-width .4s var(--ez),opacity .3s var(--ez),margin .4s var(--ez)}
+#nNext{transition:background-color .28s var(--ez),padding .4s var(--ez)}
+#nNext:hover span,#nNext:active span{max-width:140px;opacity:1;margin-left:0!important}
+#nNext:hover,#nNext:active{padding-right:6px!important}
+#nWrap{column-gap:5px}
+#nDesc{display:flex!important;visibility:hidden}
+#nDesc div{opacity:0;transform:translateY(-4px);transition:opacity .3s var(--ez),transform .3s var(--ez)}
+#nRoom:hover~#nDesc{visibility:visible}
+#nRoom:hover~#nDesc div{opacity:1;transform:none}
+#nRoom:hover~#nDesc div:nth-child(2){transition-delay:.05s}
+#nRoom:hover~#nDesc div:nth-child(3){transition-delay:.1s}
+#logo{letter-spacing:0!important}
+/* testi istruzioni e sottotitoli = stessa grandezza della barra */
+#guide .g20{font-size:calc(15px*var(--bk,1))!important}
+#guide .keys{font-size:calc(15px*var(--bk,1))!important;line-height:calc(18px*var(--bk,1))!important;gap:calc(60px*var(--bk,1))!important}
+#guide .kg{grid-template-columns:repeat(3,calc(17px*var(--bk,1)))!important;grid-auto-rows:calc(18px*var(--bk,1))!important}
+#sub span,.boxw{font-size:calc(15px*var(--bk,1))!important;letter-spacing:calc(-.75px*var(--bk,1))!important}
+/* nessuna barra né logo durante intro e istruzioni */
+#bar{transition:opacity .7s ease}
+body.nobar #bar{opacity:0!important}
+body.nobar #bar,body.nobar #bar *{pointer-events:none!important}
+#sub{position:fixed!important;z-index:35;pointer-events:none}
+#skip{position:fixed!important;z-index:36}
+/* sottotitoli più grandi (20px come Figma, in scala) */
+#sub span,.boxw{font-size:calc(20px*var(--bk,1))!important;letter-spacing:calc(-1px*var(--bk,1))!important}
+#sub{max-width:80vw!important}
+/* riga 2 della navigazione: highlight grigio 808080 */
+#nRoom:hover,#nRoom:active,#nNext:hover,#nNext:active{background:#808080!important}
+#nDesc div{background:#808080!important}
+/* logo bianco dentro le stanze */
+#logo{transition:color .5s ease}
+body.rnav #logo{color:#fff!important}
+/* riga 2: a riposo grigio 808080, al hover rosso */
+#nRoom,#nNext{background:#808080!important}
+#nRoom:hover,#nRoom:active,#nNext:hover,#nNext:active{background:var(--rosso)!important}
+#nDesc div{background:var(--rosso)!important}
+body.rnav #logo{color:var(--rosso)!important}
+/* ===== navigazione della mappa (Figma 1427:1593) ===== */
+#nMap{display:none;grid-column:1;grid-row:2;align-self:start;height:29px;gap:5px;align-items:flex-start}
+body.mnav #nWrap{display:grid}
+body.mnav #nMac,body.mnav #nArc{display:block}
+body.mnav #nRow2{display:none!important}
+body.mnav #nMap{display:flex}
+body.mnav #crumbs{display:none!important}
+body.mnav #nMac{background:var(--rosso)!important}
+body.mnav #nMac .t2{max-width:80px}
+body.mnav #nMac .ci{opacity:1}
+#nMap .mg{display:flex;flex-direction:column;gap:1px;align-items:flex-start}
+#nMap .mrow{display:flex;gap:5px;margin-left:15px}
+#nMap .mf,#nMap .mr{appearance:none;border:0;margin:0;cursor:pointer;position:relative;box-sizing:border-box;height:var(--hh);padding:0 0 0 15px;background:#808080;color:#fff;border-radius:0;white-space:nowrap;font:400 15px/var(--ll) var(--fnav);transition:background-color .28s var(--ez)}
+#nMap .mf:hover,#nMap .mr:hover,#nMap .mf.on,#nMap .mf:active,#nMap .mr:active{background:var(--rosso)}
+#nMap svg.ar{position:absolute;left:4px;top:4.5px;width:7px;height:7px;color:#fff;opacity:0;visibility:visible!important;transition:opacity .25s var(--ez)}
+#nMap .mf:hover svg.ar,#nMap .mr:hover svg.ar,#nMap .mf.on svg.ar,#nMap .mf:active svg.ar,#nMap .mr:active svg.ar{opacity:1}
+/* mappa: stanze solo del piano selezionato; logo bianco con un piano aperto (Figma 1427:1485) */
+#nMap .mg:not(.sel) .mrow{display:none}
+body.mnav.mfocus #logo{color:#fff!important}
+
+body.mnav.mfocus #logo,body.rnav #logo,#logo{color:var(--rosso)!important}
+#nNext{padding:0 0 0 15px!important;gap:6px}
+#nNext .nx{width:12px;margin-right:0}
+#nNext:hover,#nNext:active{padding-right:0!important}
+#nNext svg.nx{display:block}
+#nNext{gap:0!important}
+#nNext:hover span,#nNext:active span{margin-left:6px!important}
+#nMap{margin-left:15px}
+/* uniformità: freccetta + rosso su hover e click ovunque; etichetta sul modello grigio chiaro */
+#nArc{position:relative}
+#nArc .ar{position:absolute;left:4px;top:4.5px;width:7px;height:7px;color:#fff;opacity:0;visibility:visible!important;transition:opacity .25s var(--ez)}
+#nArc:hover .ar,#nArc:active .ar{opacity:1}
+#nArc{transition:background-color .28s var(--ez)}
+#nArc:hover,#nArc:active{background:var(--rosso)!important}
+#nMac:active,#nRoom:active,#nNext:active,#nMap .mf:active,#nMap .mr:active{background:var(--rosso)!important}
+#tip{background:#808080!important}
+#tip.dn{background:var(--rosso)!important}
+
+/* descrizioni stanza: una riga, parte dall'inizio della parola; mai cattura il mouse */
+#nDesc{left:15px!important}
+#nDesc div:first-child{padding-left:0!important}
+#nDesc{width:max-content;max-width:calc(100vw - 260px)}
+#nDesc div{width:max-content;max-width:100%;white-space:normal;height:auto;min-height:var(--hh)}
+#nDesc,#nDesc *{pointer-events:none!important}
+/* zona sensibile dei bottoni un po' più larga (copre i 5px tra uno e l'altro) */
+#nMac,#nArc,#nRoom,#nNext{position:relative}
+#nMac::after,#nArc::after,#nRoom::after,#nNext::after{content:'';position:absolute;inset:-2px}
+/* puntatore più piccolo */
+#cur{width:22px;height:22px;margin:-11px 0 0 -11px}
+#cur svg{width:22px;height:22px!important}
+
+/* sottotitoli al centro dello schermo, interlinea più larga */
+#sub{top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;max-width:70vw!important}
+#sub span,.boxw{line-height:1.2!important}
+
+#sub span{white-space:pre-line!important}
+#enter{font-family:var(--flogo)!important;font-weight:400!important;font-size:calc(20px*var(--bk,1))!important;line-height:calc(22px*var(--bk,1))!important;letter-spacing:.02em!important}
+/* Entra: lettere come CIVICOZERO / MACAO */
+#enter{font:900 clamp(48px,5.2vw,84px)/.9 var(--flogo)!important;letter-spacing:.02em!important;text-transform:uppercase!important;background:none!important;color:#fff!important;padding:0!important;top:calc(50% + 80px)!important;transform:translate(-50%,-50%) scaleX(.92)!important}
+#enter:hover,#enter:active{background:none!important;color:var(--rosso)!important}
+
+/* ===== home: lista dei centri sociali (Figma 1270:1396, 1460:4680) ===== */
+#cover{background:transparent!important;cursor:default!important;display:block!important}
+#cover:hover .mc{color:inherit}
+#clist{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}
+#clist::-webkit-scrollbar{display:none}
+#clist .in{position:relative}
+#clist .it{display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--flogo);font-weight:900;text-transform:uppercase;white-space:nowrap;text-align:center;user-select:none;transition:transform .5s var(--ez),font-size .5s var(--ez),color .3s var(--ez);will-change:transform}
+#clist .it.h{color:var(--rosso)}
+#clist .it.ok{cursor:pointer}
+#cInfoL,#cInfoR{position:fixed;z-index:23;transform:translate(-50%,-50%);text-align:center;color:var(--rosso);opacity:0;transition:opacity .4s var(--ez);pointer-events:none;white-space:nowrap}
+#cInfoL{left:calc(12.5% + 11px)}#cInfoR{left:calc(87.5% - 12px)}
+#cInfoL.on,#cInfoR.on{opacity:1}
+#cInfoL .l,#cInfoR .l{font:700 calc(24px*var(--hk,1))/.9 var(--fnav)}
+#cInfoL .v,#cInfoR .v{font:900 calc(50px*var(--hk,1))/.9 var(--flogo);margin-top:calc(8px*var(--hk,1))}
+#cInfoR .v{letter-spacing:1.5px}
+body:has(#cover) #hload{opacity:0}
+
+/* scritte ai lati: Monument come la barra, Druk come ENTRA */
+#cInfoL .l,#cInfoR .l{font:700 calc(15px*var(--bk,1))/1 var(--fnav)!important}
+#cInfoL .v,#cInfoR .v{font:900 clamp(48px,5.2vw,84px)/.9 var(--flogo)!important;margin-top:calc(6px*var(--bk,1))!important}
+
+/* nomi della lista: animazione più rapida */
+#clist .it{transition:transform .3s var(--ez),font-size .3s var(--ez),color .2s var(--ez)!important}
+
+#clist .it{transition:transform .2s var(--ez),font-size .2s var(--ez),color .15s var(--ez)!important}
+#cInfoL,#cInfoR{transition:opacity .2s var(--ez)!important}
+
+#clist .it{transition:transform .12s var(--ez),font-size .12s var(--ez),color .1s var(--ez)!important}
+#cInfoL,#cInfoR{transition:opacity .12s var(--ez)!important}
+/* il nome cresce con un'animazione fluida */
+#clist .it{transition:transform .45s cubic-bezier(.22,.8,.25,1),font-size .45s cubic-bezier(.22,.8,.25,1),color .3s ease!important}
+#cInfoL,#cInfoR{transition:opacity .35s ease!important}
+#enter svg.ar,#enter:hover svg.ar,#enter:active svg.ar{display:none!important}
+
+/* ===== Archivio (Figma 1427:2240) ===== */
+#arch{position:fixed;inset:0;z-index:25;font-family:var(--fnav);color:#fff;cursor:default}
+#arch[hidden],#aView[hidden]{display:none}
+#arch .ah,#arch .ar{display:grid;grid-template-columns:calc(174px*var(--ak,1)) calc(175px*var(--ak,1)) calc(349px*var(--ak,1)) calc(174px*var(--ak,1)) 1fr;padding:0 calc(30px*var(--ak,1));box-sizing:border-box}
+#arch .ah{position:absolute;left:0;right:0;top:calc(100px*var(--ak,1));font:900 calc(24px*var(--ak,1))/.9 var(--flogo);letter-spacing:.03em;text-transform:uppercase;pointer-events:none}
+#aList{position:absolute;left:0;right:0;top:calc(139px*var(--ak,1));bottom:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-bottom:calc(60px*var(--ak,1))}
+#aList::-webkit-scrollbar{display:none}
+#arch .ar{position:relative;height:calc(26px*var(--ak,1));align-items:center;font:400 calc(20px*var(--ak,1))/1 var(--fnav);white-space:nowrap;cursor:pointer;user-select:none}
+#arch .ar span{position:relative;z-index:1;overflow:hidden;text-overflow:clip;padding-top:calc(2px*var(--ak,1))}
+#arch .ar::before{content:'';position:absolute;left:calc(30px*var(--ak,1));right:calc(30px*var(--ak,1));top:calc(3px*var(--ak,1));bottom:calc(4px*var(--ak,1));background:var(--rosso);opacity:0;transition:opacity .12s ease}
+#arch .ar.h::before{opacity:1}
+#aView{position:fixed;inset:0;z-index:26;background:rgba(18,18,18,.985);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:90px 30px 40px;box-sizing:border-box;color:#fff}
+#aView .am{text-align:center}
+#aView h2{margin:0 0 8px;font:900 clamp(40px,5vw,72px)/.9 var(--flogo);text-transform:uppercase;letter-spacing:.02em}
+#aView .am p{margin:0;font:400 16px/1.2 var(--fnav)}
+#aView .ab{display:flex;align-items:center;justify-content:center;max-width:100%;max-height:68vh;min-height:0}
+#aView .ab img,#aView .ab video{max-width:86vw;max-height:68vh;display:block}
+#aView .ab iframe{width:min(86vw,1100px);height:68vh;border:0;background:#000}
+#aView .ab .anone{font:400 16px/1.2 var(--fnav);opacity:.6;margin:0}
+#aView .alink{font:900 clamp(32px,3.4vw,52px)/.9 var(--flogo);text-transform:uppercase;color:#fff;text-decoration:none}
+#aView .alink:hover{color:var(--rosso)}
+#aClose{all:unset;cursor:pointer;position:absolute;right:30px;top:80px;font:700 15px/1 var(--fnav);color:var(--rosso)}
+#aClose:hover{color:#fff}
+body.arch #nArc{background:var(--rosso)!important}
+#arch.full{background:#121212}
+#aList .anone{padding:0 calc(30px*var(--ak,1));font:400 calc(20px*var(--ak,1))/1 var(--fnav);opacity:.6}
+
+/* Archivio: testi piccoli come la barra, comparsa fluida */
+#arch{--ak:1;opacity:0;transition:opacity .45s ease,background-color .45s ease}
+#arch.on{opacity:1}
+#arch .ah{top:calc(104px*var(--ak,1));font-size:calc(18px*var(--ak,1))}
+#aList{top:calc(136px*var(--ak,1))}
+#arch .ar{height:calc(21px*var(--ak,1));font:400 calc(15px*var(--ak,1))/1 var(--fnav)}
+#arch .ar span{padding-top:calc(1px*var(--ak,1))}
+#arch .ar::before{top:calc(3px*var(--ak,1));bottom:calc(3px*var(--ak,1))}
+#arch .ar{opacity:0;transform:translateY(8px)}
+#arch.on .ar{animation:aIn .7s var(--ez) both;animation-delay:calc(var(--d,0)*26ms + 80ms)}
+@keyframes aIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#aView{opacity:0;transition:opacity .4s ease}
+#aView.on{opacity:1}
+
+#arch .ar::before{top:calc(1.5px*var(--ak,1));bottom:calc(4.5px*var(--ak,1));transition:none!important}
+#arch .ar:hover::before{opacity:1}
+
+#enter{top:calc(50% + 62px)!important}
+
+/* logo: riquadro rosso con scritta bianca (Figma 490:707) */
+body #logo,body.rnav #logo,body.map #logo,body.mnav.mfocus #logo{background:var(--rosso)!important;color:#fff!important;display:inline-block!important;padding:.045em .035em .02em!important;line-height:.74!important;box-sizing:content-box!important;margin-top:0!important;letter-spacing:0!important;transform:none!important}
+
+/* ENTRA: bottone come nella UI (nav), ingrandito x2.2 (Figma 1477:1042) */
+#enter{font:400 33px/34px var(--fnav)!important;letter-spacing:0!important;text-transform:none!important;height:31px!important;padding:0 13px 0 33px!important;background:#121212!important;color:#fff!important;transform:translate(-50%,-50%)!important;top:calc(50% + 62px)!important}
+#enter:hover,#enter:active{background:var(--rosso)!important;color:#fff!important}
+#enter svg.ar{display:block!important;width:15.4px!important;height:15.4px!important;left:9px!important;top:10px!important;color:#fff!important}
+
+/* sottotitoli su sfondo chiaro */
+#sub span{transition:opacity .5s,color .35s ease,text-shadow .35s ease!important}
+#sub.lt span{color:#121212!important;text-shadow:0 0 6px rgba(255,255,255,.55)!important}
+#enter svg.ar,#enter:hover svg.ar,#enter:active svg.ar{display:block!important}
+#enter:hover svg.ar,#enter:active svg.ar{visibility:visible!important;color:#fff!important}
+body #logo,body.rnav #logo,body.map #logo,body.mnav.mfocus #logo{padding:.075em .06em .005em .04em!important}
+body #logo,body.rnav #logo,body.map #logo,body.mnav.mfocus #logo{padding:.13em .07em .035em .05em!important;line-height:.72!important}
+
+/* Archivio: all'hover si allunga e scrive "Archivio <stanza>" */
+#nArc .ax{display:inline-block;overflow:hidden;vertical-align:top;white-space:pre;max-width:0;opacity:0;transition:max-width .35s var(--ez),opacity .25s var(--ez)}
+#nArc:hover .ax,#nArc:active .ax,body.arch #nArc .ax{max-width:14em;opacity:1}
+#nArc{padding-right:0;transition:background-color .28s var(--ez),padding .35s var(--ez)!important}
+#nArc:hover,#nArc:active,body.arch #nArc{padding-right:6px!important}
+
+/* logo = altezza delle due righe di nav */
+body #logo,body.rnav #logo,body.map #logo,body.mnav.mfocus #logo{font-size:calc(35.9px*var(--bk,1))!important;line-height:.72!important}
+#nRow2{margin-top:calc(1px*var(--bk,1))!important}
+
+/* Archivio hover: evidenziazione a filo con fine testo (destra) e base, un po' più alta sopra e lunga a sinistra */
+#nArc:hover,#nArc:active,body.arch #nArc{padding-right:0!important;box-shadow:0 -2px 0 var(--rosso)}
+#nArc:hover .ar,#nArc:active .ar{top:auto!important;bottom:1.5px}
+#clist .it{transition:transform .28s cubic-bezier(.22,.8,.25,1),font-size .28s cubic-bezier(.22,.8,.25,1),color .15s ease!important}
+
+/* ENTRA: stessa regola di Archivio (a filo a destra e sulla base, più alto sopra, lungo a sinistra) */
+#enter{padding-right:0!important;box-shadow:0 -4.4px 0 #121212}
+#enter:hover,#enter:active{box-shadow:0 -4.4px 0 var(--rosso)}
+#enter:hover svg.ar,#enter:active svg.ar{top:auto!important;bottom:3.5px!important}
+body #logo,body.rnav #logo,body.map #logo,body.mnav.mfocus #logo{background:#121212!important}
+body #logo{transition:background-color .28s var(--ez)}
+body #logo:hover,body.rnav #logo:hover,body.map #logo:hover,body.mnav.mfocus #logo:hover{background:var(--rosso)!important}
+
+/* ===== INTRO al sito (Figma Intro 1-5) ===== */
+#intro{position:fixed;inset:0;z-index:90;background:#121212;color:#fff;overflow:hidden;transition:opacity .8s ease;user-select:none}
+#intro[hidden]{display:none}
+#intro.out{opacity:0;pointer-events:none}
+#intro .il{position:absolute;left:0;right:0;top:26.3vh;text-align:center}
+#intro .il p,#intro .ic p{margin:0;font-family:var(--flogo);font-weight:900;text-transform:uppercase;white-space:nowrap;color:#fff}
+#intro .il p{font-size:min(120px,8.333vw,13.33vh);line-height:1;letter-spacing:.01em;opacity:0;transition:opacity 1s ease}
+#intro .il p.on{opacity:1}
+#intro .il.off p{opacity:0!important;transition:opacity .7s ease}
+#intro .ic{position:absolute;left:0;right:0;top:calc(50% - 29px);transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+#intro .ic .it1{font-size:min(220px,15.28vw,24.4vh);line-height:1;letter-spacing:.01em;opacity:0;transition:opacity 1s ease}
+#intro .ic .it2{font:400 min(36px,2.5vw,4vh)/1 var(--fnav);text-transform:none;letter-spacing:.01em;margin-top:min(10px,.7vw);opacity:0;transition:opacity 1s ease}
+#intro .ic.on1 .it1,#intro .ic.on2 .it2{opacity:1}
+#intro .ic.off .it1,#intro .ic.off .it2{opacity:0!important;transition:opacity .7s ease}
+#intro .idw{position:absolute;left:0;right:0;bottom:calc(52px*var(--bk,1));display:flex;flex-direction:column;align-items:center;gap:calc(13px*var(--bk,1));opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s var(--ez,ease)}
+#intro .idw.on{opacity:1;transform:none}
+#intro .idis{display:inline-block;background:var(--rosso);color:#fff;font:400 calc(15px*var(--bk,1))/calc(15.5px*var(--bk,1)) var(--fmono);letter-spacing:calc(-.75px*var(--bk,1));height:calc(14px*var(--bk,1));padding:0 calc(6px*var(--bk,1));white-space:nowrap}
+#intro .ibar{position:absolute;left:0;right:0;bottom:0;height:12px;background:#363636}
+#intro .ibar i{display:block;height:100%;width:0;background:#fff}
+#intro #iEnter,#intro #iSkip{all:unset;cursor:pointer;box-sizing:border-box;position:absolute;color:#fff;white-space:nowrap}
+#intro #iEnter[hidden],#intro #iSkip[hidden]{display:none}
+#intro #iEnter{left:50%;top:50%;transform:translate(-50%,-50%);font:400 33px/34px var(--fnav);height:31px;padding:0 0 0 33px;background:#121212;box-shadow:0 -4.4px 0 #121212;opacity:0;transition:opacity .9s ease,background-color .28s var(--ez,ease),box-shadow .28s var(--ez,ease)}
+#intro #iEnter.on{opacity:1}
+#intro #iEnter:hover,#intro #iEnter:active{background:var(--rosso);box-shadow:0 -4.4px 0 var(--rosso)}
+#intro #iEnter svg.ar{position:absolute;left:9px;bottom:3.5px;width:15.4px;height:15.4px;color:#fff;opacity:0;transition:opacity .25s var(--ez,ease)}
+#intro #iEnter:hover svg.ar,#intro #iEnter:active svg.ar{opacity:1}
+#intro #iSkip{right:30px;bottom:calc(31px*var(--bk,1));height:calc(14px*var(--bk,1));line-height:calc(15.5px*var(--bk,1));padding:0 0 0 calc(15px*var(--bk,1));background:#363636;box-shadow:0 -2px 0 #363636;font:400 calc(15px*var(--bk,1))/calc(15.5px*var(--bk,1)) var(--fnav);transition:background-color .28s var(--ez,ease),box-shadow .28s var(--ez,ease)}
+#intro #iSkip:hover,#intro #iSkip:active{background:var(--rosso);box-shadow:0 -2px 0 var(--rosso)}
+#intro #iSkip svg.ar{position:absolute;left:4px;bottom:1.5px;width:7px;height:7px;color:#fff;opacity:0;transition:opacity .25s var(--ez,ease)}
+#intro #iSkip:hover svg.ar,#intro #iSkip:active svg.ar{opacity:1}
+#intro .ibar{display:none!important}
+#intro .ic .it1{color:var(--rosso)}
+#intro .ic .it2{margin-top:max(-18px,-1.25vw)}
+
+/* uscita intro / entrata home piu' morbide e non sovrapposte */
+body.ih #cover,body.ih #bar{opacity:0!important}
+#cover{transition:opacity 1.1s ease .1s!important}
+#bar{transition:opacity 1.1s ease .1s}
+#intro.fin .il,#intro.fin .ic,#intro.fin .idw,#intro.fin #iSkip{opacity:0!important;transition:opacity .8s ease!important}
+#intro #iSkip{background:#808080;box-shadow:0 -2px 0 #808080}
+#intro #iSkip:hover,#intro #iSkip:active{background:var(--rosso);box-shadow:0 -2px 0 var(--rosso)}
+#nArc:hover,#nArc:active,body.arch #nArc{box-shadow:none!important}
+#intro #iSkip,#intro #iSkip:hover,#intro #iSkip:active{box-shadow:none}
+
+/* ===== INTRO: sequenza Figma 1495 (righe che salgono, barre rosse che si aprono) ===== */
+#intro .il{position:static}
+#intro .il p,#intro .ic .it1,#intro .ic .it2{position:absolute;left:0;right:0;top:0;margin:0!important;opacity:0;will-change:transform,opacity;transition:opacity var(--d,.6s) ease,transform var(--d,.6s) cubic-bezier(.45,0,.2,1)!important}
+#intro .ic{position:static;display:block;transform:none}
+#intro .il p{text-align:center}
+#intro .ic .it1,#intro .ic .it2{text-align:center}
+#intro .ic .it2{height:26px;line-height:26px;font-size:min(36px,2.5vw,4vh)}
+#intro .ic.on1 .it1,#intro .ic.on2 .it2{opacity:inherit}
+#intro .idw{opacity:1}
+#intro .idis{clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.45,0,.2,1)}
+#intro .idis.on{clip-path:inset(0 0 0 0)}
+#intro.fin .idis{transition:opacity .8s ease;opacity:0}
+
+/* ===== INTRO a scroll: sottotitoli al centro, poi lista ===== */
+#intro{z-index:25!important}
+body.ih2 #cover{opacity:var(--cp,0)!important;transform:translateY(var(--cy,0px));transition:none!important}
+#intro .idw{transition:none}
+#intro.fin .idis{opacity:1}
+#intro #iSkip.gone{opacity:1}
+#intro .iscr{position:absolute;left:0;right:0;bottom:calc(52px*var(--bk,1));text-align:center;color:#fff;font:400 calc(15px*var(--bk,1))/calc(15.5px*var(--bk,1)) var(--fmono);letter-spacing:calc(-.75px*var(--bk,1));opacity:0;transition:opacity .8s ease;pointer-events:none}
+body.ih3 #cover{transform:none!important}
+body.ih2:not(.ih3) #cover{pointer-events:none!important}
+
+/* sottotitoli: highlight rosso, testo sempre bianco */
+#sub span,.boxw{background:var(--rosso)!important;color:#fff!important;text-shadow:none!important;display:inline!important;padding:0 calc(6px*var(--bk,1))!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.3!important}
+#sub.lt span{color:#fff!important;text-shadow:none!important}
+#sub.sx{display:none!important}
+/* bottone Chiudi */
+#subClose{all:unset;cursor:pointer;box-sizing:border-box;position:fixed;z-index:36;right:30px;bottom:calc(31px*var(--bk,1));height:calc(14px*var(--bk,1));padding:0 0 0 calc(15px*var(--bk,1));background:#808080;color:#fff;font:400 calc(15px*var(--bk,1))/calc(15.5px*var(--bk,1)) var(--fnav);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .4s var(--ez,ease),background-color .28s var(--ez,ease)}
+#subClose.on{opacity:1;pointer-events:auto}
+#subClose:hover,#subClose:active{background:var(--rosso)}
+#subClose svg.ar{position:absolute;left:4px;bottom:1.5px;width:7px;height:7px;color:#fff;opacity:0;transition:opacity .25s var(--ez,ease)}
+#subClose:hover svg.ar,#subClose:active svg.ar{opacity:1}
+
+/* sottotitoli: stessa grandezza dei disclaimer, highlight secondo la regola (lungo a sinistra, fine a destra = fine testo, base = linea di base) */
+#subClose{display:none!important}
+#sub span{font:400 calc(15px*var(--bk,1))/calc(22px*var(--bk,1)) var(--fmono)!important;letter-spacing:calc(-.75px*var(--bk,1))!important;padding:0 0 0 calc(15px*var(--bk,1))!important;background-color:transparent!important;background-image:linear-gradient(var(--rosso),var(--rosso))!important;background-repeat:no-repeat!important;background-size:100% calc(14px*var(--bk,1))!important;background-position:0 calc(100% - 3px*var(--bk,1))!important;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+#intro .idis.plain{background:none!important;clip-path:none!important;opacity:0;transition:opacity .8s ease!important;padding:0!important}
+#intro .idis.plain.on{opacity:1}
+
+#intro.ff *{transition-duration:.28s!important;transition-delay:0s!important}
+#intro #iSkip{z-index:3}
+
+#clist.nt .it{transition:none!important}
+body #logo{transition:color .28s var(--ez),background-color .28s var(--ez)!important}
+body #logo:hover,body.rnav #logo:hover,body.map #logo:hover,body.mnav.mfocus #logo:hover{background:#121212!important;color:var(--rosso)!important}
+body.ih #homeGL,body.ih2 #homeGL,body.ih #homeImg,body.ih2 #homeImg{opacity:var(--cp,0)!important;transition:none!important}
+#enter{font:400 24px/25px var(--fnav)!important;height:22.5px!important;padding:0 0 0 24px!important;box-shadow:0 -3.2px 0 #121212!important}
+#enter:hover,#enter:active{box-shadow:0 -3.2px 0 var(--rosso)!important}
+#enter svg.ar{width:11.2px!important;height:11.2px!important;left:6.5px!important;top:7.3px!important}
+#enter:hover svg.ar,#enter:active svg.ar{top:auto!important;bottom:2.5px!important}
+#enter{display:none!important}
+#sub span{padding:0!important}
+#intro .idis{padding:0!important}
+#intro .idis{height:calc(12.6px*var(--bk,1))!important}
+/* sottotitoli: highlight come i bottoni (14px, base sulla linea di base), senza lo spazio extra a sinistra */
+#sub span{padding:0 calc(6px*var(--bk,1))!important;line-height:calc(15.5px*var(--bk,1))!important;background-size:100% calc(14px*var(--bk,1))!important;background-position:0 calc(100% - 3px*var(--bk,1))!important}
+/* info rosse ai lati: a filo del margine dello schermo (30px come logo e bottoni) */
+#cInfoL,#cInfoR{transform:translate(0,-50%)!important}
+#cInfoL{left:30px!important;right:auto!important}
+#cInfoR{right:30px!important;left:auto!important}
+
+/* cursore di trascinamento della facciata = quello delle stanze */
+body.facdrag #home,body.facdrag #homeGL,body.facdrag #homeImg,body.facdrag #cover,body.facdrag #sub{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2722%27%20height%3D%2722%27%20viewBox%3D%27-2%20-2%2026%2026%27%3E%3Cg%20fill%3D%27%23fff%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%279.7%27%20y%3D%272%27%20width%3D%272.6%27%20height%3D%2718%27%2F%3E%3Crect%20x%3D%272%27%20y%3D%279.7%27%20width%3D%2718%27%20height%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M11%200L15.2%206H6.8Z%27%2F%3E%3Cpath%20d%3D%27M11%2022L15.2%2016H6.8Z%27%2F%3E%3Cpath%20d%3D%27M0%2011L6%206.8V15.2Z%27%2F%3E%3Cpath%20d%3D%27M22%2011L16%206.8V15.2Z%27%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%27%23000%27%3E%3Crect%20x%3D%279.7%27%20y%3D%272%27%20width%3D%272.6%27%20height%3D%2718%27%2F%3E%3Crect%20x%3D%272%27%20y%3D%279.7%27%20width%3D%2718%27%20height%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M11%200L15.2%206H6.8Z%27%2F%3E%3Cpath%20d%3D%27M11%2022L15.2%2016H6.8Z%27%2F%3E%3Cpath%20d%3D%27M0%2011L6%206.8V15.2Z%27%2F%3E%3Cpath%20d%3D%27M22%2011L16%206.8V15.2Z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 11 11,move!important}
+/* highlight sottotitoli/avvertenze: bordo basso sulla linea di base reale del font (misurata via JS: --asc/--dsc) */
+#sub span{padding:0!important;line-height:calc(15.5px*var(--bk,1))!important;background-size:100% calc(14px*var(--bk,1))!important;background-position:0 calc(100% - var(--dsc,.25)*1em)!important}
+#intro .idis{height:auto!important;background-color:transparent!important;background-image:linear-gradient(var(--rosso),var(--rosso))!important;background-repeat:no-repeat!important;background-size:100% calc(14px*var(--bk,1))!important;background-position:0 calc(100% - ((var(--bk,1)*15.5px - (var(--asc,.95) + var(--dsc,.25))*1em)/2 + var(--dsc,.25)*1em))!important}
+
+#guide .gk{margin-top:22px;line-height:calc(18px*var(--bk,1))!important}
+#guide .g2{margin-top:34px}
+
+/* Entra durante l'intro: grigio, rosso all'hover, come terza riga sotto i sottotitoli; compare qualche secondo dopo l'inizio */
+#skip{left:50%!important;right:auto!important;top:calc(50% + 34px)!important;bottom:auto!important;transform:translateX(calc(-50% - 4.5px))!important;background:#808080!important;color:#fff!important;opacity:0;pointer-events:none;transition:opacity .9s ease,background-color .28s ease!important}
+#skip.show{opacity:1;pointer-events:auto}
+#skip:hover,#skip:active{background:var(--rosso)!important}
+
+/* ===== barra interna: Macao / Archivio + piano + stanza ===== */
+#rNav{display:none}
+body.rnav #rNav{display:flex;grid-column:1;grid-row:2;align-self:start;width:0;min-width:0;margin-left:15px;gap:5px;align-items:flex-start;white-space:nowrap}
+body.rnav.arch #rNav{grid-column:2}
+body.rnav #nRow2{display:none!important}
+#rNav .mg{display:flex;flex-direction:column;gap:1px;align-items:flex-start}
+#rNav .mrow{display:flex;gap:5px;margin-left:15px;position:relative}
+#rNav .mf,#rNav .mr{appearance:none;border:0;margin:0;cursor:pointer;position:relative;box-sizing:border-box;height:var(--hh);padding:0 0 0 15px;background:#808080;color:#fff;border-radius:0;white-space:nowrap;font:400 15px/var(--ll) var(--fnav);transition:background-color .28s var(--ez)}
+#rNav .mf:hover,#rNav .mr:hover,#rNav .mf.on,#rNav .mr.on,#rNav .mf:active,#rNav .mr:active{background:var(--rosso)}
+#rNav svg.ar{position:absolute;left:4px;top:4.5px;width:7px;height:7px;color:#fff;opacity:0;visibility:visible!important;transition:opacity .25s var(--ez)}
+#rNav .mf:hover svg.ar,#rNav .mr:hover svg.ar,#rNav .mf.on svg.ar,#rNav .mr.on svg.ar,#rNav .mf:active svg.ar,#rNav .mr:active svg.ar{opacity:1}
+#rNav .mf::after,#rNav .mr::after{content:'';position:absolute;inset:-2px}
+#rNav .rdesc{position:absolute;left:0;top:calc(100% + 1px);display:flex;flex-direction:column;align-items:flex-start;pointer-events:none;visibility:hidden;width:max-content;max-width:calc(100vw - 260px);white-space:normal;text-align:left;z-index:5}
+#rNav .rdesc div{background:var(--rosso);color:#fff;font:400 15px/var(--ll) var(--fnav);min-height:var(--hh);margin-bottom:1px;opacity:0;transform:translateY(-4px);transition:opacity .3s var(--ez),transform .3s var(--ez)}
+#rNav .mr:hover .rdesc{visibility:visible}
+#rNav .mr:hover .rdesc div{opacity:1;transform:none}
+
+/* transizioni più morbide per la barra interna */
+@keyframes rinK{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+@keyframes rnavK1{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+@keyframes rnavK2{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+#rNav .rin{animation:rinK .6s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*55ms)}
+body.rnav #rNav{animation:rnavK1 .55s cubic-bezier(.22,1,.36,1) both}
+body.rnav.arch #rNav{animation:rnavK2 .55s cubic-bezier(.22,1,.36,1) both}
+#rNav .mf,#rNav .mr{transition:background-color .4s cubic-bezier(.22,1,.36,1)}
+#rNav svg.ar{transition:opacity .4s cubic-bezier(.22,1,.36,1)}
+
+/* mappa + Archivio: piani e stanze sotto Archivio, filtrano i materiali */
+body.mnav.arch #rNav{display:flex;grid-column:2;grid-row:2;align-self:start;width:0;min-width:0;margin-left:15px;gap:5px;align-items:flex-start;white-space:nowrap;animation:rnavK2 .55s cubic-bezier(.22,1,.36,1) both}
+body.mnav.arch #nMap{display:none!important}
+/* transizione fluida: i bottoni si allungano da sinistra a destra, senza scatti */
+@keyframes rinK{from{opacity:0;clip-path:inset(0 100% 0 0)}35%{opacity:1}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes rnavK1{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes rnavK2{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+#rNav .rin{animation:rinK .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*80ms)}
+body.rnav #rNav{animation:rnavK1 .8s cubic-bezier(.16,1,.3,1) both}
+body.rnav.arch #rNav{animation:rnavK2 .8s cubic-bezier(.16,1,.3,1) both}
+body.mnav.arch #rNav{animation:rnavK2 .8s cubic-bezier(.16,1,.3,1) both}
+/* correzione: il clip-path sul contenitore ritagliava i bottoni (box a larghezza ridotta): il contenitore torna a dissolvenza, l'allungamento resta sui singoli bottoni */
+@keyframes rinK{from{opacity:0;clip-path:inset(-4px 100% -4px -4px)}35%{opacity:1}to{opacity:1;clip-path:inset(-4px -4px -4px -4px)}}
+@keyframes rnavK1{from{opacity:0}to{opacity:1}}
+@keyframes rnavK2{from{opacity:0}to{opacity:1}}
+/* l'animazione dei bottoni ora è gestita da smartNav (smart animate): niente più clip/ritardi */
+#rNav .rin{animation:none!important}
+
+/* Mappa Macao: freccetta al posto del pallino; Archivio sempre in bold e con la freccetta quando è rosso */
+#nMac .ci{left:4px;top:auto;bottom:1.5px;width:7px;height:7px;color:#fff}
+body.arch #nArc .ar{opacity:1;top:auto!important;bottom:1.5px}
+/* con l'archivio aperto nella mappa, "Mappa Macao" torna a "Macao" (grigio, senza freccia; rosso solo all'hover) */
+body.mnav.arch #nMac{background:var(--grigio)!important}
+body.mnav.arch #nMac .t2{max-width:0}
+body.mnav.arch #nMac .ci{opacity:0}
+body.mnav.arch #nMac:hover,body.mnav.arch #nMac:active{background:var(--rosso)!important}
+body.mnav.arch #nMac:hover .t2,body.mnav.arch #nMac:active .t2{max-width:80px}
+body.mnav.arch #nMac:hover .ci,body.mnav.arch #nMac:active .ci{opacity:1}
+/* i bottoni sotto Archivio/Macao ora scorrono (smartNav) invece di dissolversi al cambio di colonna */
+body.rnav.arch #rNav,body.rnav #rNav,body.mnav.arch #rNav{animation:none!important}
+
+/* bottoni in uscita dal menu (smartNav): si dissolvono sul posto */
+#bar .gh{position:absolute!important;left:0;top:0;pointer-events:none!important}
+/* Archivio aperto: all'hover la freccetta diventa una X (= chiudi) */
+#nArc .cx{position:absolute;left:4px;bottom:1.5px;width:7px;height:7px;color:#fff;opacity:0;transition:opacity .25s var(--ez)}
+body.arch #nArc:hover .ar,body.arch #nArc:active .ar{opacity:0}
+body.arch #nArc:hover .cx,body.arch #nArc:active .cx{opacity:1}
+/* Partecipa e Chi siamo vicini, con lo stesso spazio (5px) che c'è tra logo, Macao e Archivio */
+#nLk{position:absolute;top:19px;right:var(--mg0);display:flex;gap:5px}
+#bar #lPart,#bar #lDove{position:relative!important;left:auto!important;top:auto!important;transform:none!important}
+/* logo: tracking 2,5% e scritta un po' più piccola nella stessa altezza di cornice */
+body #logo,body.rnav #logo,body.map #logo,body.mnav.mfocus #logo{font-size:calc(34px*var(--bk,1))!important;letter-spacing:.025em!important;padding:.155em .055em .06em .085em!important}
+
+/* ===== MARGINI GENERALI =====
+   --mg0 = margine del sito (unico valore da cambiare). --mg = lo stesso, già scalato con lo schermo.
+   Dentro #bar (che ha zoom:--bk) si usa --mg0, ovunque altrove --mg. Nessun contenuto ai bordi deve superarlo. */
+:root{--mg0:16px;--mg:calc(var(--mg0)*var(--bk,1))}
+#bar{padding:var(--mg0) var(--mg0) 0!important}
+#nLk{top:var(--mg0)}
+#arch .ah,#arch .ar,#aList .anone{padding-left:var(--mg);padding-right:var(--mg)}
+#arch .ar::before{left:var(--mg);right:var(--mg)}
+#aView{padding-left:var(--mg);padding-right:var(--mg)}
+#aClose{right:var(--mg)}
+#cInfoL{left:var(--mg)!important}
+#cInfoR{right:var(--mg)!important}
+#hload{left:var(--mg);bottom:var(--mg)}
+#subClose{right:var(--mg);bottom:var(--mg)}
+#intro #iSkip{right:var(--mg);bottom:calc(12px + var(--mg))}   /* 12px = barra di avanzamento dell'intro */
+#audHint{left:var(--mg)!important;bottom:var(--mg)!important;pointer-events:auto;cursor:pointer}
+
+/* ===== HOVER DEI BOTTONI: uno solo per tutto il sito =====
+   sfondo -> rosso in .28s, freccetta in dissolvenza in .25s, in basso a sinistra. Ogni bottone nuovo va aggiunto a queste liste. */
+#bar .lk,#bar #nMap .mf,#bar #nMap .mr,#bar #rNav .mf,#bar #rNav .mr,#aView #aClose{transition:background-color .28s var(--ez)}
+#skip{transition:opacity .9s ease,background-color .28s var(--ez)!important}
+#bar .lk svg.ar,#bar #nMap svg.ar,#bar #rNav svg.ar,#bar #nArc svg.ar,#skip svg.ar,#aView #aClose svg.ar{position:absolute;left:4px;top:auto!important;bottom:1.5px;width:7px;height:7px;color:#fff;visibility:visible!important;transition:opacity .25s var(--ez)}
+#bar .lk svg.ar,#skip svg.ar,#aView #aClose svg.ar{opacity:0}
+#bar .lk:hover svg.ar,#bar .lk:active svg.ar,#skip:hover svg.ar,#skip:active svg.ar,#aView #aClose:hover svg.ar,#aView #aClose:active svg.ar{opacity:1}
+/* "Chiudi" della scheda materiale: stesso bottone grigio degli altri */
+#aView #aClose{box-sizing:border-box;height:calc(14px*var(--bk,1));padding:0 0 0 calc(15px*var(--bk,1));background:#808080;color:#fff;font:400 calc(15px*var(--bk,1))/calc(15.5px*var(--bk,1)) var(--fnav);white-space:nowrap}
+#aView #aClose:hover,#aView #aClose:active{background:var(--rosso);color:#fff}
+#aView .alink{transition:color .28s var(--ez)}
+/* avviso audio dentro le stanze: uguale a quello della facciata (#audHint), stessa misura dei sottotitoli */
+#roomHint{position:fixed;z-index:35;left:var(--mg);bottom:var(--mg);color:#fff;text-shadow:0 0 6px rgba(0,0,0,.7);cursor:pointer}
+#roomHint,#audHint{font:400 calc(15px*var(--bk,1))/calc(15.5px*var(--bk,1)) var(--fmono);letter-spacing:calc(-.75px*var(--bk,1))}
+#roomHint[hidden]{display:none}

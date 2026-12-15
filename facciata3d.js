@@ -9,22 +9,25 @@ home.insertBefore(cv,img.nextSibling);
 const gl=cv.getContext('webgl',{antialias:false,alpha:false});
 if(!gl)return;img.style.display='none';                       // senza WebGL resta l'immagine
 // Vista dalla strada: la facciata intera, vista da lontano, come in Blender.
-const ZOOM=0.3,ZOOM_T=18;   // zoom in lento verso la porta (centro schermo): +30% in 18 s
-const APP_T=14;   // secondi (audio) alla comparsa completa = inizio 3° sottotitolo (68 s - 54 s)
-const MAXYAW=0.055, MAXPITCH=0.0;    // rotazione col mouse (radianti)
+const ZOOM=0,ZOOM_T=18;   // zoom in lento verso la porta (centro schermo): +30% in 18 s
+const APP_T=11;   // secondi (audio) alla comparsa completa = inizio 3° sottotitolo (68 s - 54 s)
+const MAXYAW=0.16, MAXPITCH=0.07;
+const CAMX=-3.0, CAMZ=-0.5, BASEYAW=-0.45, BASEPITCH=-0.1;   // punto di vista in basso a sinistra, vista laterale    // rotazione col mouse (radianti)
 const PAN=0.0;                       // metri di spostamento laterale col mouse
 const DIST=5.8;                      // distanza dalla facciata in metri
 const PITCH0=-0.04;const ZOFF=0;const EYE=0.9;                       // altezza degli occhi in metri
 const FOV=30;                        // gradi (verticale)
+let STR=/[?&]fac=stanze/.test(location.search);const PT_R=0.009;   // STR: aspetto delle stanze: solo con ?fac=stanze o tasto P
+window.addEventListener('keydown',e=>{if(e.code==='KeyP'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))STR=!STR;});
 const PT=0.0034;                      // dimensione dei punti in metri
 const FRAC=1.0;                     // quota dei punti della facciata disegnata
 const F=1/Math.tan(FOV*Math.PI/360);
-const vs=`attribute vec3 p;attribute vec3 c;uniform vec3 ctr;uniform vec2 yp;uniform float asp;uniform float D,sz;uniform float scl;uniform float uD;uniform float uA;uniform float kp;uniform float uZ;uniform float uT;uniform float uS;varying vec3 v;
-void main(){float j1=fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453),j2=fract(sin(dot(p,vec3(39.346,11.135,83.155)))*24634.6345),j3=fract(sin(dot(p,vec3(26.651,63.721,91.337)))*27182.8183);vec3 q=p-ctr+vec3(0.0,D,0.0)+((uD>0.5)?(vec3(j3,j1,j2)-0.5)*2.0*(0.02+0.5*j2*j2*j2*j2):(vec3(j1,j2,j3)-0.5)*vec3(0.05,0.16,0.05));float mvA=0.0;float fl=0.0;q+=vec3(sin(uT*0.8+j1*40.0)+0.5*sin(uT*1.7+j2*25.0),sin(uT*0.6+j2*40.0)+0.5*sin(uT*1.3+j3*25.0),sin(uT*0.9+j3*40.0)+0.5*sin(uT*1.9+j1*25.0))*0.16*mvA;{float s1=fract(sin(j1*437.585+1.7)*24634.6345),s2=fract(sin(j2*913.131+5.3)*43758.5453),s3=fract(sin(j3*671.917+9.1)*27182.8183);s1=fract(sin(s1*127.1+s2*311.7)*43758.5453);s2=fract(sin(s2*269.5+s3*183.3)*24634.6345);s3=fract(sin(s3*419.2+s1*371.9)*27182.8183);float Zs=D*(0.6+0.8*s2);vec3 sc=vec3((s3-0.5)*2.3*asp*Zs/${F.toFixed(4)},Zs,(s1-0.5)*2.3*Zs/${F.toFixed(4)});sc+=vec3(sin(uT*0.09+s1*40.0)+0.5*sin(uT*0.21+s2*20.0),sin(uT*0.07+s2*40.0)+0.5*sin(uT*0.17+s3*20.0),sin(uT*0.08+s3*40.0)+0.5*sin(uT*0.19+s1*20.0))*0.12*Zs;fl=step(fract(sin(dot(vec3(s1,s2,s3),vec3(12.9898,78.233,37.719)))*43758.5453),0.0015)*uS;q=mix(q,sc,fl);}float lum=dot(c,vec3(0.33));float pr=clamp(uA,0.0,1.0);pr=pr*pr*(3.0-2.0*pr);float key=0.82*j2+0.18*(1.0-lum);float tk=smoothstep(key*0.9,key*0.9+0.22,pr*1.12);float cy=cos(yp.x),sy=sin(yp.x),cp=cos(yp.y),sp=sin(yp.y);
+const vs=`attribute vec3 p;attribute vec3 c;uniform vec3 ctr;uniform vec2 yp;uniform float asp;uniform float D,sz;uniform float scl;uniform float uD;uniform float uA;uniform float kp;uniform float uZ;uniform float uT;uniform float uS;uniform float uR;varying vec3 v;
+void main(){float j1=fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453),j2=fract(sin(dot(p,vec3(39.346,11.135,83.155)))*24634.6345),j3=fract(sin(dot(p,vec3(26.651,63.721,91.337)))*27182.8183);vec3 q=p-ctr+vec3(0.0,D,0.0)+((uD>0.5)?(vec3(j3,j1,j2)-0.5)*2.0*(0.01+0.1*j2*j2*j2*j2):(uR>0.5?(vec3(j1,j2,j3)-0.5)*0.045:(vec3(j1,j2,j3)-0.5)*vec3(0.012,0.04,0.012)));float mvA=0.0;float fl=0.0;q+=vec3(sin(uT*0.8+j1*40.0)+0.5*sin(uT*1.7+j2*25.0),sin(uT*0.6+j2*40.0)+0.5*sin(uT*1.3+j3*25.0),sin(uT*0.9+j3*40.0)+0.5*sin(uT*1.9+j1*25.0))*0.16*mvA;{float s1=fract(sin(j1*437.585+1.7)*24634.6345),s2=fract(sin(j2*913.131+5.3)*43758.5453),s3=fract(sin(j3*671.917+9.1)*27182.8183);s1=fract(sin(s1*127.1+s2*311.7)*43758.5453);s2=fract(sin(s2*269.5+s3*183.3)*24634.6345);s3=fract(sin(s3*419.2+s1*371.9)*27182.8183);float Zs=D*(0.6+0.8*s2);vec3 sc=vec3((s3-0.5)*2.3*asp*Zs/${F.toFixed(4)},Zs,(s1-0.5)*2.3*Zs/${F.toFixed(4)});sc+=vec3(sin(uT*0.09+s1*40.0)+0.5*sin(uT*0.21+s2*20.0),sin(uT*0.07+s2*40.0)+0.5*sin(uT*0.17+s3*20.0),sin(uT*0.08+s3*40.0)+0.5*sin(uT*0.19+s1*20.0))*0.12*Zs;fl=step(fract(sin(dot(vec3(s1,s2,s3),vec3(12.9898,78.233,37.719)))*43758.5453),0.0015)*uS;q=mix(q,sc,fl);}float lum=dot(c,vec3(0.33));float pr=clamp(uA,0.0,1.0);pr=pr*pr*(3.0-2.0*pr);float key=0.82*j2+0.18*(1.0-lum);float tk=smoothstep(key*0.9,key*0.9+0.22,pr*1.12);float cy=cos(yp.x),sy=sin(yp.x),cp=cos(yp.y),sp=sin(yp.y);
  vec3 r=vec3(q.x*cy+q.y*sy,-q.x*sy+q.y*cy,q.z);        // rotazione intorno a z (yaw)
  r=vec3(r.x,r.y*cp-r.z*sp,r.y*sp+r.z*cp);               // pitch intorno a x
  float Z=r.y;gl_Position=vec4(r.x*${F.toFixed(4)}*uZ/asp,r.z*${F.toFixed(4)}*uZ,(Z-1.2),Z);
- gl_PointSize=clamp(uZ*sz*scl/Z*mix(0.6,1.0,smoothstep(1.0,9.0,Z))*(0.62+0.76*j1),2.0,40.0);v=min(c*(0.9+0.4*j2)*1.1,vec3(1.0));if(uD>0.5&&j1>0.05)gl_Position=vec4(2.0,2.0,2.0,1.0);if(j3>kp)gl_Position=vec4(2.0,2.0,2.0,1.0);gl_PointSize*=mix(1.0,0.4+0.8*abs(sin(uT*1.1+j2*30.0)),mvA*0.7);if(mvA>0.01&&fract(uT*0.13+j3*7.0)>1.0-0.4*mvA)gl_Position=vec4(2.0,2.0,2.0,1.0);gl_PointSize*=mix(0.45,1.0,max(tk,fl*0.6));{float g=dot(v,vec3(0.33));v=clamp(mix(vec3(g),v,1.0+1.8*fl),0.0,1.0);}v*=mix(0.42,1.0,max(pr,fl*0.35));if(tk<=0.0&&fl<0.01)gl_Position=vec4(2.0,2.0,2.0,1.0);}`;
+ gl_PointSize=(uR>0.5)?clamp(uZ*sz*scl/Z*mix(0.2,1.0,smoothstep(1.0,9.0,Z))*mix(1.0,0.72,smoothstep(7.0,22.0,Z))*(0.65+0.7*j1),1.5,40.0):clamp(uZ*sz*scl/Z*mix(0.6,1.0,smoothstep(1.0,9.0,Z))*(0.62+0.76*j1),2.0,40.0);v=(uR>0.5)?c*(0.86+0.28*j2):min(c*(0.9+0.4*j2)*1.1,vec3(1.0));{float g0=dot(v,vec3(0.33));v=clamp(mix(vec3(g0),v,mix(1.5,1.0,uR)),0.0,1.0);v.r-=max(v.r-v.g,0.0)*0.6*(1.0-uR);v.b=mix(v.b,min(v.b,v.g),0.35*(1.0-uR));}if(uD>0.5&&j1>0.015)gl_Position=vec4(2.0,2.0,2.0,1.0);if(j3>kp)gl_Position=vec4(2.0,2.0,2.0,1.0);if(p.y>-1.6&&p.y<7.0&&p.z<2.3&&j2>0.1)gl_Position=vec4(2.0,2.0,2.0,1.0);gl_PointSize*=mix(1.0,0.4+0.8*abs(sin(uT*1.1+j2*30.0)),mvA*0.7);if(mvA>0.01&&fract(uT*0.13+j3*7.0)>1.0-0.4*mvA)gl_Position=vec4(2.0,2.0,2.0,1.0);gl_PointSize*=mix(0.45,1.0,max(tk,fl*0.6));{float g=dot(v,vec3(0.33));v=clamp(mix(vec3(g),v,1.0+1.8*fl),0.0,1.0);}v*=mix(0.42,1.0,max(pr,fl*0.35));v*=mix(1.0,mix(0.55,0.9,uR),smoothstep(8.0,17.0,Z));if(tk<=0.0&&fl<0.01)gl_Position=vec4(2.0,2.0,2.0,1.0);}`;
 const fs=`precision mediump float;varying vec3 v;void main(){if(length(gl_PointCoord-0.5)>0.5)discard;gl_FragColor=vec4(v,1.0);}`;
 function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
 let pr;try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw gl.getProgramInfoLog(pr);}catch(e){console.warn('facciata3d',e);return}
@@ -43,14 +46,14 @@ Promise.all([fetch('data/facciata.json').then(r=>r.json()),fetch('data/facciata.
   // terreno vicino a chi guarda (riempie la parte bassa dello schermo)
   for(let i=0;i<380000;i++){const y=-9.2+R()*6,x=(R()-0.5)*(26+(y+9.2)*3);add(x,y,0,70,70,74,30);}
   // interno dell'edificio dietro i vuoti: pavimento, soffitto, pareti, fondo
-  for(let i=0;i<260000;i++){const x=X0+R()*(X1-X0),y=-0.6+R()*7.2,z=R()*3.95;
+  for(let i=0;i<7000;i++){const x=X0+R()*(X1-X0),y=-0.6+R()*7.2,z=R()*3.95;
     const w=R();let px=x,py=y,pz=z;
     if(w<0.28)pz=0.02;else if(w<0.5)pz=3.9;else if(w<0.8)py=6.6;else if(w<0.9)px=X0+0.2;else px=X1-0.2;
-    const sh=0.36+0.18*R();add(px,py,pz,150*sh*1.6,128*sh*1.6,108*sh*1.6,34);}
+    const sh=0.36+0.18*R();add(px,py,pz,150*sh*0.8,128*sh*0.8,108*sh*0.8,34);}
   // pavimento sotto il portico e davanti al portone
   for(let i=0;i<90000;i++){add(X0+R()*(X1-X0),-3.45+R()*3.0,R()*0.05,150,142,130,36);}
   // loggia: fondo piu' vicino e soffitto basso
-  for(let i=0;i<90000;i++){const x=X0+R()*(X1-X0),z=R()*3.95;add(x,-0.55,z,70,60,52,26);}
+  for(let i=0;i<3000;i++){const x=X0+R()*(X1-X0),z=R()*3.95;add(x,-0.55,z,50,42,36,26);}
   // cielo: punti sparsi su una sfera lontana, piu' chiari all'orizzonte
   for(let i=0;i<300000;i++){const az=(R()-0.5)*2.4,el=0.12+Math.pow(R(),0.8)*1.2;const r=85;
     const x=(X0+X1)/2+r*Math.sin(az)*Math.cos(el),y=-3+r*Math.cos(az)*Math.cos(el),z=EYE+r*Math.sin(el);
@@ -67,20 +70,24 @@ Promise.all([fetch('data/facciata.json').then(r=>r.json()),fetch('data/facciata.
 }).catch(e=>console.warn('facciata3d',e));
 // movimento: target in [-1,1], smorzato
 let tA=0,started=false,tx=0,ty=0,cx=0,cy=0,drag=false,lx=0,ly=0,t0=performance.now();
-addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){drag=true;}});
-addEventListener('pointerup',()=>{drag=false});
-function frame(t){
+let lastMv=-1e9,swW=1;
+addEventListener('pointerdown',e=>{if(e.button>0)return;drag=true;lx=e.clientX;ly=e.clientY;});
+addEventListener('pointermove',e=>{if(!drag||!started)return;lastMv=performance.now();tx=Math.max(-4.35,Math.min(1.0,tx+(e.clientX-lx)*5.75/innerWidth));ty=Math.max(-1.8,Math.min(1.2,ty+(e.clientY-ly)*5.6/innerHeight));lx=e.clientX;ly=e.clientY;});
+addEventListener('pointerup',()=>{drag=false});addEventListener('pointercancel',()=>{drag=false});
+let _pt=0,xtra=0;
+function frame(t){const _dt=_pt?Math.min(0.1,(t-_pt)/1000):0;_pt=t;if(started&&(drag||performance.now()-lastMv<400))xtra+=_dt*3.5;
   requestAnimationFrame(frame);
+  document.body.classList.toggle('facdrag',started&&!home.classList.contains('out'));
   if(!ready||home.classList.contains('out')||document.hidden)return;
   const dpr=Math.min(devicePixelRatio||1,2),W=Math.round(innerWidth*dpr),H=Math.round(innerHeight*dpr);
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
   const s=(t-t0)/1000,idle=Math.min(1,Math.max(0,1-Math.hypot(tx,ty)*4));
-  const ax=0, ay=0;   // nessuna rotazione: solo zoom in
-  cx+=(ax-cx)*0.05;cy+=(ay-cy)*0.05;
+  swW+=((drag||performance.now()-lastMv<1500?0:1)-swW)*0.012;const ax=started?Math.max(-4.35,Math.min(1.0,tx+swW*Math.sin(s*0.2)*0.85)):0, ay=started?Math.max(-1.8,Math.min(1.2,ty+swW*Math.sin(s*0.13+1.0)*0.22)):0;   // fermo: oscilla piano; click e trascina per ruotare
+  cx+=(ax-cx)*0.025;cy+=(ay-cy)*0.025;
   gl.viewport(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  gl.uniform3fv(L('ctr'),[ctr[0]+cx*PAN,ctr[1],ctr[2]]);gl.uniform2f(L('yp'),-cx*MAXYAW,PITCH0+cy*MAXPITCH);
-  {let el=started?(t-tA)/1000:0;const ck=window.introClock&&window.introClock();if(ck!=null&&started&&!skipped)el=Math.max(0,ck);hovCur+=(hovT-hovCur)*(hovT>hovCur?0.018:0.04);gl.uniform1f(L('uT'),s);sCur+=((started?0:1)-sCur)*0.02;gl.uniform1f(L('uS'),sCur);gl.uniform1f(L('uA'),started?Math.max(Math.min(1,el/APP_T),hovBase):AMB+hovCur*(HOVMAX-AMB));{const k=Math.min(1,el/ZOOM_T);const br=0.13*Math.min(1,Math.max(0,(el-ZOOM_T)/4))*Math.sin(Math.max(0,el-ZOOM_T)*0.4);gl.uniform1f(L('uZ'),1+ZOOM*(1-Math.pow(1-k,2))+br+hovCur*0.15);}}gl.uniform1f(L('asp'),W/H);gl.uniform1f(L('D'),DIST);gl.uniform1f(L('sz'),PT);gl.uniform1f(L('scl'),H/(2*Math.tan(FOV*Math.PI/360)));
-  gl.uniform1f(L('uD'),0);gl.uniform1f(L('kp'),0.6);gl.drawArrays(gl.POINTS,0,Math.floor(N*FRAC));gl.uniform1f(L('uD'),1);gl.uniform1f(L('kp'),1.0);gl.drawArrays(gl.POINTS,0,N);gl.uniform1f(L('uD'),0);gl.drawArrays(gl.POINTS,N,M);
+  gl.uniform3fv(L('ctr'),[ctr[0]+cx*PAN+CAMX,ctr[1],ctr[2]+CAMZ]);gl.uniform2f(L('yp'),BASEYAW-cx*MAXYAW,PITCH0+BASEPITCH+cy*MAXPITCH);
+  {let el=started?(t-tA)/1000:0;const ck=window.introClock&&window.introClock();if(ck!=null&&started&&!skipped)el=Math.max(0,ck);if(started)el+=xtra;hovCur+=(hovT-hovCur)*(hovT>hovCur?0.018:0.04);gl.uniform1f(L('uT'),s);sCur+=((started?0:1)-sCur)*0.02;gl.uniform1f(L('uS'),sCur);gl.uniform1f(L('uA'),started?Math.max(Math.min(1,el/APP_T),hovBase):AMB+hovCur*(HOVMAX-AMB));{const k=Math.min(1,el/ZOOM_T);const br=0;gl.uniform1f(L('uZ'),1+ZOOM*(1-Math.pow(1-k,2))+br+hovCur*0.15);}}gl.uniform1f(L('asp'),W/H);gl.uniform1f(L('D'),DIST);gl.uniform1f(L('sz'),STR?PT_R:PT);gl.uniform1f(L('uR'),STR?1:0);gl.uniform1f(L('scl'),H/(2*Math.tan(FOV*Math.PI/360)));
+  gl.uniform1f(L('uD'),0);gl.uniform1f(L('kp'),0.6);gl.drawArrays(gl.POINTS,0,Math.floor(N*FRAC));if(!STR){gl.uniform1f(L('uD'),1);gl.uniform1f(L('kp'),1.0);gl.drawArrays(gl.POINTS,0,N);}gl.uniform1f(L('uD'),0);gl.drawArrays(gl.POINTS,N,M);
 }
 let skipped=false;window.facSkip=()=>{skipped=true;started=true;tA=performance.now()-APP_T*1000;};
 let hovT=0,hovCur=0,hovBase=0,sCur=1;const HOVMAX=0.34,AMB=0.0;window.facHover=v=>{hovT=v?1:0;};
