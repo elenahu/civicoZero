@@ -1,0 +1,19 @@
+
+/* ===== EVENTI NEL SALONE (src/eventi.js) =====
+   bottoni grigi come #aClose: rossi all'hover o quando sono attivi, con la freccetta in basso a sinistra */
+#evUI{position:fixed;z-index:12;right:var(--mg);bottom:var(--mg);display:flex;flex-direction:column;align-items:flex-end;gap:5px;pointer-events:none}
+#evUI[hidden],#evUI [hidden],#evCap[hidden]{display:none!important}
+#evUI>*{pointer-events:auto}
+.evb{all:unset;cursor:pointer;position:relative;box-sizing:border-box;height:calc(14px*var(--bk,1));padding:0 calc(2px*var(--bk,1)) 0 calc(15px*var(--bk,1));background:#808080;color:#fff;font:400 calc(15px*var(--bk,1))/calc(15.5px*var(--bk,1)) var(--fnav);white-space:nowrap;transition:background-color .28s var(--ez)}
+.evb:hover,.evb:active,.evb.on{background:var(--rosso)}
+.evb svg.ar,.evb svg.cx{position:absolute;left:4px;bottom:1.5px;width:7px;height:7px;color:#fff;opacity:0;transition:opacity .25s var(--ez)}
+.evb:hover svg.ar,.evb:active svg.ar,.evb.on svg.ar{opacity:1}
+.evb[disabled]{cursor:default}
+#btnTourX{width:calc(14px*var(--bk,1));padding:0}
+#btnTourX svg.cx{opacity:1;left:50%;bottom:50%;transform:translate(-50%,50%)}
+/* testi: come i sottotitoli e #roomHint (mono, bianco) */
+#evHint,#evCap{color:#fff;text-shadow:0 0 6px rgba(0,0,0,.7);font:400 calc(15px*var(--bk,1))/calc(15.5px*var(--bk,1)) var(--fmono);letter-spacing:calc(-.75px*var(--bk,1))}
+#evHint{max-width:calc(260px*var(--bk,1));text-align:right}
+#evCap{position:fixed;z-index:12;left:var(--mg);bottom:var(--mg);display:flex;flex-wrap:wrap;align-items:flex-end;gap:5px calc(14px*var(--bk,1));max-width:calc(100vw - 320px*var(--bk,1))}
+#evCap .t{font-weight:700}
+#evCap .evb{text-shadow:none;font-family:var(--fnav);letter-spacing:0}
