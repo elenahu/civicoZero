@@ -74,11 +74,13 @@ let lastMv=-1e9,swW=1;
 addEventListener('pointerdown',e=>{if(e.button>0)return;drag=true;lx=e.clientX;ly=e.clientY;});
 addEventListener('pointermove',e=>{if(!drag||!started)return;lastMv=performance.now();tx=Math.max(-4.35,Math.min(1.0,tx+(e.clientX-lx)*5.75/innerWidth));ty=Math.max(-1.8,Math.min(1.2,ty+(e.clientY-ly)*5.6/innerHeight));lx=e.clientX;ly=e.clientY;});
 addEventListener('pointerup',()=>{drag=false});addEventListener('pointercancel',()=>{drag=false});
-let _pt=0,xtra=0;
+let _pt=0,xtra=0,odd=false;
 function frame(t){const _dt=_pt?Math.min(0.1,(t-_pt)/1000):0;_pt=t;if(started&&(drag||performance.now()-lastMv<400))xtra+=_dt*3.5;
   requestAnimationFrame(frame);
   document.body.classList.toggle('facdrag',started&&!home.classList.contains('out'));
   if(!ready||home.classList.contains('out')||document.hidden)return;
+  // dietro la lista della home: ferma quando c'è il claim (non si vede), metà fotogrammi quando c'è solo la polvere, così lo scorrimento resta fluido
+  if(!started&&(window.homeCp===0||(!hovT&&hovCur<0.01&&(odd=!odd))))return;
   const dpr=Math.min(devicePixelRatio||1,2),W=Math.round(innerWidth*dpr),H=Math.round(innerHeight*dpr);
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
   const s=(t-t0)/1000,idle=Math.min(1,Math.max(0,1-Math.hypot(tx,ty)*4));

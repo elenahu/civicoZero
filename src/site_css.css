@@ -561,7 +561,7 @@ body #logo:hover,body.rnav #logo:hover,body.map #logo:hover,body.mnav.mfocus #lo
 #intro #iSkip svg.ar{position:absolute;left:4px;bottom:1.5px;width:7px;height:7px;color:#fff;opacity:0;transition:opacity .25s var(--ez,ease)}
 #intro #iSkip:hover svg.ar,#intro #iSkip:active svg.ar{opacity:1}
 #intro .ibar{display:none!important}
-#intro .ic .it1{color:var(--rosso)}
+#intro .ic .it1{color:#fff}
 #intro .ic .it2{margin-top:max(-18px,-1.25vw)}
 
 /* uscita intro / entrata home piu' morbide e non sovrapposte */
@@ -753,3 +753,17 @@ body #logo,body.rnav #logo,body.map #logo,body.mnav.mfocus #logo{font-size:calc(
 #roomHint{position:fixed;z-index:35;left:var(--mg);bottom:var(--mg);color:#fff;text-shadow:0 0 6px rgba(0,0,0,.7);cursor:pointer}
 #roomHint,#audHint{font:400 calc(15px*var(--bk,1))/calc(15.5px*var(--bk,1)) var(--fmono);letter-spacing:calc(-.75px*var(--bk,1))}
 #roomHint[hidden]{display:none}
+
+/* ===== HOME: scorrimento continuo, tutto dipende dalla posizione (vedi render() in site_layer.js) ===== */
+#clist .in{padding:0!important}
+#clist .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+#clist .it{position:absolute;left:0;right:0;top:0;height:0;line-height:1;transition:none!important;cursor:pointer;text-rendering:geometricPrecision;will-change:transform}
+#clist .it:first-child{letter-spacing:.01em}
+#cInfoL,#cInfoR{transition:none!important}
+#cover .cclaim{position:absolute;left:0;right:0;top:0;margin:0;height:26px;line-height:26px;font:400 min(36px,2.5vw,4vh)/26px var(--fnav);letter-spacing:.01em;text-align:center;color:#fff;white-space:nowrap;pointer-events:none}
+#cover .iscr{position:absolute;left:0;right:0;bottom:calc(52px*var(--bk,1));text-align:center;color:#fff;font:400 calc(15px*var(--bk,1))/calc(15.5px*var(--bk,1)) var(--fmono);letter-spacing:calc(-.75px*var(--bk,1));pointer-events:none}
+#cover.nt{transition:none!important}
+body.ih2 #cover{opacity:0!important;transform:none!important}
+body.hm #homeGL,body.hm #homeImg{opacity:var(--cp,0)!important;transition:none!important}
+/* telefono: info più piccole, così non finiscono sotto il nome grande */
+@media (max-width:700px){#cInfoL .v,#cInfoR .v{font-size:max(26px,6.9vw)!important}}

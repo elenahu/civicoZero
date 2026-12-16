@@ -45,6 +45,12 @@ Elena decide lei quando fare commit e push: non farli senza che lo chieda.
 - Nessuna descrizione rossa all'hover della stanza e nessun nome accanto ad Archivio (tolti su richiesta).
 - Archivio: hover su una riga per 0,6 s (`DWELL`) → volo al punto nella stanza (2,6 s).
 
+## Home (lista dei centri)
+
+- Uno scorrimento unico e nativo (`#clist`), tutto dipende dalla **posizione**, non dall'hover: il nome che arriva all'altezza di CIVICOZERO (`FY`) diventa grande e rosso con le info (CIVICOZERO invece è sempre bianco). Logica in `render()`/`goal()` di `site_layer.js`; `STEP` = pixel di scroll per nome; i due numeri in `step()` (5.5 / 7.5) = morbidezza del passaggio, più bassi = più lento. Da fermi ci si assesta sul nome più vicino.
+- Posizione 0 = composizione di fine intro (CIVICOZERO + claim + "Scorri per continuare"), sia arrivando dall'intro (`handOff`) sia tornando in cima o dal logo.
+- Clic su un nome = lo porta in posizione; clic su Macao già grande (o Invio) = si entra. La facciata dietro è ferma col claim (`window.homeCp`).
+
 ## Punti nello spazio
 
 - Stanze: uniform `uFine` = 0,5 (la "via di mezzo"). Versione "messy" = 0 (tolta, ma da ricordare se Elena la richiede). Mappa: `uFineMap` = 0 (aspetto originale).
