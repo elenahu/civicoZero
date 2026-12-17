@@ -1,3 +1,4 @@
+@font-face{font-family:"ABC Monument Grotesk";src:url("fonts/ABCMonumentGrotesk-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
 @font-face{font-family:"ABC Monument Grotesk";src:url("fonts/ABCMonumentGrotesk-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
 @font-face{font-family:"ABC Monument Grotesk";src:url("fonts/ABCMonumentGrotesk-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"Druk Cond";src:url("fonts/Druk%20Cond%20Super.otf") format("opentype");font-weight:900;font-display:swap}
@@ -767,3 +768,7 @@ body.ih2 #cover{opacity:0!important;transform:none!important}
 body.hm #homeGL,body.hm #homeImg{opacity:var(--cp,0)!important;transition:none!important}
 /* telefono: info più piccole, così non finiscono sotto il nome grande */
 @media (max-width:700px){#cInfoL .v,#cInfoR .v{font-size:max(26px,6.9vw)!important}}
+/* ---- intro (Figma 1534:2427, 1551:2472): terza riga rossa, claim Medium con highlight rosso fino alla linea di base ---- */
+#intro .il p[data-i="3"]{color:var(--rosso)}
+#intro .ic .it2,#cover .cclaim{font-weight:500!important}
+.hlc{display:inline-block;line-height:26px;padding:0 .055em;background:linear-gradient(var(--rosso),var(--rosso)) no-repeat 0 calc(13px + .35em - .861em)/100% .861em}

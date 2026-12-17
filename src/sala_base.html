@@ -856,11 +856,11 @@ $('exitRoom').onclick=()=>setMode('edificio');
 let drag=null;
 canvas.addEventListener('pointerdown',e=>{if(mode!=='walk')return;drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener('pointermove',e=>{
-  if(mode!=='walk'||!drag)return;
+  if(mode!=='walk'||!drag)return;if(!e.buttons){drag=null;return;}   // si gira solo col tasto premuto
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
   walk.yaw-=dx*0.004;walk.pitch=Math.max(-1.45,Math.min(1.45,walk.pitch-dy*0.004));applyWalk();
 });
-canvas.addEventListener('pointerup',()=>{drag=null;});
+canvas.addEventListener('pointerup',()=>{drag=null;});canvas.addEventListener('pointercancel',()=>{drag=null;});
 canvas.addEventListener('wheel',e=>{
   if(mode!=='walk')return;e.preventDefault();
   const ws=0.003*stepK();walk.pos.x+=Math.cos(walk.yaw)*-e.deltaY*ws;walk.pos.y+=Math.sin(walk.yaw)*-e.deltaY*ws;collide(walk.pos);applyWalk();
@@ -905,7 +905,7 @@ function tick(now){
   uSoft.value=sf;uEd.value=mode==='edificio'?1:0;{const ge=mode==='edificio'?Math.round((0.4+0.6*sf)*10)/10:1;if(ge!==gEd){gEd=ge;for(const k in rooms)applyRoom(rooms[k]);}}const tr=sf>0.03;
   const lod=1-0.92*sf;if(Math.abs(lod-gLod)>0.03||(lod===1&&gLod!==1)){gLod=lod;for(const k in rooms)applyRoom(rooms[k]);}
   if(tr!==lastTr){lastTr=tr;for(const m of allMats){m.transparent=tr;m.depthWrite=!tr;m.needsUpdate=true;}}
-  if(!hidden3d()&&!(window.archOpen&&!window.archFly&&(window.archHover||window.archHold)))renderer.render(scene,camera);window.__subLum&&window.__subLum();
+  if(!hidden3d()&&!window.pgOpen&&!(window.archOpen&&!window.archFly&&(window.archHover||window.archHold)))renderer.render(scene,camera);window.__subLum&&window.__subLum();
   frames++;acc+=dt;
   if(acc>=0.5){$('fps').textContent=Math.round(frames/acc)+' fps';frames=0;acc=0;}
 }

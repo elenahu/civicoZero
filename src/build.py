@@ -43,7 +43,7 @@ function streamRoom(name,onChunk){
 """)
 
 # ---------- qualità automatica ----------
-rep("let gSize=3,gQual=1,gLod=1;","let gSize=3,gQual=1,gLod=1,gAuto=1,gEd=1;")
+rep("let gSize=3,gQual=1,gLod=1;","let gSize=3,gQual=1,gLod=1,gAuto=1,gEd=1,gFly=1;")
 rep("function entranceOf(rs){return ENTR[rs[0].key]||centerStart();}","function entranceOf(rs){const p=rs[0].placement;return ENTR[rs[0].key]||(p&&ENTRY_DEF[p.floor+'_'+p.room])||centerStart();}")
 rep("entrances2","entrances3",2)
 rep("$('rcGo').disabled=false;$('rcGo').textContent='Entra';$('rc').hidden=false;\n});","if(typeof enterDirect==='function')enterDirect(r);\n});")
@@ -57,7 +57,7 @@ rep("const pts=new THREE.Points(geo,matB);","const mFl=mkFloorMat();const pts=ne
 rep("floorG.push({g,name:fl.name,level:fl.level,key:fl.key});","floorG.push({g,name:fl.name,level:fl.level,key:fl.key,mat:mFl});")
 rep("b.onclick=()=>{f.g.visible=!f.g.visible;b.setAttribute('aria-pressed',f.g.visible);};","b.onclick=()=>{if(typeof focusFloor==='function')focusFloor(f);};")
 rep("soffitta1:'Soffitta (parte)'","soffitta1:'Soffitta'")
-rep("(r.proxy?0.3:gLod*dqOf(r)/100)","(r.proxy?(0.3+0.7*(r.hl||0)):gLod*gAuto*gEd*dqOf(r)/100)")
+rep("(r.proxy?0.3:gLod*dqOf(r)/100)","(r.proxy?(0.3+0.7*(r.hl||0)):gLod*gAuto*gEd*gFly*dqOf(r)/100)")
 rep("r.m.uniforms.size.value=gSize*c.pm;","r.m.uniforms.size.value=gSize*c.pm*((r.placement?r.placement.room:r.key)==='salone'?1:0.85)*(1+1.0*(r.hl||0));")
 rep("uniform float soft;varying vec3 vC;\n  void main(){vec2 d=gl_PointCoord-0.5;","uniform float soft;uniform float dimAmt;varying vec3 vC;\n  void main(){vec2 d=gl_PointCoord-0.5;")
 rep("gl_FragColor=vec4(vC,a);","gl_FragColor=vec4(vC*(1.0-dimAmt),a);")
@@ -201,11 +201,11 @@ rep("renderer.setPixelRatio(ed?Math.min(window.devicePixelRatio||1,1.25):Math.mi
 rep("  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));resize();\n  camera.far=300","  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));resize();\n  camera.far=300")
 
 # ---------- layer del sito ----------
-site=open(P('site_layer.js')).read()
+site=open(P('site_layer.js')).read()+'\n'+open(P('eventi.js')).read()+'\n'+open(P('pagine.js')).read()   # eventi nel Salone, Partecipa e Chi siamo
 rep("orbit.enabled=false;canvas.classList.add('look');resize();help();\nload().catch(err=>{$('loadtxt').textContent='Errore nel caricamento: '+err.message;$('load').classList.remove('done');});\nrequestAnimationFrame(tick);","orbit.enabled=false;canvas.classList.add('look');resize();help();\n"+site+"\nrequestAnimationFrame(tick);")
 # html + css
-rep('<div id="load"><span id="loadtxt">Carico la scansione… 0%</span><div class="bar"><i id="loadbar"></i></div></div>',open(P('site_html.html')).read()+'<div id="load" class="done" style="display:none"><span id="loadtxt"></span><div class="bar"><i id="loadbar"></i></div></div>')
-rep("</style>\n</head>","</style>\n<style>"+open(P('site_css.css')).read()+"</style>\n</head>")
+rep('<div id="load"><span id="loadtxt">Carico la scansione… 0%</span><div class="bar"><i id="loadbar"></i></div></div>',open(P('site_html.html')).read()+open(P('pagine.html')).read()+'<div id="load" class="done" style="display:none"><span id="loadtxt"></span><div class="bar"><i id="loadbar"></i></div></div>')
+rep("</style>\n</head>","</style>\n<style>"+open(P('site_css.css')).read()+open(P('eventi.css')).read()+open(P('pagine.css')).read()+"</style>\n</head>")
 # hud nascosto (strumenti: tasto H), pannello piani fuori dall'hud
 rep('<section id="hud">','<section id="hud" hidden>')
 fl_start=s.index('  <div id="floors" hidden>');fl_end=s.index('  <div id="help"></div>')
