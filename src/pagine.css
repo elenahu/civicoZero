@@ -1,7 +1,7 @@
 
 /* ===== PARTECIPA e CHI SIAMO (src/pagine.js) =====
    --u = 1 px del Figma (1440×900), in scala con la finestra. I testi piccoli hanno un minimo leggibile. */
-.pg{-webkit-font-smoothing:antialiased;--u:min(.069444vw,.111111vh);--k:clamp(.55px,.069444vw,1px);--t:calc(15px*var(--bk,1));position:fixed;inset:0;z-index:50;background:#121212;color:#fff;font:400 var(--t)/1.1 var(--fnav);opacity:0;transition:opacity .4s ease;overflow:hidden;cursor:default}
+.pg{-webkit-font-smoothing:antialiased;--u:min(.069444vw,.111111vh);--k:clamp(.55px,.069444vw,1px);--t:calc(15px*var(--bk,1));position:fixed;inset:0;z-index:50;background:#121212;color:#fff;font:400 var(--t)/1.1 var(--fnav);opacity:0;transition:opacity var(--t1) var(--ez);overflow:hidden;cursor:default}
 .pg.on{opacity:1}
 .pg[hidden],.pg [hidden]{display:none!important}
 .pg h1{margin:0;font:900 calc(128*var(--u))/1 var(--flogo);text-transform:uppercase;text-align:center;text-wrap:balance}
@@ -16,7 +16,7 @@ body.pgo-on #sub,body.pgo-on #skip,body.pgo-on #subClose,body.pgo-on #roomHint,b
 /* Partecipa / Chi siamo nella barra: aperta = rossa con la freccetta, che all'hover diventa X (= chiudi) come Eventi e Archivio */
 #bar .lk.on{background:var(--rosso)!important}
 #bar .lk.on svg.ar{opacity:1}
-#bar .lk .cx{position:absolute;left:4px;bottom:1.5px;width:7px;height:7px;color:#fff;opacity:0;transition:opacity .25s var(--ez)}
+#bar .lk .cx{position:absolute;left:4px;bottom:1.5px;width:7px;height:7px;color:#fff;opacity:0;transition:opacity var(--t1) var(--ez)}
 #bar .lk.on:hover svg.ar,#bar .lk.on:active svg.ar{opacity:0}
 #bar .lk.on:hover .cx,#bar .lk.on:active .cx{opacity:1}
 #bar .lk:hover{text-decoration:none}
@@ -25,7 +25,7 @@ body.pgo-on #sub,body.pgo-on #skip,body.pgo-on #subClose,body.pgo-on #roomHint,b
 #pChi{overflow-y:auto}
 .chi{min-height:100%;box-sizing:border-box;padding:calc(121*var(--u)) var(--mg) var(--mg);display:flex;flex-direction:column;align-items:center}
 .chi h1{font-size:calc(115*var(--u));line-height:.9;width:calc(1281*var(--u));max-width:100%;text-wrap:wrap}
-.chis{margin:calc(15*var(--u)) 0 calc(60*var(--u));width:39.4em;max-width:100%;text-align:center;text-transform:uppercase;font-size:var(--t);line-height:1.35;letter-spacing:.03em}
+.chis{margin:calc(15*var(--u)) 0 calc(60*var(--u));width:39.4em;max-width:100%;text-align:center;font-size:var(--t);line-height:1.35}
 .chig{margin-top:auto;width:100%;display:grid;grid-template-columns:repeat(4,1fr);column-gap:calc(70*var(--u))}
 .chig h2{margin:0 0 calc(18*var(--u));font:900 calc(32*var(--u))/1 var(--flogo);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
 .chig p{margin:0;max-width:calc(295*var(--u) + 40px);color:#808080;letter-spacing:-.02em}
@@ -49,37 +49,39 @@ body.pgo-on #sub,body.pgo-on #skip,body.pgo-on #subClose,body.pgo-on #roomHint,b
 .p1 .ptx{bottom:calc(140*var(--u))}
 .p2 .ptx{bottom:calc(112*var(--u));width:calc(1061*var(--u))}
 .p6 .ptx{margin-top:calc(40*var(--u));max-width:calc(900*var(--u))}
-.pgo,.pst{appearance:none;border:0;border-radius:0;margin:0;cursor:pointer;box-sizing:border-box;position:relative;height:calc(14px*var(--bk,1));padding:0 0 0 calc(15px*var(--bk,1));background:#808080;color:#fff;font:400 calc(15px*var(--bk,1))/calc(15.5px*var(--bk,1)) var(--fnav)!important;white-space:nowrap;text-align:left;transition:background-color .28s var(--ez),opacity .28s var(--ez)}   /* tutti i bottoni come quelli della barra */
+.pgo,.pst{appearance:none;border:0;border-radius:0;margin:0;cursor:pointer;box-sizing:border-box;position:relative;height:calc(14px*var(--bk,1));padding:0 0 0 calc(15px*var(--bk,1));background:#808080;color:#fff;font:400 calc(15px*var(--bk,1))/calc(15.5px*var(--bk,1)) var(--fnav)!important;white-space:nowrap;text-align:left;transition:background-color var(--t1) var(--ez),opacity var(--t1) var(--ez)}   /* tutti i bottoni come quelli della barra */
 .pgo::after,.pst::after{content:'';position:absolute;inset:-9px -12px}
-.pgo svg.ar,.pst svg.ar{position:absolute;left:4px;bottom:1.5px;width:7px;height:7px;opacity:0;transition:opacity .25s var(--ez)}
+.pgo svg.ar,.pst svg.ar{position:absolute;left:4px;bottom:1.5px;width:7px;height:7px;opacity:0;transition:opacity var(--t1) var(--ez)}
 .pgo:hover,.pgo:active,.pgo.on,.pst:hover,.pst:active,.pst.on{background:var(--rosso);color:#fff!important}
 .pgo:hover svg.ar,.pgo:active svg.ar,.pgo.on svg.ar,.pst:hover svg.ar,.pst:active svg.ar,.pst.on svg.ar{opacity:1}
 .pgo:disabled{background:#808080;cursor:default}
-.pgo:disabled svg.ar{opacity:0}
+/* Avanti disattivato: la freccetta resta (freccette sempre visibili) */
 .pgo:focus-visible,.pg button:focus-visible,.pg a:focus-visible{outline:1px solid #fff;outline-offset:2px}
-.pini{position:absolute;left:50%;bottom:calc(52px*var(--bk,1));transform:translateX(-50%)}
 .pgo.pav{position:absolute;right:var(--mg);bottom:var(--mg);z-index:2}
 #pScr{position:absolute;left:0;right:0;bottom:calc(52px*var(--bk,1));text-align:center;font:400 calc(15px*var(--bk,1))/calc(15.5px*var(--bk,1)) var(--fmono);letter-spacing:calc(-.75px*var(--bk,1));pointer-events:none;opacity:0}
 /* titoli dei passi */
 .pt{position:absolute;left:50%;top:calc(77*var(--u));transform:translateX(-50%);width:calc(791*var(--u));max-width:calc(100% - 2*var(--mg))}
 .psu{position:absolute;left:0;right:0;top:calc(212*var(--u));margin:0;text-align:center;color:#fff;font-size:var(--t);line-height:1.2}
-.p3 .psu{top:calc(345*var(--u))}
+.p3 .psu{top:calc(338*var(--u))}
+.psg{color:#808080;font-size:max(var(--t),calc(22*var(--u)))}   /* sottotitoli grigi più grandi (Figma 1740:253, 481, 504) */
+.p3 .psg{font-size:max(var(--t),calc(20*var(--u)))}
 .psu .pgo{margin-left:.35em}
 /* centro sociale (1740:253) */
-.pse{position:absolute;left:50%;top:calc(392*var(--u));transform:translateX(-50%);width:calc(773*var(--u));max-width:calc(100% - 2*var(--mg));height:max(28px,calc(36*var(--u)));box-sizing:border-box;padding:0 12px;border-radius:32px;background:#f5f5f5;display:flex;align-items:center;gap:6px;cursor:text}
-.pse input{all:unset;flex:1;min-width:0;color:#121212;font-size:var(--t)}
+.pse{position:absolute;left:var(--mg);right:var(--mg);width:auto;top:calc(433*var(--u));height:max(22px,calc(18*var(--u)));box-sizing:border-box;padding:0 6px;border:1px solid var(--rosso);display:flex;align-items:center;gap:5px;cursor:text;color:#808080;transition:background-color var(--t1) var(--ez)}   /* ricerca da margine a margine (1740:253) */
+.pse:hover,.pse:focus-within{background:rgba(197,10,10,.2)}
+.pse input{all:unset;flex:1;min-width:0;color:#fff;font-size:var(--t)}
 .pg .pse input:focus-visible{outline:none}
 .pse input::placeholder{color:#808080}
-.pse svg{flex:none}
+.pse svg{flex:none;width:10px;height:10px}
 /* elenco: uguale alla lista dell'archivio (colonne, altezze, highlight) */
-.plh,#pLista button{display:grid;grid-template-columns:calc(159*var(--k)) calc(175*var(--k)) 1fr var(--aw,calc(160*var(--k)));width:100%;box-sizing:border-box;padding:0 var(--mg);text-align:left}
-.plh{position:absolute;left:0;top:calc(462*var(--u))}
-.plh button{all:unset;box-sizing:border-box;justify-self:start;cursor:pointer;position:relative;height:calc(14*var(--k));padding-left:calc(15*var(--k));white-space:nowrap;color:#fff;font:700 calc(15*var(--k))/calc(15.5*var(--k)) var(--fnav);background:#121212;transition:background-color .28s var(--ez)}
+.plh,#pLista button{display:grid;grid-template-columns:calc(159*var(--k)) calc(175*var(--k)) 1fr calc(176*var(--k)) var(--aw,calc(167*var(--k)));width:100%;box-sizing:border-box;padding:0 var(--mg);text-align:left}
+.plh{position:absolute;left:0;top:calc(472*var(--u))}
+.plh button{all:unset;box-sizing:border-box;justify-self:start;cursor:pointer;position:relative;height:calc(14*var(--k));padding-left:calc(15*var(--k));white-space:nowrap;color:#fff;font:700 calc(15*var(--k))/calc(15.5*var(--k)) var(--fnav);background:#121212;transition:background-color var(--t1) var(--ez)}
 .plh button:hover,.plh button:active{background:var(--rosso)}
-.plh svg.tr{position:absolute;left:calc(4*var(--k));bottom:calc(2.5*var(--k));width:calc(7.6*var(--k));height:calc(7.6*var(--k));transform:rotate(-90deg);transition:transform .28s var(--ez)}
+.plh svg.tr{position:absolute;left:calc(4*var(--k));bottom:calc(2.5*var(--k));width:calc(7.6*var(--k));height:calc(7.6*var(--k));transform:rotate(-90deg);transition:transform var(--t1) var(--ez)}
 .plh .ap svg.tr{transform:none}
 .plh .ap.giu svg.tr{transform:rotate(180deg)}
-.pli{position:absolute;left:0;right:0;top:calc(462*var(--u) + 15*var(--k));bottom:0;overflow:hidden;overflow:clip;-webkit-mask:linear-gradient(transparent,#000 4px,#000 calc(100% - 70px),transparent calc(100% - 20px));mask:linear-gradient(transparent,#000 4px,#000 calc(100% - 70px),transparent calc(100% - 20px))}
+.pli{position:absolute;left:0;right:0;top:calc(472*var(--u) + 15*var(--k));bottom:0;overflow:hidden;overflow:clip;-webkit-mask:linear-gradient(transparent,#000 4px,#000 calc(100% - 70px),transparent calc(100% - 20px));mask:linear-gradient(transparent,#000 4px,#000 calc(100% - 70px),transparent calc(100% - 20px))}
 #pLista{padding:4px 0 80px}
 #pLista button{appearance:none;border:0;background:none;color:#fff;cursor:pointer;height:calc(23*var(--k));align-items:center;font:400 calc(15*var(--k))/1 var(--fnav);white-space:nowrap;position:relative}
 #pLista button::before{content:'';position:absolute;left:var(--mg);right:var(--mg);top:calc(4.5*var(--k));bottom:calc(6.5*var(--k));background:var(--rosso);opacity:0}
@@ -94,49 +96,52 @@ body.pgo-on #sub,body.pgo-on #skip,body.pgo-on #subClose,body.pgo-on #roomHint,b
 /* materiale e dettagli (1740:504) */
 .p5 .pt{position:relative;top:0}
 #pMod{position:relative;padding-top:calc(77*var(--u))}
-.pf{--g:calc(8*var(--u));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:6.25vw;margin:calc(85*var(--u)) var(--mg) 0;padding-bottom:var(--mg);font-size:var(--t);line-height:1.2}
+.pf{--g:calc(8*var(--u));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:6.25vw;margin:calc(47*var(--u)) var(--mg) 0;padding-bottom:var(--mg);font-size:var(--t);line-height:1.2}
 .pf h2,.pf h3{margin:0 0 var(--g);font:700 var(--t)/1.2 var(--fnav)}
-.pf h2{margin-bottom:calc(18*var(--u))}
+.pf h2{margin-bottom:calc(14*var(--u))}
+.pf h3 em{color:var(--rosso);font-style:normal;vertical-align:super;font-size:.6em;margin-left:2px}
 .pf h3 small{margin-left:.6em}
 .pf small,.pno{font:400 var(--t)/1.2 var(--fnav);color:#808080}
-.pno{margin:var(--g) 0 calc(20*var(--u))}
+.pno{margin:calc(25*var(--u)) 0 0}
 /* materiale */
-.pdr{font:inherit;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:calc(268*var(--u));min-height:190px;box-sizing:border-box;cursor:pointer;text-align:center;background-color:rgba(197,10,10,.05);transition:background-color .28s var(--ez);
-  --d:var(--rosso) 0 8px,transparent 8px 14px;background-image:repeating-linear-gradient(90deg,var(--d)),repeating-linear-gradient(90deg,var(--d)),repeating-linear-gradient(var(--d)),repeating-linear-gradient(var(--d));background-size:100% 1px,100% 1px,1px 100%,1px 100%;background-position:0 0,0 100%,0 0,100% 0;background-repeat:no-repeat}
-.pdr:hover,.pdr.on,.pdr:focus-within{background-color:rgba(197,10,10,.2)}
+.pdr{font:inherit;position:relative;display:flex;align-items:center;justify-content:center;height:calc(268*var(--u));min-height:170px;box-sizing:border-box;cursor:pointer;border:1px solid var(--rosso);background:transparent;transition:background-color var(--t1) var(--ez)}
+.pdr:hover,.pdr.on,.pdr:focus-within{background:rgba(197,10,10,.2)}
 .pdr input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
-.pdr b{margin:calc(16*var(--u)) 0 calc(4*var(--u));font-size:max(17px,calc(24*var(--u)));line-height:1.2}
-.pdr span{color:#808080}
-.pdr i{margin-top:calc(16*var(--u));font-style:normal;color:var(--rosso)}
-#pFTit{margin:calc(26*var(--u)) 0 calc(12*var(--u))}
-.pfi{position:relative;display:grid;grid-template-columns:34% 1fr auto;align-items:center;height:max(32px,calc(38*var(--u)));margin-bottom:calc(9*var(--u));padding:0 calc(10*var(--u)) 0 calc(8*var(--u));box-sizing:border-box;border:1px solid var(--rosso)}
-.pfi.gi{grid-template-columns:34% 1fr auto}
-.pfi:not(.gi){grid-template-columns:34% 1fr auto auto;column-gap:0}
+.pdt{display:flex;align-items:flex-start;gap:calc(5*var(--u))}
+.pdt>svg{flex:none;width:max(22px,calc(29*var(--u)));height:auto}
+.pdt>svg path{stroke:#fff}
+.pdt span{display:flex;flex-direction:column;align-items:flex-start}
+.pdr b{font-size:max(17px,calc(24*var(--u)));line-height:1}
+.pdr small{color:#808080;font-size:max(11px,calc(12*var(--u)));margin-top:calc(4*var(--u))}
+.pdr i{position:absolute;left:0;right:0;bottom:calc(4*var(--u));text-align:center;font-style:normal;color:#808080;font-size:max(11px,calc(12*var(--u)));line-height:1.4}
+#pFTit{margin:calc(26*var(--u)) 0 calc(8*var(--u))}
+/* file: barra rossa che si riempie (1740:504) */
+.pfi{position:relative;display:grid;grid-template-columns:calc(190*var(--u)) 1fr auto auto;align-items:center;height:max(20px,calc(17.6*var(--u)));margin-bottom:calc(11.5*var(--u));padding:0;box-sizing:border-box;border:1px solid var(--rosso);background:linear-gradient(var(--rosso),var(--rosso)) 0/var(--p,100%) 100% no-repeat}
+.pfi>*{position:relative}
 .pfi b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:10px}
-.pfi span{color:#808080}
+.pfi span{color:#fff}
 .pfi em{font-style:normal}
-.pfi.gi b,.pfi.gi span{transform:translateY(-4px)}
-.pfi button{all:unset;cursor:pointer;position:relative;width:14px;height:14px;margin-left:10px;background:#808080;transition:background-color .28s var(--ez)}
-.pfi button:hover{background:var(--rosso)}
+.pfi button{all:unset;cursor:pointer;position:relative;width:14px;height:14px;margin-left:8px;background:#808080;opacity:0;transition:background-color var(--t1) var(--ez),opacity var(--t1) var(--ez)}
+.pfi:hover button,.pfi button:focus-visible{opacity:1}
+.pfi button:hover{background:#121212}
 .pfi button svg{position:absolute;inset:3.5px;width:7px;height:7px;color:#fff}
 .pfi button::after{content:'';position:absolute;inset:-8px}
-.pfi i{position:absolute;left:calc(8*var(--u));bottom:calc(6*var(--u));width:48%;height:3px;background:linear-gradient(var(--rosso),var(--rosso)) 0/var(--p) 100% no-repeat #fff}
 .pfe{margin:calc(10*var(--u)) 0;color:#fff;background:var(--rosso);width:fit-content;white-space:pre-line;padding:1px 2px}
 .pstg input,.pstg textarea{user-select:text;-webkit-user-select:text}
 /* dettagli */
-.pluo{all:unset;cursor:pointer;display:block;margin-bottom:calc(18*var(--u));color:#808080;font:400 var(--t)/1.35 var(--fnav);transition:color .28s var(--ez)}
-.pluo:hover{color:#fff}
-.pluo span,.pluo i{display:block;font-style:normal}
-.pluo b{font-weight:400}
-.pluo i{padding-left:1.25em}
-.pfb input[type=text],.pfb textarea{all:unset;box-sizing:border-box;width:100%;height:calc(48*var(--u));min-height:34px;padding:0 calc(10*var(--u));border:1px solid var(--rosso);background:rgba(197,10,10,.05);color:#fff;font-size:var(--t);line-height:1.35;transition:background-color .28s var(--ez)}
+/* centro, piano e stanza scelti: bottoni rossi come nella barra, a scalare (clic = si torna a cambiarli) */
+.pluo{display:flex;flex-direction:column;align-items:flex-start;gap:calc(1.5*var(--u));margin:calc(4*var(--u)) 0 calc(32*var(--u))}
+.pluo .pgo:nth-child(2){margin-left:calc(15*var(--u))}
+.pluo .pgo:nth-child(3){margin-left:calc(29*var(--u))}
+.pfb input[type=text],.pfb textarea{all:unset;box-sizing:border-box;width:100%;height:max(24px,calc(19*var(--u)));padding:0 calc(6*var(--u));border:1px solid var(--rosso);background:transparent;color:#fff;font-size:var(--t);line-height:1.35;transition:background-color var(--t1) var(--ez)}
 .pfb input[type=text]:focus,.pfb textarea:focus,.pfb input[type=text]:hover,.pfb textarea:hover{background:rgba(197,10,10,.2)}
-.pfb input::placeholder,.pfb textarea::placeholder{color:var(--rosso);opacity:1}
-.pfb textarea{height:calc(90*var(--u));min-height:60px;padding-top:calc(10*var(--u));white-space:pre-wrap;overflow-y:auto;margin-bottom:calc(26*var(--u));display:block}
-.pdu{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(16*var(--u));margin-bottom:calc(28*var(--u))}
-.pfb .pdu input[type=text]{text-align:center}
+.pfb input::placeholder,.pfb textarea::placeholder{color:#808080;opacity:1}
+.pfb textarea{height:max(48px,calc(36*var(--u)));padding-top:calc(4*var(--u));line-height:1.2;white-space:pre-wrap;overflow-y:auto;margin-bottom:calc(58*var(--u));display:block}
+.pdu{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(15*var(--u));margin:calc(2*var(--u)) 0 calc(32*var(--u))}
+.pdu h3{margin-bottom:0}
 .pco{position:relative}
-.pco>button{all:unset;cursor:pointer;position:absolute;right:0;top:0;bottom:0;width:calc(44*var(--u));min-width:34px;display:flex;align-items:center;justify-content:center}
+.pco>button{all:unset;cursor:pointer;position:absolute;right:0;top:0;bottom:0;width:30px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;box-sizing:border-box}
+.pco>button svg{width:11px;height:auto}
 .pco>button svg{transform:rotate(180deg)}
 #pEvL{position:absolute;z-index:3;left:0;right:0;top:calc(100% - 1px);border:1px solid var(--rosso);background:#121212;max-height:calc(220*var(--u));overflow-y:auto;scrollbar-width:none}
 #pEvL button,#pEvL p{all:unset;display:block;box-sizing:border-box;width:100%;padding:calc(7*var(--u)) calc(10*var(--u));font-size:var(--t);line-height:1.2}
@@ -149,8 +154,8 @@ body.pgo-on #sub,body.pgo-on #skip,body.pgo-on #subClose,body.pgo-on #roomHint,b
 .pch input:checked+span{background:var(--rosso)}
 .pch input:checked+span::after{content:'';position:absolute;left:6px;top:2.5px;width:4px;height:8px;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 .pch input:focus-visible+span{outline:1px solid #fff;outline-offset:2px}
-.pch+.pno{margin-bottom:calc(24*var(--u))}
-.pinv{display:block;margin:0 auto;width:fit-content}
+.pch+.pno{margin:calc(6*var(--u)) 0 0}
+.pinv{display:block;margin:calc(110*var(--u)) 0 0 auto;width:fit-content}
 @media (prefers-reduced-motion:reduce){.pg{transition:none!important}}
 /* telefono e finestre strette: una colonna, si scorre */
 @media (max-width:760px){
@@ -164,11 +169,233 @@ body.pgo-on #sub,body.pgo-on #skip,body.pgo-on #subClose,body.pgo-on #roomHint,b
   .p0 h1{font-size:19vw}
   .pt,.p6 h1{font-size:15vw}
   .p4 .pt,.p5 .pt{white-space:nowrap}
-  .p3 .pt{top:64px}.p3 .psu{top:calc(64px + 31vw)}.pse{top:calc(96px + 31vw)}.plh{top:calc(146px + 31vw)}.pli{top:calc(162px + 31vw)}
+  .p3 .pt{top:64px}.p3 .psu{top:calc(64px + 31vw)}.plh{top:calc(146px + 31vw)}.pli{top:calc(162px + 31vw)}
    .p4 .pt{top:64px}.p4 .psu,.p5 .psu{top:calc(70px + 15vw)}
   .pg{--k:.85px}
-  .plh,#pLista button{grid-template-columns:52px 70px 1fr 96px}
+  .plh,#pLista button{grid-template-columns:40px 56px 1fr 52px 64px}
+  .pse{top:calc(118px + 31vw)}
   .p1 .ptx{bottom:110px}.p2 .ptx{bottom:80px}
   #pMod{padding-top:64px}
   .pf{grid-template-columns:100%;row-gap:34px;margin-top:60px;padding-bottom:70px}
 }
+
+/* ===== HIGHLIGHT E FRECCETTE UNIFORMI (Figma 1637:3855): vale per tutti i bottoni da 15 px =====
+   Il rosso/grigio va da circa un pixel sopra le maiuscole fino alla linea di base: sfondo solo nel content-box (padding sopra e sotto,
+   i 15 px a sinistra diventano text-indent). Il bottone resta alto 14 px, quindi le righe non si spostano.
+   La freccetta (7,95 × 7,66, tratto 1,5) e la x stanno in basso a sinistra e finiscono sulla linea di base. Misure in em = scalano con il testo. */
+#bar #nMac,#bar #nArc,#bar .lk,#bar #lPart,#bar #lDove,#bar #rNav .mf,#bar #rNav .mr,#bar #nMap .mf,#bar #nMap .mr,#evLab .eg,#aView #aClose,#skip,#subClose,.pgo,.pst,.pg .plh button{padding-top:.0823em!important;padding-bottom:.0823em!important;padding-left:0!important;text-indent:1em;line-height:.8667em!important;background-clip:content-box!important}
+/* text-indent si eredita dentro gli inline-block (es. "Mappa " di Macao): lì va azzerato, così lo spazio tra freccia e scritta resta sempre lo stesso */
+#bar #nMac *,#bar #nArc *,#bar .lk *,#bar #rNav button *,#bar #nMap button *,#evLab .eg *,.pgo *,.pst *,.pg .plh button *{text-indent:0}
+#bar #nMac svg.ci,#bar #nArc svg.ar,#bar .lk svg.ar,#bar #rNav svg.ar,#bar #nMap svg.ar,#evLab svg.ar,#aView #aClose svg.ar,#skip svg.ar,#subClose svg.ar,.pgo svg.ar,.pst svg.ar,.pg .plh svg.tr{position:absolute!important;left:.15em!important;top:auto!important;bottom:.0823em!important;width:.53em!important;height:.51em!important}
+#bar #nArc .cx,#bar .lk .cx,#bar #rNav .et .cx{position:absolute!important;left:.15em!important;top:auto!important;bottom:.0823em!important;width:.51em!important;height:.51em!important}
+#bar #nArc .cx path,#bar .lk .cx path,#bar #rNav .et .cx path{stroke-width:1.4}
+
+/* Partecipa (richiesta di Elena): il testo nei riquadri si appoggia in basso come negli highlight.
+   line-height 1: la linea di base sta a .85em, le discendenti finiscono sul bordo. */
+.pfb input[type=text]{line-height:1!important;padding-top:calc(max(24px,calc(19*var(--u))) - 2px - 1em)!important;padding-bottom:0!important}
+.pse{align-items:flex-end!important;padding-bottom:0!important}
+.pse input{line-height:1!important;height:1em}
+.pse svg{margin-bottom:.2em}
+.pfi{align-items:end!important}
+.pfi>*{line-height:1}
+/* righe della lista: il rosso va da 1 px sopra le maiuscole alla linea di base, come i bottoni */
+#pLista button::before{top:calc(5.75*var(--k))!important;bottom:calc(5.75*var(--k))!important}
+/* la lista si ferma sotto le intestazioni: una riga che arriva lì sparisce intera (pagine.js, dopo lo scorrimento) */
+#pLista button{transition:opacity var(--t1) var(--ez)}
+#pLista button.su{opacity:0;pointer-events:none}
+
+/* stessa grandezza per i testi (richiesta di Elena): tutto il testo corrente a --t come la barra; i sottotitoli grigi tutti uguali */
+.p3 .psg .pgo{vertical-align:baseline}
+.plh button,#pLista button,#pLista p{font-size:var(--t)!important}
+.pdr small,.pdr i{font-size:var(--t)!important}
+.pdt b{font-size:var(--t)!important}
+/* ultima pagina: le parti da compilare più in basso, staccate dal sottotitolo */
+.pf{margin-top:calc(115*var(--u))!important}
+/* misure dei testi = pagina Chi siamo (richiesta di Elena): titoli Druk a 120 come .chi h1, testi Monument come .chis (--t) */
+/* regola di Elena: i testi Druk grandi sono 120 */
+.p0 h1,.pt,.p6 h1,.chi h1{font-size:calc(120*var(--u))!important;line-height:.9!important}
+.p0 h1{max-width:calc(1281*var(--u))!important}
+.pt{width:calc(1281*var(--u))!important}
+.ptx,.psg,.p3 .psg{font:400 var(--t)/1.35 var(--fnav)!important;letter-spacing:0!important}
+.p1 .ptx,.p2 .ptx,.p6 .ptx{width:39.4em!important;max-width:calc(100% - 2*var(--mg))!important}
+/* sottotitoli subito sotto ai titoli (titolo su una riga, come in Chi siamo); ricerca e lista della tappa 3 salgono di conseguenza */
+.psu,.p3 .psu{top:calc(195*var(--u))!important}
+@media (min-width:701px){.pse{top:calc(283*var(--u))!important}.plh{top:calc(322*var(--u))!important}.pli{top:calc(322*var(--u) + 15*var(--k))!important}}
+
+/* prova (richiesta di Elena): freccetta sempre visibile su tutti i bottoni, non solo all'hover; dove c'è la x (chiudi) all'hover la freccetta lascia il posto alla x */
+#bar #nMac svg.ci,#bar #nArc svg.ar,#bar .lk svg.ar,#bar #rNav svg.ar,#bar #nMap svg.ar,#evLab svg.ar,#aView #aClose svg.ar,#skip svg.ar,#subClose svg.ar,.pgo svg.ar,.pst svg.ar,#intro #iEnter svg.ar,#arch .fc button svg.ar{opacity:1!important}
+body.arch #bar #nArc:hover svg.ar,body.arch #bar #nArc:active svg.ar,#bar .lk.on:hover svg.ar,#bar .lk.on:active svg.ar{opacity:0!important}
+/* testi di Partecipa nello stesso formato dei sottotitoli (richiesta di Elena): mono 15, bianco su bande rosse riga per riga, a capo dopo le frasi */
+.p1 .ptx,.p2 .ptx,.p6 .ptx{font:400 calc(15px*var(--bk,1))/calc(19px*var(--bk,1)) var(--fmono)!important;letter-spacing:calc(-.75px*var(--bk,1))!important;text-wrap:balance}
+.ptx .psb{font:inherit;letter-spacing:inherit;color:#fff;padding:0;line-height:calc(15.5px*var(--bk,1));background-image:linear-gradient(var(--rosso),var(--rosso));background-repeat:no-repeat;background-size:100% calc(14px*var(--bk,1));background-position:0 calc(100% - var(--dsc,.25)*1em);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* ===== Partecipa da Figma 1740:253 / 1740:481 / 1740:504 (versione più coerente di Elena) ===== */
+/* modulo: titoli delle sezioni in minuscolo, senza asterischi; niente "Dettagli" */
+.pf h2{font:700 var(--t)/1.2 var(--fnav)!important;text-transform:none!important;letter-spacing:0!important;margin:0 0 var(--g)!important}
+.pf h3 em{display:none}
+#pFTit{font:700 var(--t)/1.2 var(--fnav)!important;text-transform:none!important}
+/* triangolino ▽ a destra dei campi (come le intestazioni delle colonne) */
+.pdu>div{position:relative}
+.pdu .pic{position:absolute;right:calc(6*var(--u));bottom:calc(6*var(--u));width:calc(6*var(--u));min-width:6px;height:auto;display:block;color:#808080;pointer-events:none}
+.pdu .pic svg,.pco>button svg.tr{display:block;width:100%;height:auto}
+.pco>button svg.tr{width:calc(6*var(--u))!important;min-width:6px;transform:none!important;color:#808080}
+.pco>button{align-items:flex-end!important;padding-bottom:calc(6*var(--u))!important}
+/* ricordo più alto, casella di conferma quadrata */
+.pfb textarea{height:max(56px,calc(62*var(--u)))!important}
+.pch span{border-radius:0!important}
+/* titoli larghi 791 come nel Figma (vanno a capo), lista del centro sociale più in basso (1740:253) */
+.pt{width:calc(791*var(--u))!important}
+.p4 .pt{top:calc(90*var(--u))!important}
+.p3 .pt{top:calc(96*var(--u))!important}
+.p3 .psu{top:calc(312*var(--u))!important}
+@media (min-width:701px){.pse{top:calc(433*var(--u))!important}.plh{top:calc(472*var(--u))!important}.pli{top:calc(472*var(--u) + 15*var(--k))!important}}
+/* "Segnala…" rosso come nel Figma */
+.psu .pgo{background-color:var(--rosso)!important}
+/* senza la nota sotto Evento: stesso spazio tra un campo e il successivo */
+.pco{margin-bottom:calc(32*var(--u))}
+/* area di caricamento: icona sopra il testo, tutto centrato (Figma 1740:504) */
+.pdt{flex-direction:column!important;text-align:center;gap:calc(10*var(--u))!important}
+.pdt>span{align-items:center}
+/* testi delle prime tappe al centro dello schermo (richiesta di Elena) */
+.p1 .ptx,.p2 .ptx{top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important}
+
+/* ===== TIPOGRAFIA (richiesta di Elena) =====
+   Testi Monument: 14 px a 1440 (--bk = 14/15). Un'unica interlinea per tutti i testi su più righe di questa grandezza: 1,3 (circa 18 px).
+   Claim in Regular; bottoni di Partecipa in Bold, come la barra. */
+#intro .ic .it2,#cover .cclaim{font-weight:400!important}
+.pgo,.pst,.pg .pgo,.pg .pst{font-weight:700!important}
+#sub,#sub span,.p1 .ptx,.p2 .ptx,.p6 .ptx,.ptx .psb,.psu,.psg,.chis,.pf h3,.pf small,.pno,.pch{line-height:1.3!important}
+.ptx .psl{display:block;text-wrap:balance}
+
+/* "Segnala…" grigio: il rosso è solo per ciò che è scelto o attivo (richiesta di Elena) */
+.psu .pgo{background-color:#808080!important}
+.psu .pgo:hover,.psu .pgo:active,.psu .pgo.on{background-color:var(--rosso)!important}
+/* frecce delle colonne e dei campi = la solita freccetta ↘; aprendo la colonna (o il campo) gira di 45° e indica giù, ordine inverso = su */
+.pg .plh svg.tr,#arch .fc svg.tr{position:absolute!important;left:.15em!important;top:auto!important;bottom:.0823em!important;width:.53em!important;height:.51em!important;transform:none!important;transform-origin:50% 50%;transition:transform var(--t1) var(--ez)!important}
+.pg .plh .ap svg.tr,#arch .fc .ap svg.tr{transform:rotate(45deg)!important}
+.pg .plh .ap.giu svg.tr{transform:rotate(225deg)!important}
+.pdu .pic,.pco>button svg.tr{width:calc(7.95px*var(--bk,1)*15/14)!important}
+.pdu .pic svg{transform:rotate(45deg)}
+.pco>button svg.tr{transform:rotate(45deg)!important;color:#808080}
+/* nomi delle stanze in Partecipa: non cliccabili (si sceglie cliccando la stanza), visibili solo all'hover e quello scelto */
+#pPianta .pst{pointer-events:none!important}
+/* ===== campi del modulo come gli highlight (Figma 1740:504, richiesta di Elena) =====
+   Il riquadro rosso va da poco sopra le maiuscole alla linea di base, come il colore dei bottoni; il testo ci si appoggia sopra e le discendenti escono sotto.
+   Monument: ascendente 1,04 em, discendente 0,34, maiuscole 0,70. Campo alto 1,4 em: Chrome centra il testo, la linea di base cade a 1,05 em.
+   Il bordo è disegnato con lo sfondo (4 linee da 1 px), così non taglia le lettere. */
+.pfb input[type=text]{border:0!important;height:1.4em!important;padding:0 calc(6*var(--u))!important;line-height:normal!important;
+  --bt:calc(.28em - 1px);--bh:calc(.77em + 2px);
+  background:linear-gradient(var(--rosso),var(--rosso)) 0 var(--bt)/100% 1px no-repeat,linear-gradient(var(--rosso),var(--rosso)) 0 1.05em/100% 1px no-repeat,
+    linear-gradient(var(--rosso),var(--rosso)) 0 var(--bt)/1px var(--bh) no-repeat,linear-gradient(var(--rosso),var(--rosso)) 100% var(--bt)/1px var(--bh) no-repeat,
+    linear-gradient(transparent,transparent) 0 .28em/100% .77em no-repeat!important}
+.pfb input[type=text]:hover,.pfb input[type=text]:focus{background:linear-gradient(var(--rosso),var(--rosso)) 0 var(--bt)/100% 1px no-repeat,linear-gradient(var(--rosso),var(--rosso)) 0 1.05em/100% 1px no-repeat,
+    linear-gradient(var(--rosso),var(--rosso)) 0 var(--bt)/1px var(--bh) no-repeat,linear-gradient(var(--rosso),var(--rosso)) 100% var(--bt)/1px var(--bh) no-repeat,
+    linear-gradient(rgba(197,10,10,.2),rgba(197,10,10,.2)) 0 .28em/100% .77em no-repeat!important}
+.pco>button{padding-bottom:calc(.35*var(--t) + 1px)!important;padding-right:calc(6*var(--u))!important}
+.pdu .pic{bottom:calc(.35*var(--t) + 1px)!important}
+
+/* ===== freccette delle colonne: aperta = giù (45°), mai in su, anche in ordine inverso e nell'archivio ===== */
+.pg .plh .ap.giu svg.tr,#arch .fc .ap.giu svg.tr{transform:rotate(45deg)!important}
+/* riquadro di caricamento: icona e testi al centro */
+.pdt{align-items:center!important}
+/* testo nei campi attaccato all'inizio, come negli highlight (dove comincia la freccetta) */
+.pfb input[type=text]{padding-left:.15em!important}
+/* barre dei file come un highlight: dalle maiuscole alla linea di base; parte vuota grigia, caricata rossa */
+.pfi{font-size:var(--t);height:.8667em!important;line-height:.8667em!important;border:0!important;align-items:stretch!important;padding:0 .15em!important;
+  background:linear-gradient(var(--rosso),var(--rosso)) 0/var(--p,100%) 100% no-repeat,#808080!important}
+.pfi>*{line-height:.8667em!important}
+.pfi button{align-self:center}
+/* ===== scala delle distanze nel modulo: 8 etichetta → campo, 32 tra i gruppi ===== */
+.pf h2,.pf h3,.pdu h3{margin-bottom:calc(8*var(--u))!important}
+.pluo,.pco,.pdu{margin-bottom:calc(32*var(--u))!important}
+.pdu{margin-top:0!important}
+.pfb textarea{margin-bottom:calc(32*var(--u))!important}
+.pch{margin-bottom:calc(8*var(--u))!important}
+#pFTit{margin:calc(32*var(--u)) 0 calc(8*var(--u))!important}
+.pfi{margin-bottom:calc(8*var(--u))!important}
+/* ===== scala delle distanze in Chi siamo: titolo → sottotitolo 8, → colonne almeno 64, titoletto → testo 8, tra le colonne 64 ===== */
+.chis{margin:calc(8*var(--u)) 0 calc(64*var(--u))!important}
+.chig h2{margin-bottom:calc(8*var(--u))!important}
+.chig{column-gap:calc(64*var(--u))!important}
+.chig p{line-height:1.3!important}
+
+/* ===== GRANDEZZE FISSE (richiesta di Elena): i testi non cambiano con la finestra, restano come a 1440×900 ===== */
+@media (min-width:701px){
+  .p0 h1,.pt,.p6 h1,.chi h1{font-size:120px!important}
+  .chig h2{font-size:32px!important}
+  #intro .il p{font-size:120px!important}
+  #intro .ic .it1{font-size:220px!important}
+  #intro .ic .it2,#cover .cclaim{font-size:35px!important}
+  #cInfoL .v,#cInfoR .v,#enter{font-size:75px!important}
+  #aView h2{font-size:72px!important}
+  #aView .alink{font-size:49px!important}
+}
+.chig h2{white-space:normal!important}
+/* a capo editoriali: righe bilanciate nei titoli e nei testi brevi */
+.pg h1,.pg .psu,.chis,.chig h2,#cover .cclaim{text-wrap:balance}
+.chig p,.pno{text-wrap:pretty}
+/* Entra (sotto i sottotitoli) = gli altri bottoni: stessa misura (zoom della barra), bold, nessun margine a destra */
+#skip{zoom:var(--bk,1);padding-right:0!important;font-weight:700!important}
+
+/* ===== freccette in giù disegnate (#ic-giu = la ↘ girata, stessa misura e stesso spessore), non più ruotate col CSS ===== */
+.pg .plh svg.tr,#arch .fc svg.tr,.pg .plh .ap svg.tr,#arch .fc .ap svg.tr,.pg .plh .ap.giu svg.tr,#arch .fc .ap.giu svg.tr,.pdu .pic svg,.pco>button svg.tr{transform:none!important}
+svg.tr use{transition:opacity var(--t1) var(--ez)}
+svg.tr .ug{opacity:0}
+.ap>svg.tr .ua{opacity:0}
+.ap>svg.tr .ug{opacity:1}
+
+/* ===== fondo dei bottoni come nei sottotitoli (richiesta di Elena): alto quanto la banda dei sottotitoli (0,9333 em = 14×bk),
+   finisce sulla linea di base e sale sopra le maiuscole. Fondo nel padding-box: riga .7em (base del testo = fondo del riquadro), 0,2333em sopra. ===== */
+#bar #nMac,#bar #nArc,#bar .lk,#bar #lPart,#bar #lDove,#bar #rNav .mf,#bar #rNav .mr,#bar #nMap .mf,#bar #nMap .mr,#evLab .eg,#aView #aClose,#skip,#subClose,.pgo,.pst,.pg .plh button{padding-top:.2333em!important;padding-bottom:0!important;line-height:.7em!important;background-clip:padding-box!important}
+#bar #nMac svg.ci,#bar #nArc svg.ar,#bar .lk svg.ar,#bar #rNav svg.ar,#bar #nMap svg.ar,#evLab svg.ar,#aView #aClose svg.ar,#skip svg.ar,#subClose svg.ar,.pgo svg.ar,.pst svg.ar,.pg .plh svg.tr,#bar #nArc .cx,#bar .lk .cx,#bar #rNav .et .cx{bottom:0!important}
+
+/* ===== testi in highlight su più righe (richiesta di Elena): tra una banda e l'altra 5 px (come i bottoni affiancati, --cg).
+   Riga = banda (14 × bk) + 5 px. L'interlinea 1,3 resta per i testi senza highlight. ===== */
+#sub,#sub span,.ptx .psb,.p1 .ptx,.p2 .ptx,#intro .idis{line-height:calc(14px*var(--bk,1) + 5px)!important}
+#sub{font-family:var(--fmono)!important;font-size:calc(15px*var(--bk,1))!important}   /* stessa riga di base dello span: altrimenti la riga del contenitore allarga lo spazio */
+/* Invia = il bottone Avanti (stessa posizione, in basso a destra sul margine): quello dentro al modulo non si vede */
+#pInvia{display:none!important}
+/* "Caricato" / percentuale alla fine della barra (richiesta di Elena): stesso rientro dell'inizio (.15em); la x per togliere il file sta fuori, a 5 px dalla barra, e non occupa spazio */
+.pfi{padding-right:.15em!important;grid-template-columns:calc(190*var(--u)) 1fr auto!important}
+.pfi button{position:absolute!important;left:calc(100% + 5px);top:50%;margin:0!important;transform:translateY(-50%)}
+/* "Il tuo ricordo": il testo si appoggia all'angolo in alto a sinistra, come negli highlight (rientro .15em, maiuscole .2333em sotto il bordo).
+   Riga 1,3: la prima riga ha (1,3 − 1)/2 em di spazio sopra al font, quindi il padding alto la compensa. */
+.pfb textarea{padding:0 .15em!important;line-height:1.3!important}
+/* riquadro di caricamento: tutto centrato insieme, i formati 32 px sotto il testo (tra gruppi), non più in fondo al riquadro */
+.pdr{flex-direction:column!important}
+.pdr i{position:static!important;margin-top:32px;line-height:1.3!important}
+/* campi del modulo = elementi dello stesso gruppo: 16 px tra un campo e l'etichetta dopo (richiesta di Elena); campi → casella dell'autore resta 32 */
+.pluo,.pco,.pdu{margin-bottom:calc(16*var(--u))!important}
+/* barre dei file = highlight come i bottoni (Figma 1637:3855): banda alta 0,9333 em, dalle maiuscole alla linea di base; le discendenti escono sotto */
+.pfi{height:.9333em!important;padding-top:.2333em!important;padding-bottom:0!important;line-height:.7em!important;align-items:end!important;box-sizing:border-box!important;background-clip:border-box!important}
+.pfi>*{line-height:.7em!important}
+.pfi b{padding-top:.3em;padding-bottom:.3em;margin-top:-.3em;margin-bottom:-.3em}   /* l'ellissi taglia solo a destra, non maiuscole e discendenti */
+/* "Il tuo ricordo" come gli altri campi (richiesta di Elena): riquadro alto due righe, dalle maiuscole della prima alla linea di base della seconda.
+   Riga 1,3 em: linea di base della prima a 1,0 em, maiuscole da 0,30 em, seconda linea di base a 2,3 em. Il bordo è disegnato con lo sfondo, come nei campi, così non taglia le discendenti. */
+.pfb textarea{border:0!important;height:2.65em!important;padding:0 .15em!important;line-height:1.3!important;overflow-y:auto;
+  --bt:calc(.23em - 1px);--bh:calc(2.07em + 2px);
+  background:linear-gradient(var(--rosso),var(--rosso)) 0 var(--bt)/100% 1px no-repeat,linear-gradient(var(--rosso),var(--rosso)) 0 2.3em/100% 1px no-repeat,
+    linear-gradient(var(--rosso),var(--rosso)) 0 var(--bt)/1px var(--bh) no-repeat,linear-gradient(var(--rosso),var(--rosso)) 100% var(--bt)/1px var(--bh) no-repeat!important;background-attachment:local!important}
+.pfb textarea:hover,.pfb textarea:focus{background:linear-gradient(var(--rosso),var(--rosso)) 0 var(--bt)/100% 1px no-repeat,linear-gradient(var(--rosso),var(--rosso)) 0 2.3em/100% 1px no-repeat,
+    linear-gradient(var(--rosso),var(--rosso)) 0 var(--bt)/1px var(--bh) no-repeat,linear-gradient(var(--rosso),var(--rosso)) 100% var(--bt)/1px var(--bh) no-repeat,
+    linear-gradient(rgba(197,10,10,.2),rgba(197,10,10,.2)) 0 .23em/100% 2.07em no-repeat!important}
+/* "Inviato": titolo → sottotitolo 8, come nelle altre tappe (scala delle distanze) */
+.p6 .ptx{margin-top:calc(8*var(--u))!important}
+/* sottotitoli sotto ai titoli di Partecipa ("Non trovi il luogo?", "Non trovi la stanza?", "Carica le tue foto…") in bianco (richiesta di Elena): sono testo, non segnaposto */
+.psg{color:#fff!important}
+/* Partecipa e Chi siamo aperti: all'hover resta la freccetta, niente x (richiesta di Elena) */
+#bar .lk .cx{display:none!important}
+#bar .lk.on:hover svg.ar,#bar .lk.on:active svg.ar{opacity:1!important}
+/* testi in highlight di Partecipa come le intro delle stanze (#sub): a capo solo a fine frase o quando la riga non ci sta (fino al 70% della finestra), niente righe bilanciate */
+.p1 .ptx,.p2 .ptx,.p6 .ptx{width:max-content!important;max-width:70vw!important;text-wrap:pretty!important}
+.ptx .psl{text-wrap:pretty!important}   /* pretty: va a capo solo se serve, ma senza lasciare una parola sola sull'ultima riga */
+/* lista dei centri: niente dissolvenza in fondo (richiesta di Elena); finisce sul margine in basso dello schermo, con righe intere, e scorre solo fin dove l'ultima riga arriva lì */
+.pli{bottom:var(--mg)!important;-webkit-mask:none!important;mask:none!important}
+#pLista{padding-bottom:0!important}
+/* Invia sotto ai campi da compilare (richiesta di Elena: in basso a destra non si vedeva): il bottone del modulo, 32 sotto all'avvertenza, allineato a destra; il bottone fisso in basso non serve più */
+#pInvia{display:block!important;margin:calc(32*var(--u)) 0 0 auto!important}
+#pAv{display:none!important}
+/* testi in highlight di Partecipa nello stesso stile del claim (richiesta di Elena): Monument Regular a 35, banda rossa .861 em che finisce sulla linea di base, 5 px tra le bande */
+.p1 .ptx,.p2 .ptx,.p6 .ptx{font:400 35px/calc(.861em + 5px) var(--fnav)!important;letter-spacing:.01em!important}
+.ptx .psb{font:inherit!important;letter-spacing:inherit!important;line-height:calc(.861em + 5px)!important;padding:0 .055em!important;background-size:100% .861em!important;background-position:0 calc(100% - .34em)!important}
+@media (max-width:700px){.p1 .ptx,.p2 .ptx,.p6 .ptx{font-size:22px!important}}

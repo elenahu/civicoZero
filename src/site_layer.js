@@ -5,7 +5,7 @@ addEventListener('keydown',e=>{if(window.pgOpen){e.stopImmediatePropagation();wi
 addEventListener('popstate',e=>{const h=decodeURIComponent(location.hash.slice(1));if(PAGINE[h]||window.pgOpen){e.stopImmediatePropagation();window.pgGo(PAGINE[h]?h:'');}});
 let asmNow=1;const setA=v=>{asmNow=v;if(window.setAsm)window.setAsm(v);};const splitS=t=>t.split(/(?<=[.!?…])\s+/).filter(Boolean);
 const expandS=a=>a.flatMap(([t,d])=>{const p=splitS(t),n=p.reduce((x,y)=>x+y.length,0)||1;return p.map(y=>[y,Math.round(d*y.length/n)]);});
-const FW='il|lo|la|i|gli|le|un|uno|una|di|a|da|in|con|su|per|tra|fra|e|ed|o|ma|che|del|dello|della|dei|degli|delle|al|allo|alla|ai|agli|alle|dal|dalla|dai|dalle|nel|nello|nella|nei|negli|nelle|sul|sulla|sui|sulle|non|ha|hanno|ci|si|mi|ti|vi|è|c’è';
+const FW='il|lo|la|i|gli|le|un|uno|una|di|a|da|in|con|su|per|tra|fra|e|ed|o|ma|che|del|dello|della|dei|degli|delle|al|allo|alla|ai|agli|alle|dal|dalla|dai|dalle|nel|nello|nella|nei|negli|nelle|sul|sulla|sui|sulle|non|ha|hanno|ci|si|mi|ti|vi|è|c’è|mio|mia|miei|mie|tuo|tua|tuoi|tue|suo|sua|suoi|sue|nostro|nostra|nostri|nostre|vostro|vostra|loro|questo|questa|questi|queste|quel|quello|quella|quei|quelle|ogni|nuovo|nuova';   // parole che non restano a fine riga (norme editoriali)
 const FWre=new RegExp('(?<=^|\\s)('+FW+')\\s+(?=\\S)','gi');
 const fmtSub=t=>t.replace(/,\s+(\S+)\s+(\S+)\s+(\S+)/g,', $1\u00a0$2\u00a0$3').replace(FWre,'$1\u00a0').replace(/([.!?…])\s+/g,'$1\n').replace(/:\s+/g,':\n');   // norme: mai articoli/preposizioni a fine riga, a capo dopo punto e due punti
 // ================= CIVICOZERO · layer del sito =================
@@ -25,7 +25,7 @@ function setCrumbs(list){
     const b=document.createElement(c.go?'button':'span');
     if(c.go)b.onclick=c.go;else b.className='cur';
     if(c.on)b.classList.add('on');
-    b.innerHTML='<svg class="ar" viewBox="0 0 7 7" aria-hidden="true"><use href="#ic-ar"/></svg>';
+    b.innerHTML='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>';
     const t=document.createElement('span');t.textContent=c.t;if(i===0)t.className='b';b.appendChild(t);
     if(c.hv){const w=document.createElement('div');w.className='hv';w.appendChild(b);w.appendChild(hvMenu(c.hv));n.appendChild(w);}
     else n.appendChild(b);
@@ -90,20 +90,6 @@ let rnSeen=new Set(),rnNow=new Set(),rnI=0;
 function rBtn(cls,txt,on,fn){const b=document.createElement('button');b.type='button';b.className=cls+(on?' on':'');b.innerHTML=ARW+'<span></span>';b.lastChild.textContent=txt;b.onclick=e=>{e.stopPropagation();fn();};
   const k=cls+'|'+txt;rnNow.add(k);if(!rnSeen.has(k)){b.classList.add('rin');b.style.setProperty('--i',rnI++);}return b;}
 function renderRNav(){window.smartNav(()=>{rnNow=new Set();rnI=0;_renderRNav();rnSeen=rnNow;window.archLabel&&window.archLabel();});}
-// Archivio: tutti i piani e tutte le stanze sempre in vista (Figma 1637:2600); fanno da filtro. Scegliere una stanza porta anche lì, nello spazio
-function renderArchMenu(n){
-  const inR=!document.body.classList.contains('mnav')&&!!rn.r,af=window.archFilter||null,all=!af||!!af.all;
-  const set=f=>{window.archFilter=f||(inR?{all:true,floor:null,room:null}:null);window.archRepick&&window.archRepick();renderRNav();};
-  const g0=document.createElement('div');g0.className='mg';g0.appendChild(rBtn('mf','Tutti',all,()=>set(null)));n.appendChild(g0);   // tutto Macao
-  rFloors().forEach(f=>{
-    const g=document.createElement('div'),sel=!all&&af.floor===f.key,seen=new Set();g.className='mg';
-    g.appendChild(rBtn('mf',FLN[f.key]||f.name,sel,()=>set(sel&&!af.room?null:{floor:f.key,room:null})));
-    const row=document.createElement('div');row.className='mrow';
-    roomsOf(f.key).forEach(rr=>{const nm=roomName(rr);if(seen.has(nm))return;seen.add(nm);
-      row.appendChild(rBtn('mr',nm,sel&&af.room===rKey(rr),()=>{set({floor:f.key,room:rKey(rr)});if(inR&&rKey(rr)!==rKey(rn.r))enterDirect(rr);}));});
-    g.appendChild(row);n.appendChild(g);
-  });
-}
 // righe sotto la stanza (Figma 1735:2009 e 1735:2188): titolo dell'evento/materiale e i modi di visualizzarlo
 const CXI='<svg class="cx" viewBox="0 0 7 7" aria-hidden="true"><path d="M.8.8l5.4 5.4M6.2.8L.8 6.2" fill="none" stroke="currentColor" stroke-width=".9"/></svg>';
 function rowX(g,l,els){const d=document.createElement('div');d.className='mrow e'+l;els.forEach(e=>e&&d.appendChild(e));g.appendChild(d);}
@@ -111,54 +97,44 @@ function titX(txt,aria,fn){const t=rBtn('mr et',txt,false,fn);t.firstElementChil
 function renderItem(g){
   const it=window.archItem;
   rowX(g,1,[titX(it.titolo,'Chiudi '+it.titolo+' e torna all’archivio',()=>window.archBack())]);
-  rowX(g,2,[rBtn('mr','Visualizza originale',!window.archSp,()=>window.archView('og')),
-    (it.ev||it.pos)?rBtn('mr','Visualizza nello spazio',!!window.archSp,()=>window.archView('sp')):null]);
+  rowX(g,2,[(it.ev||it.pos)?rBtn('mr','Nello spazio',!!window.archSp,()=>window.archView('sp')):null,
+    rBtn('mr','Originale',!window.archSp,()=>window.archView('og'))]);
 }
 const floorOf=k=>Object.keys(MENU).find(f=>MENU[f].includes(k));
+// Barra (Figma 1637:3647, 1975:3486): sotto Macao sempre tutti i piani, e sotto il piano in cui si è le sue stanze (come la mappa).
+// Con l'Archivio aperto non si sposta niente: piani e stanze fanno da filtro (rosso = scelto). Sotto la stanza: righe del contenuto aperto.
 function _renderRNav(){
   const n=document.getElementById('rNav');if(!n)return;n.innerHTML='';
-  if(window.archOpen&&window.archItem){   // materiale aperto: piano e stanza (rossi), titolo, modi di visualizzarlo
-    const f=window.archFilter,g=document.createElement('div');g.className='mg';
-    const back=(o)=>window.archBack(o);
-    if(f&&f.floor){g.appendChild(rBtn('mf',FLN[f.floor],true,()=>back('openF')));
-      const row=document.createElement('div');row.className='mrow';
-      const o=f.room&&Object.values(rooms).find(r=>(r.placement&&r.placement.room===f.room)||r.key===f.room);
-      row.appendChild(rBtn('mr',f.room?(o?roomName(o):NAMES[f.room]||f.room):'Tutte le stanze',true,()=>back('openR')));g.appendChild(row);
-    }else g.appendChild(rBtn('mf','Tutti',true,()=>back('openF')));
-    renderItem(g);n.appendChild(g);return;
-  }
-  if(window.archOpen){renderArchMenu(n);return;}
-  if(document.body.classList.contains('mnav'))return;
-  const r=rn.r;if(!r)return;
-  const curF=r.floorKey,curR=rKey(r),sel=rn.sel||curF;
-  const close=()=>{rn.openF=rn.openR=false;rn.sel=null;renderRNav();};
-  const roomsRow=fk=>{
-    const row=document.createElement('div');row.className='mrow';const seen=new Set();
-    roomsOf(fk).forEach(rr=>{const nm=roomName(rr);if(seen.has(nm))return;seen.add(nm);row.appendChild(rBtn('mr',nm,fk===curF&&rKey(rr)===curR,()=>{close();if(rr!==rn.r)enterDirect(rr);}));});
-    return row;
-  };
-  const group=()=>{const g=document.createElement('div');g.className='mg';return g;};
-  if(rn.openF){
-    rFloors().forEach(f=>{
-      const g=group();
-      g.appendChild(rBtn('mf',FLN[f.key]||f.name,f.key===sel,()=>{if(f.key===sel){close();return;}rn.sel=f.key;renderRNav();}));
-      if(f.key===sel)g.appendChild(roomsRow(f.key));
-      n.appendChild(g);
-    });
-    return;
-  }
-  const fl=rFloors().find(f=>f.key===curF),g=group();
-  g.appendChild(rBtn('mf',FLN[curF]||(fl&&fl.name)||'',false,()=>{rn.openF=true;rn.sel=curF;renderRNav();}));
-  if(rn.openR)g.appendChild(roomsRow(curF));
-  else{
-    const row=document.createElement('div');row.className='mrow';
-    row.appendChild(rBtn('mr',roomName(r),false,()=>{rn.openR=true;renderRNav();}));g.appendChild(row);
-    if(window.evOpen&&window.evRows)window.evRows(g);
-  }
-  n.appendChild(g);
+  const inA=!!window.archOpen,map=document.body.classList.contains('mnav');
+  if(map&&!inA)return;
+  const r=map?null:rn.r;if(!r&&!inA)return;
+  const curF=r?r.floorKey:null,curR=r?rKey(r):null,af=window.archFilter;
+  const showF=rn.sel||(inA&&af&&af.floor)||curF;
+  const close=()=>{rn.sel=null;renderRNav();};
+  const filtra=f=>{if(window.archItem)window.archBack();window.archFilter=f||(r?{all:true,floor:null,room:null}:null);window.archRepick&&window.archRepick();rn.sel=null;renderRNav();};
+  rFloors().forEach(f=>{
+    const g=document.createElement('div');g.className='mg';
+    // rosso solo l'ultimo scelto (richiesta di Elena): il piano solo se non c'è una stanza scelta sotto
+    const fOn=inA?(!!af&&!af.all&&af.floor===f.key&&!af.room):rn.sel?f.key===rn.sel:(f.key===showF&&!curR);
+    g.appendChild(rBtn('mf',FLN[f.key]||f.name,fOn,()=>{
+      if(inA){filtra(af&&!af.all&&af.floor===f.key&&!af.room?null:{floor:f.key,room:null});return;}   // di nuovo sul piano scelto: tutto Macao
+      if(f.key===showF){if(rn.sel)close();return;}rn.sel=f.key;renderRNav();}));
+    if(f.key===showF){
+      const row=document.createElement('div');row.className='mrow';const seen=new Set();
+      roomsOf(f.key).forEach(rr=>{const nm=roomName(rr);if(seen.has(nm))return;seen.add(nm);const k=rKey(rr);
+        const on=inA?(!!af&&!af.all&&af.room===k):(!rn.sel&&f.key===curF&&k===curR);
+        row.appendChild(rBtn('mr',nm,on,()=>{
+          if(inA){if(on){filtra({floor:f.key,room:null});return;}filtra({floor:f.key,room:k});if(r&&k!==curR)enterDirect(rr);return;}
+          close();if(rr!==rn.r)enterDirect(rr);}));});
+      g.appendChild(row);
+      if(inA&&window.archItem)renderItem(g);
+      else if(!inA&&f.key===curF&&window.evOpen&&window.evRows)window.evRows(g);
+    }
+    n.appendChild(g);
+  });
 }
 // quando si riprende a navigare (clic/trascinamento fuori dalla barra, frecce/WASD, rotella) il menu torna alla versione corta, con la transizione smart animate
-{const collapse=()=>{if(window.archOpen)return;if(rn.openF||rn.openR){rn.openF=false;rn.openR=false;rn.sel=null;renderRNav();}};
+{const collapse=()=>{if(window.archOpen)return;if(rn.sel){rn.sel=null;renderRNav();}};
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#rNav'))collapse();},true);
 document.addEventListener('wheel',collapse,{passive:true,capture:true});
 document.addEventListener('keydown',e=>{if(/^(Arrow(Up|Down|Left|Right)|Key[WASDQE])$/.test(e.code))collapse();},true);}
@@ -179,7 +155,7 @@ function hvMenu(curKey){
   });
   wrap.appendChild(c1);return wrap;
 }
-const ARW='<svg class="ar" viewBox="0 0 7 7" aria-hidden="true"><use href="#ic-ar"/></svg>';
+const ARW='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>';
 function mapCrumbs(){return [{t:'Macao',on:true,go:()=>{if(focusF){focusFloor(focusF);}refreshMap();}}];}
 function refreshMap(){setCrumbs(mapCrumbs());if(mapOpen)setMapNav();}
 // --- navigazione della mappa (Figma 1427:1593): piani in alto, stanze sotto ---
@@ -402,7 +378,8 @@ const voiceOn=()=>!!(introAudio&&!introAudio.paused&&!introAudio.ended);
 // --- voce delle intro delle stanze: t = secondi in cui compare ogni frase di ROOM_SUBS, end = fine del parlato ---
 // per aggiungere una stanza: file in intro/ e una riga qui; senza voce il testo va a tempo come prima
 const ROOM_VOICE={salone:{src:'intro/salone.m4a',t:[0,8.75],end:10.8},riunioni:{src:'intro/riunioni.m4a',t:[0],end:8.4},
-  cinema:{src:'intro/cinema.m4a',t:[0],end:7.8},lettura:{src:'intro/lettura.m4a',t:[0],end:11.3},freeshop:{src:'intro/freeshop.m4a',t:[0],end:18.8},soffitta:{src:'intro/soffitta.m4a',t:[0],end:8.6}};
+  cinema:{src:'intro/cinema.m4a',t:[0],end:7.8},lettura:{src:'intro/lettura.m4a',t:[0],end:11.3},freeshop:{src:'intro/freeshop.m4a',t:[0],end:18.8},soffitta:{src:'intro/soffitta.m4a',t:[0],end:8.6},
+  palestra:{src:'intro/palestra.m4a',t:[0],end:11.3}};
 const voiceUrl={};
 // scaricato intero (blob): così si può saltare nel file anche con i server senza Range
 const loadVoice=k=>voiceUrl[k]||(voiceUrl[k]=fetch(ROOM_VOICE[k].src,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>URL.createObjectURL(b)).catch(()=>ROOM_VOICE[k].src));
@@ -609,7 +586,7 @@ function fpTick(){
 }
 siteTick=dt=>{
   hoverTick(dt);fpTick();
-  {const act=idleOn&&mode==='walk'&&ctx.type==='room'&&!popOpen&&!window.archHover&&!window.archHold&&(guideOpen||performance.now()-lastAct>1500);
+  {const act=idleOn&&mode==='walk'&&ctx.type==='room'&&!popOpen&&!window.archHover&&!window.archHold&&!window.evSopra&&(guideOpen||performance.now()-lastAct>1500);
    if(mode!=='walk')swAmp=0;
    swAmp+=((act?1:0)-swAmp)*(1-Math.exp(-dt*(act?1.2:5)));
    if(swAmp>0.002&&mode==='walk'){walk.yaw+=SWEEP*swAmp*dt;applyWalk();}}
@@ -663,7 +640,7 @@ $('skip').hidden=true;
  const enter=()=>{if(go||$('home').classList.contains('out'))return;go=true;   // dentro una stanza o in mappa l'intro non parte (es. Invio)
   cv.classList.add('out');document.body.classList.remove('hm');setTimeout(()=>cv.remove(),1000);setTimeout(()=>{try{window.facStart&&window.facStart();window.facHover&&window.facHover(0);}catch(e){}$('skip').hidden=false;startIntro();},1050);};
  // lista dei centri sociali: [nome, nascita - sgombero, costruzione %, entrabile]
- const CENTRI=[['casa loca','2003 - 2024',3],['pergola tribe','',2],['spazio libero tortuga','',4],['leoncavallo','1975 - 2025',14],['rock squat','',1],['metropolix','',3],['v33','',2],['Macao','2012 - 2021',23,true],['Bulk','1999 - 2005',12],['mandragora','',5],['stecca degli artigliani','',10],['stamperia occupata','2010 - 2011',2],['virus','1982 - 1984',1],['blackout','',4],['lambretta ex','',3],['ex cuem','',2],['laboratorio anarchico occupato','',5],['fabbrikone','',1],['la cueva','',3],['bottiglieria occupata','2010',0],['ardita','',2],['adrenaline','',1],['lab zero','',4],['orso','',2],['base di solidarietà popolare','',3],['golgonooza','',5],['csa torricelli','',1],['latteria occupta','',2],['corvaccio','',3]];
+ const CENTRI=[['casa loca','2003 - 2024',3],['la pergola','',2],['spazio libero tortuga','',4],['leoncavallo','1975 - 2025',14],['rock squat','',1],['metropolix','',3],['v33','',2],['Macao','2012 - 2021',23,true],['Bulk','1999 - 2005',12],['mandragora','',5],['stecca degli artigiani','',10],['stamperia occupata','2010 - 2011',2],['virus','1982 - 1984',1],['blackout','',4],['lambretta ex','',3],['ex cuem','',2],['laboratorio anarchico occupato','',5],['fabbrikone','',1],['la cueva','',3],['bottiglieria occupata','2010',0],['ardita','',2],['adrenaline','',1],['lab zero','',4],['orso','',2],['base di solidarietà popolare','',3],['golgonooza','',5],['csa torricelli','',1],['latteria occupta','',2],['corvaccio','',3]];
  // La lista scorre davvero (#clist, scroll nativo) ma i nomi stanno fermi in .pin: la loro posizione dipende solo da pos (0 = CIVICOZERO, 1 = primo centro…).
  // Il nome che arriva all'altezza FY diventa grande, rosso, con le info. Con pos=0 si torna alla composizione CIVICOZERO + claim.
  const LS=$('clist'),IN=LS.firstElementChild,iL=$('cInfoL'),iR=$('cInfoR');
@@ -675,50 +652,65 @@ $('skip').hidden=true;
  const CLAIM=document.createElement('p');CLAIM.className='cclaim';CLAIM.innerHTML=document.querySelector('#intro .it2').innerHTML;PIN.appendChild(CLAIM);
  const HNT=document.createElement('div');HNT.className='iscr';HNT.textContent='Scorri per continuare';PIN.appendChild(HNT);
  const N=items.length,STEP=150,CAP=.72;      // STEP = pixel di scroll per passare da un nome al successivo
+ const S0=STEP*3,s2p=s=>s<S0?s/S0:1+(s-S0)/STEP,p2s=p=>p<1?p*S0:S0+(p-1)*STEP;   // da CIVICOZERO al primo nome serve uno scroll più lungo (S0): passaggio più morbido
  const mc=document.createElement('canvas').getContext('2d');
  const c01=x=>Math.max(0,Math.min(1,x)),sm=x=>{x=c01(x);return x*x*(3-2*x);},mix=(a,b,k)=>a+(b-a)*k;
- let k,S,SL,FY,big=[],small;
- function measure(){k=Math.max(.55,Math.min(1,innerWidth/1440));S=Math.min(1,innerWidth/1440,innerHeight/900);SL=50*k;small=48*k;
+ let k,S,SL,FY,big=[],small,NL=[],WM=0;
+ function measure(){k=1;   // testi fissi, non dipendono dalla finestra (richiesta di Elena)
+ S=Math.min(1,innerWidth/1440,innerHeight/900);SL=64*k;small=48*k;   // SL = distanza tra un centro e l'altro: più ampia dell'interlinea di un nome su due righe (richiesta di Elena)
+ 
   document.documentElement.style.setProperty('--hk',String(k));
-  const f0=Math.min(220,innerWidth*.1528,innerHeight*.244);FY=.2*innerHeight+107*S+f0/2;   // CIVICOZERO: stessa misura e posto della fine dell'intro
+  const f0=220;FY=.2*innerHeight+107*S+f0/2;   // CIVICOZERO: stessa misura e posto della fine dell'intro
   mc.font='900 100px "Druk Cond", Impact, sans-serif';
-  big=CENTRI.map((c,i)=>i?Math.min(200*k,innerWidth*.44*100/Math.max(1,mc.measureText(c[0].toUpperCase()).width)):f0);
-  IN.style.height=((N-1)*STEP+LS.clientHeight)+'px';iL.style.top=iR.style.top=FY+'px';}
- let pos=0,foc=-1,fh=0,lastS=-1e9,raf=0,pT=0;
+  // nome grande: sempre grande quanto CIVICOZERO; se non sta su una riga va a capo (NL = righe, WM = larghezza massima)
+  WM=innerWidth*.86;document.documentElement.style.setProperty('--cwm',WM.toFixed(0)+'px');
+  big=CENTRI.map(()=>f0);   // nome grande = grande quanto CIVICOZERO (richiesta di Elena)
+  // righe vere di ogni nome a quella misura (stesso a capo del CSS: balance dentro WM)
+  const pr=document.createElement('div');pr.style.cssText='position:fixed;left:-9999px;top:0;visibility:hidden;font:900 '+f0+'px/.9 "Druk Cond",Impact,sans-serif;text-transform:uppercase;text-wrap:balance;white-space:normal;width:'+WM+'px';document.body.appendChild(pr);
+  // le righe del nome grande valgono anche in piccolo (richiesta di Elena): stesso a capo, con <br>
+  NL=CENTRI.map((c,i)=>{const d=items[i];if(!i){d.textContent=c[0];return 1;}
+   const w=c[0].split(' ');pr.innerHTML='';const sp=w.map((t,j)=>{const e=document.createElement('span');e.textContent=t;pr.appendChild(e);if(j<w.length-1)pr.appendChild(document.createTextNode(' '));return e;});
+   const L=[];let top=null;sp.forEach((e,j)=>{if(e.offsetTop!==top){top=e.offsetTop;L.push([]);}L[L.length-1].push(w[j]);});
+   d.textContent='';L.forEach((l,j)=>{if(j)d.appendChild(document.createElement('br'));d.appendChild(document.createTextNode(l.join(' ')));});
+   return L.length;});pr.remove();
+  IN.style.height=(p2s(N-1)+LS.clientHeight)+'px';iL.style.top=iR.style.top=FY+'px';}
+ let pos=0,foc=-1,fh=0,lastS=-1e9,raf=0,pT=0,vS=0,Z=1;   // vS = velocità dello scorrimento (nomi al secondo); Z = quanto può diventare grande il nome: scorrendo veloce i nomi restano piccoli, crescono solo quando si rallenta (richiesta di Elena: niente grande-piccolo-grande che lampeggia)
  function render(){
-  const yc=[];let y=0;const b=items.map((d,i)=>sm(1-Math.abs(i-pos)));
-  for(let i=0;i<N;i++){const h=SL+b[i]*(CAP*(big[i]-small)+10*k);y+=h/2;yc.push(y);y+=h/2;}
+  const yc=[];let y=0;const b=items.map((d,i)=>sm(1-Math.abs(i-pos))*(i?Z:1));
+  for(let i=0;i<N;i++){const h=SL+(NL[i]-1)*.9*mix(small,big[i],b[i])+b[i]*(CAP*(big[i]-small)+10*k);y+=h/2;yc.push(y);y+=h/2;}
   const i0=Math.min(N-1,Math.floor(pos)),i1=Math.min(N-1,i0+1),o=FY-mix(yc[i0],yc[i1],pos-i0);
   const op=sm((pos-.22)/.6);                 // la lista entra mentre il claim se ne va
-  items.forEach((d,i)=>{const yy=yc[i]+o+(i?(1-op)*70*S:0),vis=yy>-150&&yy<innerHeight+150&&(i===0||op>0);
+  items.forEach((d,i)=>{const oi=i?sm((pos-.2-.045*Math.min(i-1,8))/.5):1,yy=yc[i]+o+(i?(1-oi)*90*S:0),vis=yy>-150&&yy<innerHeight+150&&(i===0||oi>0);   // i nomi entrano uno dopo l'altro
    d.style.visibility=vis?'visible':'hidden';if(!vis)return;
-   d.style.transform='translate3d(0,'+yy.toFixed(2)+'px,0)';d.style.fontSize=mix(small,big[i],b[i]).toFixed(2)+'px';d.style.opacity=i?op:1;
-   const r=i?sm((b[i]-.44)/.12):0;   // CIVICOZERO resta bianco
+   d.style.transform='translate3d(0,'+yy.toFixed(2)+'px,0)';d.style.fontSize=mix(small,big[i],b[i]).toFixed(2)+'px';d.style.opacity=oi;
+   const r=i?sm((sm(1-Math.abs(i-pos))-.44)/.12):0;   // il rosso non dipende da Z: scorrendo veloce diventano rossi lo stesso   // CIVICOZERO resta bianco
    d.style.color='rgb('+Math.round(mix(255,197,r))+','+Math.round(mix(255,10,r))+','+Math.round(mix(255,10,r))+')';});
-  const cl=1-sm(pos/.4);CLAIM.style.opacity=cl;CLAIM.style.transform='translateY(calc(40vh + '+(135*S-50*S*(1-cl)).toFixed(2)+'px))';
+  const cl=1-sm(pos/.4);CLAIM.style.opacity=cl;CLAIM.style.transform='translateY(calc(40vh + '+(151*S-50*S*(1-cl)).toFixed(2)+'px))';
   HNT.style.opacity=1-c01(pos*5);
   document.body.style.setProperty('--cp',op.toFixed(3));window.homeCp=op;
   const f=Math.round(pos),c=CENTRI[f];
-  if(f!==foc){foc=f;iL.querySelector('.v').textContent=c[1]||'—';iR.querySelector('.v').textContent=(c[2]||0)+'%';LS.classList.toggle('mac',!!c[3]);}
-  iL.style.opacity=iR.style.opacity=f?c01(1.15-Math.abs(pos-f)*3.2):0;
+  if(f!==foc){foc=f;LS.classList.toggle('mac',!!c[3]);iL.classList.remove('on');iR.classList.remove('on');}
+  const iOn=!!f&&Math.abs(pos-f)<.12;   // con .on compaiono dopo una breve attesa (CSS), così scorrendo non lampeggiano
+  if(iOn!==iL.classList.contains('on')){if(iOn){iL.querySelector('.v').textContent=c[1]||'—';iR.querySelector('.v').textContent=(c[2]||0)+'%';}iL.classList.toggle('on',iOn);iR.classList.toggle('on',iOn);}
   const hv=c[3]&&Math.abs(pos-f)<.3?1:0;if(hv!==fh){fh=hv;try{window.facHover&&window.facHover(hv);}catch(e){}}}
  // mentre si scorre i nomi "calamitano" un po' verso l'altezza giusta; da fermi si assestano sul più vicino
- function goal(now){const p=Math.max(0,Math.min(N-1,LS.scrollTop/STEP)),r=Math.round(p),d=p-r;
+ function goal(now){const p=Math.max(0,Math.min(N-1,s2p(LS.scrollTop))),r=Math.round(p),d=p-r;
   return now-lastS>120?r:r+Math.sign(d)*.5*Math.pow(2*Math.abs(d),1.7);}
  function step(now){raf=0;if(!cv.isConnected)return;const dt=Math.min(.05,pT?(now-pT)/1000:.016);pT=now;
-  const t=goal(now);pos+=(t-pos)*(1-Math.exp(-dt*(now-lastS>120?6:7.5)));
-  const still=now-lastS>120&&Math.abs(t-pos)<.0008;if(still)pos=t;render();if(still)pT=0;else raf=requestAnimationFrame(step);}
+  const t=goal(now),p0=pos;pos+=(t-pos)*(1-Math.exp(-dt*(now-lastS>120?6:7.5)*(Math.min(pos,t)<1?.55:1)));
+  vS+=(Math.abs(pos-p0)/dt-vS)*(1-Math.exp(-dt*8));const Zt=1-.6*sm((vS-.8)/1.7);Z+=(Zt-Z)*(1-Math.exp(-dt*(Zt>Z?6:8)));   // scorrendo veloce arrivano solo a metà strada (rossi, misura intermedia); rallentando crescono del tutto, in fretta
+  const still=now-lastS>120&&Math.abs(t-pos)<.0008&&Math.abs(Zt-Z)<.002;if(still)Z=Zt;if(still)pos=t;render();if(still)pT=0;else raf=requestAnimationFrame(step);}
  const wake=()=>{if(!raf)raf=requestAnimationFrame(step);};
  // clic su un nome: la lista scorre fino a lì; se è entrabile (Macao), appena è grande si entra da soli
  let gl=0;const glStop=()=>{if(gl){cancelAnimationFrame(gl);gl=0;}};
- function glide(i){glStop();const y0=LS.scrollTop,y1=i*STEP,n=Math.abs(y1-y0)/STEP,T=Math.min(2300,600+n*140),t0=performance.now();let ar=0;
+ function glide(i){glStop();const y0=LS.scrollTop,y1=p2s(i),n=Math.abs(i-s2p(y0)),T=Math.min(1100,450+n*45),t0=performance.now();let ar=0;
   const f=now=>{gl=0;if(go||!cv.isConnected)return;const u=c01((now-t0)/T);if(u<1)LS.scrollTop=y0+(y1-y0)*sm(u);else if(!ar){LS.scrollTop=y1;}
    if(u>=1&&Math.abs(pos-i)<.02){if(!CENTRI[i][3])return;if(!ar)ar=now;if(now-ar>300){enter();return;}}
    gl=requestAnimationFrame(f);};gl=requestAnimationFrame(f);}
  ['wheel','touchstart','keydown','pointerdown'].forEach(t=>addEventListener(t,glStop,{passive:true,capture:true}));   // chi riprende a scorrere ferma tutto
- const toIdx=i=>LS.scrollTo({top:Math.max(0,Math.min(N-1,i))*STEP,behavior:'smooth'});
+ const toIdx=i=>LS.scrollTo({top:p2s(Math.max(0,Math.min(N-1,i))),behavior:'smooth'});
  LS.addEventListener('scroll',()=>{lastS=performance.now();wake();},{passive:true});
- const relay=()=>{const i=Math.round(LS.scrollTop/STEP);measure();LS.scrollTop=i*STEP;render();wake();};
+ const relay=()=>{const i=Math.round(s2p(LS.scrollTop));measure();LS.scrollTop=p2s(i);render();wake();};
  addEventListener('resize',relay);
  if(!location.hash){document.body.classList.add('hm');measure();LS.scrollTop=0;render();document.fonts&&document.fonts.load('900 100px "Druk Cond"').then(relay).catch(()=>{});}
  // clic su un nome: lo porta all'altezza giusta; clic su Macao già grande: si entra
@@ -728,7 +720,7 @@ $('skip').hidden=true;
  addEventListener('keydown',e=>{if(go||window.introOn||!cv.isConnected||e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.key==='Enter'){if(CENTRI[foc]&&CENTRI[foc][3]){e.preventDefault();enter();}return;}
   const dl={ArrowDown:1,ArrowUp:-1,PageDown:5,PageUp:-5,' ':1,Home:-N,End:N}[e.key];if(!dl)return;e.preventDefault();
-  const n=performance.now();if(n-kT>500)kI=Math.round(LS.scrollTop/STEP);kT=n;kI=Math.max(0,Math.min(N-1,kI+dl));toIdx(kI);},true);}
+  const n=performance.now();if(n-kT>500)kI=Math.round(s2p(LS.scrollTop));kT=n;kI=Math.max(0,Math.min(N-1,kI+dl));toIdx(kI);},true);}
 
 
 // ===== cursore personalizzato + navigazione con il mouse (stile Street View) =====
@@ -843,7 +835,7 @@ siteTick=dt=>{
     return {fonte:c.fonte,titolo:c.titolo,anno:c.anno,stanza:'salone',ev:e.id,completo:(COMPLETI[e.id]||[])[0],da:(COMPLETI[e.id]||[])[1]||0,link:e.originale&&e.originale.file?'data/eventi/'+e.originale.file:c.url};});
     if(window.archOpen&&!window.archItem)pick();}).catch(()=>{});
   // titoli delle colonne (Figma 1637:2864): clic = si aprono i filtri e gli ordinamenti di quella colonna, e la lista scende sotto
-  const HD=A.querySelector('.ah'),TRI='<svg class="tr" viewBox="0 0 7.618 7.618" aria-hidden="true"><path d="M.809.5h6l-3 6z" fill="none" stroke="currentColor"/></svg>',EXT=4;   // EXT = valori mostrati prima di "…"
+  const HD=A.querySelector('.ah'),TRI='<svg class="tr" viewBox="0 0 7.95 7.66" aria-hidden="true"><use class="ua" href="#ic-ar"/><use class="ug" href="#ic-giu"/></svg>',EXT=4;   // EXT = valori mostrati prima di "…"
   const val={n:it=>it.n,fonte:it=>it.fonte,tipo:tipoDi,titolo:lett,anno:it=>String(it.anno||'')};
   const uniq=k=>[...new Set(base.map(val[k]).filter(Boolean))].sort((a,b)=>(k==='anno'?-1:1)*a.localeCompare(b,'it',{numeric:true}));
   // transizione della barra anche qui: le voci rimaste scorrono e cambiano colore, le nuove compaiono, quelle tolte si dissolvono sul posto (0,3 s)
@@ -861,7 +853,7 @@ siteTick=dt=>{
   }
   // la colonna Anno comincia dove comincia "Partecipa" nella barra (vale anche per la lista dei centri in Partecipa)
   const colAnno=window.colAnno=()=>{const p=document.getElementById('lPart'),r=p.getBoundingClientRect(),cs=getComputedStyle(p),ak=Math.max(.55,Math.min(1,innerWidth/1440));if(!r.width)return;
-    const z=r.width/(p.offsetWidth||r.width),mg=parseFloat(getComputedStyle(HD).paddingRight)||16;document.documentElement.style.setProperty('--aw',Math.max(105*ak,document.documentElement.clientWidth-mg-r.left-parseFloat(cs.paddingLeft)*z+15*ak).toFixed(1)+'px');};
+    const z=r.width/(p.offsetWidth||r.width),mg=parseFloat(getComputedStyle(HD).paddingRight)||16;document.documentElement.style.setProperty('--aw',Math.max(105*ak,document.documentElement.clientWidth-mg-r.left-parseFloat(cs.paddingLeft)*z).toFixed(1)+'px');};
   let nuovo='';HD.addEventListener('click',e=>e.stopPropagation());   // i bottoni si ricreano durante il clic: non deve sembrare un clic fuori
   function head(){
     const col=(k,nome,fill)=>{const c=document.createElement('div'),o=APE.has(k);c.className='fc';
@@ -885,7 +877,7 @@ siteTick=dt=>{
     anima(prima);colAnno();
     const h=HD.firstChild&&HD.firstChild.firstChild.offsetHeight;A.style.setProperty('--fh',(HD.offsetHeight>h+2?HD.offsetHeight-h+12:0)+'px');
   }
-  const scale=()=>A.style.setProperty('--ak',String(Math.max(.55,Math.min(1,innerWidth/1440))));scale();addEventListener('resize',()=>{scale();colAnno();});
+  const scale=()=>A.style.setProperty('--ak','1');scale();addEventListener('resize',()=>{scale();colAnno();});
   function setHi(i){
     if(i===hi)return;
     const old=L.querySelector('.ar.h');if(old)old.classList.remove('h');
@@ -980,7 +972,7 @@ siteTick=dt=>{
       if(eraSp&&it.ev)v.currentTime=it.da+window.evVideo(l).currentTime;   // dallo spazio: continua dallo stesso momento
       quandoLibero(v,()=>{if(v._via)return;v.play().catch(()=>{});fadeVol(v,1,1800);});}
     else if(it.ev){const v=window.evVideo(l);v._view=true;b.appendChild(v);if(v.paused){v.currentTime=0;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});}}
-    clearTimeout(viewT);V.hidden=false;void V.offsetWidth;requestAnimationFrame(()=>V.classList.add('on'));
+    window.evRiquadro&&window.evRiquadro();clearTimeout(viewT);V.hidden=false;void V.offsetWidth;requestAnimationFrame(()=>V.classList.add('on'));
   }
   function closeView(){if(V.hidden)return;V.classList.remove('on');clearTimeout(viewT);{const v=V.querySelector('video');if(v&&v._u)v._view=false;}viaC();viewT=setTimeout(()=>{V.hidden=true;dropV();tieniC();V.querySelector('.ab').innerHTML='';},380);}
   V.addEventListener('click',e=>{const v=V.classList.contains('vf')&&V.querySelector('video');if(v&&v.controls)return;if(v){v.paused?v.play():v.pause();}else if(e.target===V)window.archBack();});   // originale: clic = pausa / riprendi
@@ -1046,7 +1038,7 @@ siteTick=dt=>{
 })();
 
 // barra di navigazione in scala con la larghezza (Figma 1440): più piccola su schermi stretti
-(function(){const f=()=>document.documentElement.style.setProperty('--bk',String(Math.max(.5,Math.min(.95,innerWidth/1440*.95))));f();addEventListener('resize',f);})();
+(function(){const f=()=>document.documentElement.style.setProperty('--bk',String(14/15)   /* testi da 15 → 14 px, sempre: le grandezze dei testi non dipendono dalla finestra (richiesta di Elena) */);f();addEventListener('resize',f);})();
 
 // logo -> home con la lista dei centri sociali (ricarica senza hash)
 (function(){const lg=document.getElementById('logo');if(!lg)return;
@@ -1055,7 +1047,14 @@ lg.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();
 // sottotitoli: neri/grigio scuro quando lo sfondo dietro è chiaro
 (function(){const sub=document.getElementById('sub');if(!sub)return;
 const c=document.createElement('canvas');c.width=24;c.height=6;const x=c.getContext('2d',{willReadFrequently:true});let n=0,lum=0.2,dark=false;
-window.__subLum=function(){if(++n%8)return;
+// logo CIVICOZERO senza riquadro: grigio scuro se dietro lo spazio è chiaro, rosso se è scuro (classe lgLt sul body)
+const lg=document.getElementById('logo'),lc=document.createElement('canvas');lc.width=24;lc.height=6;const lx=lc.getContext('2d',{willReadFrequently:true});let ll=0,lgLt=false;
+const logoLum=dr=>{let v=0;
+ if(dr&&lg&&!window.archOpen)try{const cv=renderer.domElement,r=lg.getBoundingClientRect(),k=cv.width/innerWidth;
+  lx.drawImage(cv,r.left*k,r.top*k,r.width*k,r.height*k,0,0,24,6);const d=lx.getImageData(0,0,24,6).data;let s=0;
+  for(let i=0;i<d.length;i+=4)s+=(0.2126*d[i]+0.7152*d[i+1]+0.0722*d[i+2])/255;v=s/(d.length/4);}catch(e){}
+ ll+=(v-ll)*0.35;if(!lgLt&&ll>0.42)lgLt=true;else if(lgLt&&ll<0.3)lgLt=false;document.body.classList.toggle('lgLt',lgLt);};
+window.__subLum=function(dr){if(++n%8)return;   // logoLum disattivato: il logo è sempre rosso (richiesta di Elena)
  const sp=sub.firstChild;if(!sp||!sp.classList.contains('on')){return;}
  try{const cv=renderer.domElement,r=sp.getBoundingClientRect();if(!r.width)return;
   const k=cv.width/innerWidth,pad=12;
@@ -1083,11 +1082,11 @@ setInterval(()=>{if(window.archOpen||popOpen)hide();},150);})();
  if(skipIt){I.remove();return;}
  window.introOn=true;I.hidden=false;document.body.classList.add('ih');
  const B=document.body,COV=document.getElementById('cover');
- const L=[...I.querySelectorAll('.il p')],C1=I.querySelector('.it1'),C2=I.querySelector('.it2'),D=[...I.querySelectorAll('.idis')],IDW=I.querySelector('.idw'),SK=I.querySelector('#iSkip');
+ const L=[...I.querySelectorAll('.il p')],C1=I.querySelector('.it1'),C2=I.querySelector('.it2'),D=[...I.querySelectorAll('.idis')],IDW=I.querySelector('.idw');
  const S=()=>Math.min(1,innerWidth/1440,innerHeight/900),BK=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bk'))||1;
  const put=(el,st,d,dl)=>{el.style.setProperty('--d',d+'s');el.style.transitionDelay=(dl||0)+'s';el.style.opacity=st[2];el.style.transform='translateY(calc('+st[0]+'vh + '+(st[1]*S())+'px))';};
  const LS_=[{pre:[30,-3,0],in:[30,-33,1],out:[30,-75,0]},{pre:[50,-63,0],in:[50,-93,1],out:[50,-135,0]},{pre:[60,-33,0],in:[60,-63,1],out:[60,-105,0]}];
- const CZ={pre:[20,137,0],in:[20,107,1]},TG={pre:[40,165,0],in:[40,135,1]};
+ const CZ={pre:[20,137,0],in:[20,107,1]},TG={pre:[40,181,0],in:[40,151,1]}   /* claim 16 px più giù: spazio tra CIVICOZERO e claim (richiesta di Elena, scala delle distanze) */;
  L.forEach((el,i)=>put(el,LS_[i].pre,0));put(C1,CZ.pre,0);put(C2,TG.pre,0);
  // sottotitoli: partono al centro dello schermo, poi scendono in basso
  const idwDown=()=>{const h=IDW.offsetHeight||40,bot=52*BK();return -(innerHeight/2-bot-h/2);};
@@ -1108,30 +1107,30 @@ setInterval(()=>{if(window.archOpen||popOpen)hide();},150);})();
   sat(0,()=>{put(L[0],LS_[0].out,.65,0);put(L[1],LS_[1].out,.65,.05);put(L[2],LS_[2].out,.65,.1);[D[0],D[1]].forEach(d=>{d.style.transition='opacity .6s ease';d.style.opacity=0;});setTimeout(()=>{D[0].style.display='none';D[1].style.display='none';},700);});
   sat(.35,()=>{put(C1,CZ.in,.7);B.classList.remove('ih');B.classList.add('ih2');I.style.background='transparent';});
   sat(.9,()=>put(C2,TG.in,.6));
-  sat(1.5,()=>{stage=2;busy=false;SK.style.visibility='hidden';setTimeout(handOff,I.classList.contains('ff')?340:60);});}
+  sat(1.5,()=>{stage=2;busy=false;setTimeout(handOff,I.classList.contains('ff')?340:60);});}
  // ---- fine intro: CIVICOZERO e claim passano alla lista (stesso posto, stessa misura), da qui si scorre liberamente ----
  let lw=0,ld=0,tH=0;
  function handOff(){if(done)return;done=true;tm.forEach(clearTimeout);tH=performance.now();
   COV.classList.add('nt');B.classList.remove('ih','ih2');void COV.offsetWidth;COV.classList.remove('nt');
   window.introOn=false;requestAnimationFrame(()=>requestAnimationFrame(()=>I.remove()));
   setTimeout(()=>removeEventListener('wheel',onWheel),1500);}
- function onScroll(dy){if(done||busy||dy<2||performance.now()-lastEnd<250)return;if(stage===0)seq1();else if(stage===1)seq2();}
+ // un gesto nuovo = passo successivo; un gesto nuovo durante un passaggio lo fa finire in fretta (flush). L'inerzia dello stesso gesto non conta.
+ function onScroll(dy,nuovo){if(done||dy<2||!nuovo)return;if(busy){flush();return;}if(stage===0)seq1();else if(stage===1)seq2();}
  // l'inerzia del trackpad rimasta dall'intro non deve far partire la lista: si aspetta un gesto nuovo
  function onWheel(e){const t=performance.now(),d=Math.abs(e.deltaY),tail=t-lw<140&&d<=ld*1.4+3;lw=t;ld=d;
   if(done){if(tail&&t-tH<1500)e.preventDefault();else removeEventListener('wheel',onWheel);return;}
-  e.preventDefault();onScroll(e.deltaY);}
+  e.preventDefault();onScroll(e.deltaY,!tail);}
  addEventListener('wheel',onWheel,{passive:false});
- let ty=null;addEventListener('touchstart',e=>{ty=e.touches[0].clientY;},{passive:true});
- addEventListener('touchmove',e=>{if(done||ty==null)return;const y=e.touches[0].clientY;onScroll(ty-y);ty=y;e.preventDefault();},{passive:false});
- SK.addEventListener('click',()=>{let g=0;while(!done&&stage<2&&g++<6){if(busy)flush();else{if(stage===0)seq1();else seq2();flush();}}});
+ let ty=null,tN=false;addEventListener('touchstart',e=>{ty=e.touches[0].clientY;tN=true;},{passive:true});
+ addEventListener('touchmove',e=>{if(done||ty==null)return;const y=e.touches[0].clientY;if(ty-y>=2){onScroll(ty-y,tN);tN=false;}ty=y;e.preventDefault();},{passive:false});
  addEventListener('keydown',e=>{if(done)return;
-  if(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' '){e.preventDefault();e.stopImmediatePropagation();onScroll(120);}
+  if(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' '){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)onScroll(120,true);}
   else if(e.key==='ArrowUp'||e.key==='PageUp'||e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();}},true);
 })();
 
 // ===== bottone Chiudi per i sottotitoli =====
 (function(){const sub=document.getElementById('sub');if(!sub)return;
- const b=document.createElement('button');b.id='subClose';b.innerHTML='<svg class="ar" viewBox="0 0 7 7" aria-hidden="true"><use href="#ic-ar"/></svg>Chiudi';document.body.appendChild(b);
+ const b=document.createElement('button');b.id='subClose';b.innerHTML='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>Chiudi';document.body.appendChild(b);
  let room=null;
  const upd=()=>{const sp=sub.firstChild,on=!!(sp&&sp.classList.contains('on'))&&!sub.classList.contains('sx')&&!window.introOn;b.classList.toggle('on',on);};
  new MutationObserver(upd).observe(sub,{attributes:true,subtree:true,attributeFilter:['class']});

@@ -148,6 +148,7 @@ async function enterRoom(r,onprog){
     for(const k in rooms)rooms[k].g.visible=(rooms[k]===r);
     floorG.forEach(f=>f.g.children.forEach(o=>{if(o.isPoints&&o.material===matB)o.visible=false;}));
     segs.length=0;foot=null;curRoom=r;if(formeSalone)buildCollision(formeSalone);
+    {const f=makeFoot([r]),bb=f.info;if(f.info.n>bb.W*bb.H*0.15){foot=f;foot.sal=true;}}   // anche nel Salone l'area calpestabile dai punti: non si esce da porte e aperture
     if(!r.filler)buildFiller(r);
     startWalkAt(0,-3,fl.level,Math.PI/2);
   }else{

@@ -287,7 +287,7 @@ function buildCollision(forme){
 const RAD=0.3;
 let foot=null,curRoom=null;const FC=0.4;
 // passo del mouse (clic e rotella) in proporzione alla stanza: lato medio dell'area calpestabile rispetto al salone (circa 20 m, foot=null → 1)
-const stepK=()=>foot?Math.max(0.2,Math.min(1,Math.sqrt(foot.info.n)*FC/20)):1;
+const stepK=()=>foot&&!foot.sal?Math.max(0.2,Math.min(1,Math.sqrt(foot.info.n)*FC/20)):1;
 const fk=(a,b)=>(a+4000)*10000+(b+4000);
 function dilS(S){const o=new Set();for(const k of S){const a=Math.floor(k/10000)-4000,b=k%10000-4000;for(let da=-1;da<=1;da++)for(let db=-1;db<=1;db++)o.add(fk(a+da,b+db));}return o;}
 function eroS(S){const o=new Set();for(const k of S){const a=Math.floor(k/10000)-4000,b=k%10000-4000;let ok=true;for(let da=-1;da<=1&&ok;da++)for(let db=-1;db<=1;db++)if(!S.has(fk(a+da,b+db))){ok=false;break;}if(ok)o.add(k);}return o;}
@@ -327,7 +327,7 @@ function makeFoot(rs,smp){
   while(q.length){const k=q.pop(),x=k%W,y=(k-x)/W;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=W||yy>=H)continue;const kk=yy*W+xx;if(out[kk]||g[kk])continue;out[kk]=1;q.push(kk);}}
   for(let k=0;k<W*H;k++)g[k]=out[k]?0:1;
   for(let i=0;i<5;i++)g=gridOp(g,W,H,'ero');
-  g=gridOp(g,W,H,'dil');
+  {const cnt=a=>a.reduce((s,v)=>s+v,0),g2=gridOp(g,W,H,'ero');if(cnt(g2)>=cnt(g)*0.5)g=g2;}   // si resta circa 40 cm dentro ai muri (non dentro ai punti del muro, da dove si vede fuori); nelle stanze piccole solo se ne resta almeno metà
   const S=new Set();let cx=0,cy=0,n=0;
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(g[y*W+x]){S.add(fk(ox+x,oy+y));cx+=ox+x;cy+=oy+y;n++;}
   S.info={ox,oy,W,H,g,cx:n?cx/n:0,cy:n?cy/n:0,n};
@@ -596,7 +596,19 @@ function resetView(){
   }else{walk.pos.set(0,-3,walk.z0+EYE);walk.yaw=Math.PI/2;walk.pitch=0;applyWalk();}
 }
 function dirOf(y,p){return new THREE.Vector3(Math.cos(p)*Math.cos(y),Math.cos(p)*Math.sin(y),Math.sin(p));}
-function applyWalk(){camera.position.copy(walk.pos);camera.lookAt(walk.pos.clone().add(dirOf(walk.yaw,walk.pitch)));}
+// Mai fuori dalla stanza: ogni spostamento parte dall'ultima posizione sicura e avanza a passi di 10 cm,
+// ognuno controllato con collide(), così né la rotella veloce né altro attraversa un muro (i voli degli eventi sono esclusi: window.__walkFree).
+let wSafe=null;
+function walkGuard(){
+  const p=walk.pos;
+  if(mode!=='walk'||(window.__walkFree&&window.__walkFree())){wSafe=null;return;}
+  if(!wSafe){collide(p);wSafe={x:p.x,y:p.y};return;}
+  const dx=p.x-wSafe.x,dy=p.y-wSafe.y,d=Math.hypot(dx,dy);
+  if(d>2.5)collide(p);   // salto voluto (ingresso in una stanza): basta che l'arrivo sia dentro
+  else if(d>1e-4){const q={x:wSafe.x,y:wSafe.y},n=Math.ceil(d/0.1);for(let i=0;i<n;i++){q.x+=dx/n;q.y+=dy/n;collide(q);}p.x=q.x;p.y=q.y;}
+  wSafe.x=p.x;wSafe.y=p.y;
+}
+function applyWalk(){walkGuard();camera.position.copy(walk.pos);camera.lookAt(walk.pos.clone().add(dirOf(walk.yaw,walk.pitch)));}
 function setModeBase(m){
   if(m===mode)return;
   const wasWalk=mode==='walk';
@@ -713,7 +725,7 @@ let selRoom=null,down=null;
 canvas.addEventListener('pointermove',e=>{
   if(mode!=='edificio'||(e.buttons&&e.buttons!==0)){$tipHide();return;}
   const r=pickRoom(e);const t=$('tip');
-  if(r){t.hidden=false;t.textContent=(r.title||r.label);t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';canvas.style.cursor='pointer';}
+  if(r){t.hidden=false;{const n=(r.title||r.label);if(t.dataset.n!==n){t.dataset.n=n;t.innerHTML='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>';t.appendChild(document.createTextNode(n));}}t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';canvas.style.cursor='pointer';}
   else{t.hidden=true;canvas.style.cursor='';}
 });
 canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};});
@@ -905,7 +917,7 @@ function tick(now){
   uSoft.value=sf;uEd.value=mode==='edificio'?1:0;{const ge=mode==='edificio'?Math.round((0.4+0.6*sf)*10)/10:1;if(ge!==gEd){gEd=ge;for(const k in rooms)applyRoom(rooms[k]);}}const tr=sf>0.03;
   const lod=1-0.92*sf;if(Math.abs(lod-gLod)>0.03||(lod===1&&gLod!==1)){gLod=lod;for(const k in rooms)applyRoom(rooms[k]);}
   if(tr!==lastTr){lastTr=tr;for(const m of allMats){m.transparent=tr;m.depthWrite=!tr;m.needsUpdate=true;}}
-  if(!hidden3d()&&!window.pgOpen&&!(window.archOpen&&!window.archFly&&(window.archHover||window.archHold)))renderer.render(scene,camera);window.__subLum&&window.__subLum();
+  {const dr=!hidden3d()&&!window.pgOpen&&!(window.archOpen&&!window.archFly&&(window.archHover||window.archHold));if(dr)renderer.render(scene,camera);window.__subLum&&window.__subLum(dr);}
   frames++;acc+=dt;
   if(acc>=0.5){$('fps').textContent=Math.round(frames/acc)+' fps';frames=0;acc=0;}
 }

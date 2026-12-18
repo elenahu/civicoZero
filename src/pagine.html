@@ -1,7 +1,7 @@
 
 <section id="pChi" class="pg" hidden aria-label="Chi siamo">
   <div class="chi">
-    <h1>CIVICOZERO è un progetto dedicato <br>alla <em>ricostruzione</em> degli spazi di controcultura di Milano e alla riattivazione partecipativa della loro <em>memoria</em>.</h1>
+    <h1>CIVICOZERO è un progetto dedicato <br>alla <em>ricostruzione</em> degli spazi di controcultura di Milano e alla riattivazione partecipativa della loro <em>memoria</em></h1>
     <p class="chis">Raccogliamo fotografie, video, testimonianze e materiali d’archivio provenienti da chi ha contribuito a rendere vivi questi spazi.</p>
     <div class="chig">
       <div><h2>01. Preservare la memoria</h2><p>Raccogliere e valorizzare fotografie, video, testimonianze e documenti per conservare le tracce di luoghi che rischiano di scomparire dalla memoria collettiva.</p></div>
@@ -15,52 +15,50 @@
   <div class="ptk" id="pTk"><div class="pstg" id="pSt">
   <canvas id="pGl" aria-hidden="true"></canvas><div class="pgr" id="pGr"></div>
   <div class="ps p0"><h1>Le tue <em>memorie</em> contribuiscono a <em>ricostruire</em> questi spazi.</h1></div>
-  <div class="ps p1"><p class="ptx">Hai frequentato uno dei centri di controcultura sgomberati?<br>Hai fotografie o video che ne documentano gli ambienti, le attività e i momenti di vita?</p></div>
-  <div class="ps p2"><p class="ptx">Puoi condividere i tuoi materiali e contribuire alla ricostruzione digitale degli spazi. Immagini e video entreranno a far parte di un archivio collettivo navigabile e potranno essere utilizzati per mantenere viva la memoria di questi luoghi.</p><button type="button" class="pgo pini" id="pIni"><svg class="ar" viewBox="0 0 7 7" aria-hidden="true"><use href="#ic-ar"/></svg>Inizia</button></div>
+  <div class="ps p1"><p class="ptx"><span class="psb">Hai frequentato uno dei centri di controcultura sgomberati?<br>Hai fotografie o video che ne documentano gli ambienti, le attività e i momenti di vita?</span></p></div>
+  <div class="ps p2"><p class="ptx"><span class="psb">Puoi condividere i tuoi materiali e contribuire alla ricostruzione digitale degli spazi.<br>Immagini e video entreranno a far parte di un archivio collettivo navigabile e potranno essere utilizzati per mantenere viva la memoria di questi luoghi.</span></p></div>
   <div class="ps p3">
     <h1 class="pt">In quale centro sociale si è tenuto l’evento?</h1>
-    <p class="psu">Non trovi il luogo? <button type="button" class="pgo" id="pNuovo"><svg class="ar" viewBox="0 0 7 7" aria-hidden="true"><use href="#ic-ar"/></svg><span>Segnalane uno nuovo</span></button></p>
-    <label class="pse"><input id="pCerca" type="text" autocomplete="off" spellcheck="false" maxlength="80" placeholder="Cerca un centro sociale…" aria-label="Cerca un centro sociale"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M12.145 12.145C11.5569 12.7331 10.8587 13.1996 10.0903 13.5179C9.32193 13.8362 8.49837 14 7.66667 14C5.98696 14 4.37605 13.3327 3.18832 12.145C2.00059 10.9573 1.33333 9.34637 1.33333 7.66667C1.33333 5.98696 2.00059 4.37605 3.18832 3.18832C4.37605 2.00059 5.98696 1.33333 7.66667 1.33333C8.49837 1.33333 9.32193 1.49715 10.0903 1.81543C10.8587 2.13371 11.5569 2.60022 12.145 3.18832C12.7331 3.77643 13.1996 4.47461 13.5179 5.243C13.8362 6.0114 14 6.83496 14 7.66667C14 8.49837 13.8362 9.32193 13.5179 10.0903C13.1996 10.8587 12.7331 11.5569 12.145 12.145ZM12.145 12.145L14.6667 14.6667" stroke="#AAAAAA" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
+    <p class="psu psg">Non trovi il luogo? <button type="button" class="pgo" id="pNuovo"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg><span>Segnala un nuovo centro sociale</span></button></p>
+    <label class="pse"><svg viewBox="0 0 10 10.2" aria-hidden="true"><circle cx="4.1" cy="4.1" r="3.3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M6.5 6.6l2.9 3" stroke="currentColor" stroke-width="1.1"/></svg><input id="pCerca" type="text" autocomplete="off" spellcheck="false" maxlength="80" placeholder="Cerca il centro sociale" aria-label="Cerca il centro sociale"></label>
     <div class="plh" id="pTes"></div>
     <div class="pli"><div id="pLista" role="listbox" aria-label="Centri sociali"></div></div>
   </div>
   <div class="ps p4">
     <h1 class="pt">In quale stanza?</h1>
-    <p class="psu">Carica le tue foto e video dei momenti migliori</p>
+    <p class="psu psg">Non trovi la stanza? <button type="button" class="pgo" id="pNuovaSt"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg><span>Segnala una nuova stanza in Macao</span></button></p>
     <div class="ppi" id="pPianta"></div>
   </div>
   <div class="ps p5"><div id="pMod">
     <h1 class="pt">Ricostruisci</h1>
-    <p class="psu">Carica le tue foto e video dei momenti migliori</p>
+    <p class="psu psg">Carica le tue foto e video dei momenti migliori</p>
     <form class="pf" id="pForm" novalidate>
       <div class="pfa">
-        <h2>MATERIALE</h2>
-        <label class="pdr" id="pDrop"><input type="file" id="pFile" multiple accept=".jpg,.jpeg,.png,.heic,.mp4,.mov"><svg width="25" height="25" viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M12.5 3.125V15.625M7.29167 8.33333L12.5 3.125L17.7083 8.33333M21.875 15.625V19.7917C21.875 20.3442 21.6555 20.8741 21.2648 21.2648C20.8741 21.6555 20.3442 21.875 19.7917 21.875H5.20833C4.6558 21.875 4.12589 21.6555 3.73519 21.2648C3.34449 20.8741 3.125 20.3442 3.125 19.7917V15.625" stroke="#808080" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Trascina qui foto o video</b><span>oppure clicca per sfogliare i file</span><i>JPG/PNG/HEIC/MP4/MOV<br>max 200 MB</i></label>
+        <h2>Materiale</h2>
+        <label class="pdr" id="pDrop"><input type="file" id="pFile" multiple accept=".jpg,.jpeg,.png,.heic,.mp4,.mov"><span class="pdt"><svg width="25" height="25" viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M12.5 3.125V15.625M7.29167 8.33333L12.5 3.125L17.7083 8.33333M21.875 15.625V19.7917C21.875 20.3442 21.6555 20.8741 21.2648 21.2648C20.8741 21.6555 20.3442 21.875 19.7917 21.875H5.20833C4.6558 21.875 4.12589 21.6555 3.73519 21.2648C3.34449 20.8741 3.125 20.3442 3.125 19.7917V15.625" stroke="#808080" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Trascina qui foto o video</b><small>Oppure clicca per sfogliare i file</small></span></span><i>JPG/PNG/HEIC/MP4/MOV<br>max 200 MB</i></label>
         <p class="pfe" id="pFErr" role="alert" hidden></p>
         <h3 id="pFTit" hidden></h3>
         <div id="pFiles"></div>
       </div>
       <div class="pfb">
-        <h2>DETTAGLI</h2>
-        <h3>Centro sociale <em>*</em></h3>
-        <button type="button" class="pluo" id="pLuogo"><span>→ <b></b></span><i></i></button>
-        <h3><label for="pEv">Evento</label> <em>*</em></h3>
-        <div class="pco"><input id="pEv" type="text" autocomplete="off" maxlength="160" placeholder="Seleziona o scrivi l’evento"><button type="button" id="pEvB" aria-label="Mostra gli eventi conosciuti"><svg width="16.4545" height="9.75" viewBox="0 0 16.4545 9.75" aria-hidden="true"><path d="M8.22724 0L16.4545 9.75H0L8.22724 0Z" fill="#C50A0A"/></svg></button><div id="pEvL" hidden></div></div>
-        <p class="pno">Aggiungi nome e anno se li ricordi (es. Festa del 1° maggio, 1999)</p>
+        <h3>Centro sociale<em>*</em></h3>
+        <div class="pluo" id="pLuogo"></div>
+        <h3><label for="pEv">Evento</label><em>*</em></h3>
+        <div class="pco"><input id="pEv" type="text" autocomplete="off" maxlength="160" placeholder="Tipologia evento"><button type="button" id="pEvB" aria-label="Mostra gli eventi conosciuti"><svg class="tr" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-giu"/></svg></button><div id="pEvL" hidden></div></div>
         <div class="pdu">
-          <div><h3><label for="pData">Data dell’evento</label> <small>(opzionale)</small></h3><input id="pData" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="GG / MM / AAAA"></div>
-          <div><h3><label for="pAut">Autore del materiale</label> <small>(opzionale)</small></h3><input id="pAut" type="text" autocomplete="off" maxlength="80" placeholder="Nome o anonimo"></div>
+          <div><h3><label for="pData">Data dell’evento</label> <small>(opzionale)</small></h3><input id="pData" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="gg/mm/aaaa"><i class="pic"><svg class="tr" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-giu"/></svg></i></div>
+          <div><h3><label for="pAut">Autore</label> <small>(opzionale)</small></h3><input id="pAut" type="text" autocomplete="off" maxlength="80" placeholder="Nome o anonimo"><i class="pic"><svg class="tr" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-giu"/></svg></i></div>
         </div>
         <h3><label for="pRic">Il tuo ricordo</label> <small>(opzionale)</small></h3>
         <textarea id="pRic" maxlength="3000" placeholder="Racconta cosa è successo, chi c’era,&#10;cosa ricordi di quella serata…"></textarea>
         <label class="pch"><input type="checkbox" id="pOk"><span></span>Sono l’autore del materiale o ho il permesso di condividerlo.</label>
         <p class="pno">Il materiale sarà verificato prima della pubblicazione. Nessun account richiesto.</p>
-        <button type="submit" class="pgo pinv" id="pInvia"><svg class="ar" viewBox="0 0 7 7" aria-hidden="true"><use href="#ic-ar"/></svg>Invia</button>
+        <button type="submit" class="pgo pinv on" id="pInvia"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>Invia</button>
       </div>
     </form>
   </div></div>
-  <div class="ps p6"><h1><em>Grazie</em></h1><p class="ptx">Il materiale sarà verificato prima della pubblicazione.</p></div>
-  <button type="button" class="pgo pav" id="pAv"><svg class="ar" viewBox="0 0 7 7" aria-hidden="true"><use href="#ic-ar"/></svg>Avanti</button>
+  <div class="ps p6"><h1>Inviato</h1><p class="ptx"><span class="psb">Il materiale sarà verificato prima della pubblicazione.</span></p></div>
+  <button type="button" class="pgo pav" id="pAv"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>Avanti</button>
   <div class="iscr" id="pScr">Scorri per continuare</div>
   </div></div>
 </section>

@@ -5,13 +5,17 @@
 // e data/eventi/originali/. Si accende con "Eventi" nella barra.
 (function(){
 const EV={g:null,list:[],on:false,raf:0,loading:null,cur:null,focus:null,idx:-1,tw:null,dim:0,dimV:0,fov0:null};
+window.__walkFree=()=>!!(EV.tw||EV.focus||EV.backTo!=null);   // voli e inquadrature degli eventi: posizione decisa qui, il controllo dei muri (walkGuard) si riprende dopo
 // distanze in metri: prima la cornice rossa, poi le particelle, sempre più nitide avvicinandosi
 const EV_CORN_VIA=9,EV_CORN_PIENA=6.5;   // la cornice comincia ad apparire / è piena
 const EV_LONTANO=6,EV_PIENO=2.5;      // le particelle cominciano ad apparire / sono piene
-const EV_CLIC=EV_LONTANO;               // da qui in poi si può cliccare dentro (più lontano il clic fa camminare)
+const EV_CLIC=EV_LONTANO;
+const EV_ALTO=0.4;   // eventi sulla balconata: dalla sala sono lontani e in alto, quindi si vedono già da 2,5 volte più lontano               // da qui in poi si può cliccare dentro (più lontano il clic fa camminare)
 const EV_PASSI=2.5;                     // entrati nella stanza, cornici e contenuti aspettano due clic per muoversi, o questi metri con tasti e rotella
 const EV_VIA=3,EV_VIA_PASSI=4.5,EV_VIA_T=2.5; // usciti da un evento continua a vedersi e sentirsi; si lascia dopo questi metri di distanza in più, o di cammino, o secondi fuori dall'inquadratura
 const EV_CORNICE=1;
+const EV_DIRADA=false;   // true = da lontano si tolgono punti a caso (com'era); i video nuovi sono già radi
+const EV_FONDO=0;   // fondo scuro dietro le figure a punti: 0 = niente (le figure restano solo punti), 1 = come prima
 const EV_GUARDO=1.55,EV_GUARDO_VIA=1.95;   // camminando: evento "che si sta guardando" entro questa distanza (in DF) e inquadrato; oltre la seconda non più. Le sue righe compaiono nella barra senza cliccarlo
 // "Mostra eventi": si vedono tutti, cornici e contenuti; più sono lontani più sono trasparenti, fino a un minimo
 const EV_TUTTI_VIA=13,EV_TUTTI_PIENO=3,EV_TUTTI_MIN=0.5,EV_TUTTI_CORN=0.45; // metri: oltre il primo valore opacità minima, entro il secondo piena; minimo di particelle e cornici
@@ -110,20 +114,23 @@ function evMake(e){
     vertexShader:`varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
     fragmentShader:`uniform sampler2D map;uniform float op,dens,pieno;uniform vec2 res,sh;varying vec2 vU;
     float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
-    void main(){if(h(floor(vU*res/2.0))>dens)discard; // da lontano restano pochi punti, vicino tutti
+    void main(){if(${EV_DIRADA?'true':'false'}&&h(floor(vU*res/2.0))>dens)discard; // (spento) da lontano restavano pochi punti: i video nuovi sono già radi
     vec2 u=vec2(vU.x+sh.x/res.x,vU.y-sh.y/res.y); // spostamento che lo tiene allineato all'originale fermo
     if(u.x<0.0||u.x>1.0||u.y<0.0||u.y>1.0)discard;
     vec3 c=texture2D(map,vec2(u.x,0.5+u.y*0.5)).rgb;float a=texture2D(map,vec2(u.x,u.y*0.5)).r;
-    a=smoothstep(0.1,0.6,a);
+    a=smoothstep(0.02,0.3,a); // soglia bassa: le particelle piccole e morbide hanno poca alfa e altrimenti sparirebbero
     float b=0.0; // davanti all'evento: fondo scuro solo dietro alla sagoma (media dei punti intorno), così lo spazio non la attraversa
     if(pieno>0.0){for(int i=0;i<16;i++){float t=float(i)*2.39996,q=sqrt((float(i)+0.5)/16.0)*9.0;vec2 w=clamp(u+vec2(cos(t),sin(t))*q/res,0.0,1.0);b+=texture2D(map,vec2(w.x,w.y*0.5)).r;}
-      b=smoothstep(0.1,0.4,b/16.0)*pieno*0.85;}
+      b=smoothstep(0.1,0.4,b/16.0)*pieno*0.85*${EV_FONDO.toFixed(3)};}
     float o=a+b*(1.0-a);if(o*op<0.01)discard;gl_FragColor=vec4(mix(vec3(0.07),c*1.15,a/o),o*op);}`});
   const s=v.altezza_m/v.h,ay=v.aspetto_y||1,W=v.w*s,H=v.h*s*ay; // aspetto_y: per i video stirati in verticale
   const mesh=new THREE.Mesh(new THREE.PlaneGeometry(W,H),m);mesh.renderOrder=5;mesh.frustumCulled=false;
   // il piano guarda verso la camera originale (orientamento_yaw); il pixel (cx,piedi) va sul punto della figura
   const th=f.orientamento_yaw*Math.PI/180;
   const r=new THREE.Vector3(-Math.sin(th),Math.cos(th),0),up=new THREE.Vector3(0,0,1),n=new THREE.Vector3(Math.cos(th),Math.sin(th),0);
+  // video ripresi dall'alto: il piano si inclina verso il pavimento (inclinazione in gradi: 0 = in piedi, 90 = steso, rivolto in su)
+  if(v.inclinazione){const t=v.inclinazione*Math.PI/180,z=new THREE.Vector3(0,0,1),n0=n.clone();
+    up.copy(z).multiplyScalar(Math.cos(t)).addScaledVector(n0,-Math.sin(t));n.copy(z).multiplyScalar(Math.sin(t)).addScaledVector(n0,Math.cos(t));}
   const lx=(v.cx-v.w/2)*s,ly=(v.h/2-v.piedi)*s*ay;
   const p=new THREE.Vector3(f.x,f.y,f.z).addScaledVector(r,-lx).addScaledVector(up,-ly);
   mesh.matrixAutoUpdate=false;mesh.matrix.makeBasis(r,up,n).setPosition(p);
@@ -139,7 +146,7 @@ function evMake(e){
     rect={M:mesh.matrix.clone().multiply(L),W:rw*s,H:rh*s*ay,tx:txm,ty:tym};}
   const fr=evCornice(rect.W,rect.H);fr.matrixAutoUpdate=false;fr.matrix.copy(rect.M);fr.frustumCulled=false;fr.renderOrder=6;
   const hit=new THREE.Mesh(new THREE.PlaneGeometry(rect.W,rect.H),new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));hit.matrixAutoUpdate=false;hit.matrix.copy(rect.M);hit.visible=false;
-  return {u:'data/eventi/'+v.file,hit,fr,rect,id:e.id,cam:e.camera,cap:e.didascalia||null,orig:(e.originale&&e.originale.file)?e.originale:null,pv:e.video,foot:new THREE.Vector3(f.x,f.y,f.z),vid,mesh,m,op:0,ax:f.x,ay:f.y,d:1e9,dn:1e9,df:3,l:0,s:9};
+  return {u:'data/eventi/'+v.file,alto:!!e.balconata,hit,fr,rect,id:e.id,cam:e.camera,cap:e.didascalia||null,orig:(e.originale&&e.originale.file)?e.originale:null,pv:e.video,foot:new THREE.Vector3(f.x,f.y,f.z),vid,mesh,m,op:0,ax:f.x,ay:f.y,d:1e9,dn:1e9,df:3,l:0,s:9};
 }
 function evBuild(){
   if(EV.loading)return EV.loading;
@@ -153,7 +160,7 @@ function evBuild(){
 const _evP=new THREE.Vector3();
 function evDist(){ // distanza (in pianta) di chi naviga da ogni evento
   const G=EV.g.parent;G.updateMatrixWorld();_evP.copy(camera.position);G.worldToLocal(_evP);
-  for(const x of EV.list){x.d=Math.hypot(x.ax-_evP.x,x.ay-_evP.y);x.df=evDF(x);x.dn=x.d/Math.max(1,Math.min(1.6,x.df/2.8));[x.l,x.s]=evLoc(x,camera.position.x,camera.position.y);}   // dn = distanza che decide la visibilità: i contenuti grandi si vedono da più lontano
+  for(const x of EV.list){x.d=Math.hypot(x.ax-_evP.x,x.ay-_evP.y);x.df=evDF(x);x.dn=x.d/Math.max(1,Math.min(1.6,x.df/2.8));if(x.alto)x.dn*=EV_ALTO;[x.l,x.s]=evLoc(x,camera.position.x,camera.position.y);}   // dn = distanza che decide la visibilità: i contenuti grandi si vedono da più lontano
 }
 function evLasciato(x,dt){ // dopo l'uscita: ci si è allontanati, o il riquadro non è più inquadrato da un secondo
   const s=EV.esc;if(!s)return false;
@@ -192,8 +199,8 @@ function evStep(dt){ // chiamata a ogni fotogramma da siteTick
       x.t=t;x.op+=(t-x.op)*0.08;if(Math.abs(t-x.op)<0.004)x.op=t;
       if(x.orig&&x.op>0){const tr=evTrack(x.orig,x.vid.currentTime);x.m.uniforms.sh.value.set(tr[0]-x.rect.tx,tr[1]-x.rect.ty);}
       x.m.uniforms.op.value=x.op;x.m.uniforms.dens.value=tutti?1:0.35+0.65*Math.min(1,x.op*1.6);x.mesh.visible=x.op>0;x.m.depthTest=x!==EV.focus&&x!==EV.sel&&!tutti;{const u=x.m.uniforms.pieno,w=x===EV.focus&&(!EV.tw||EV.tw.t>0.8)?1:tutti?0.8*(1-evLiscio(6,2.5,x.d)):0;u.value+=(w-u.value)*0.08;if(Math.abs(w-u.value)<0.01)u.value=w;}   // davanti a un evento la figura sta sopra ai punti della stanza, altrimenti si perde
-      // cornici: con "Mostra eventi" tutte, altrimenti solo quelle vicine; davanti a un evento nessuna. Sotto il mouse = più spessa
-      const fo=!EV.on||EV.focus?0:window.evArc?(x===EV.solo?EV_CORNICE:0):EV_CORNICE*vic*Math.max(tn,tutti?evTuttiOp(x.dn,EV_TUTTI_CORN):evFrOp(x.dn));const fu=x.fr.material.uniforms;fu.px.value+=((x===EV.hov?3:1.2)*renderer.getPixelRatio()-fu.px.value)*0.25;fu.op.value+=(fo-fu.op.value)*0.08;x.fr.visible=fu.op.value>0.003;
+      // cornici rosse: sempre tutte (Figma 1929:293), tranne attraversandole e davanti a un evento. Sottili (mai meno di un pixel vero, se no il tratto si spezza); sotto il mouse più spesse
+      const fo=!EV.on||EV.focus?0:window.evArc?(x===EV.solo?EV_CORNICE:0):EV_CORNICE*evVicino(x);const fu=x.fr.material.uniforms;fu.px.value+=(Math.max(1,(x===EV.hov?2.2:0.55)*renderer.getPixelRatio())-fu.px.value)*0.25;fu.op.value+=(fo-fu.op.value)*0.08;x.fr.visible=fu.op.value>0.003;
       const fermo=x.op===0||(EV.tw&&EV.focus&&x!==EV.focus)||(EV.og&&x!==act&&x.frame&&x.frame.op>=x.op-0.01);   // in volo gira solo il video verso cui si va
       if(!fermo&&x.vid.paused&&x.vid._u)x.vid.play().catch(()=>{});
       if(fermo&&!x.vid.paused)x.vid.pause();
@@ -221,19 +228,25 @@ function evGo(x,now){ // vola nella camera da cui è stato girato il video x (no
   // camera davanti al fotogramma originale, alla distanza in cui riempie tutto lo schermo
   const R=x.rect,C=new THREE.Vector3().setFromMatrixPosition(R.M),nrm=new THREE.Vector3().setFromMatrixColumn(R.M,2).normalize();
   const hf=c.fov_orizzontale*Math.PI/180,vf=2*Math.atan(Math.tan(hf/2)/camera.aspect);
-  const D=0.995*Math.min(R.W/2/Math.tan(hf/2),R.H/2/Math.tan(vf/2));
+  const q=evRiquadro(),fw=(q[2]-q[0])/innerWidth,fh=2*Math.max(innerHeight/2-q[1],q[3]-innerHeight/2)/innerHeight;
+  const D=Math.max(R.W/2/(Math.tan(hf/2)*fw),R.H/2/(Math.tan(vf/2)*fh));   // il fotogramma sta tutto nel riquadro, con le sue proporzioni   // mai a tutto schermo: intorno si vede la stanza
   // su schermi stretti il fotogramma è tagliato ai lati: si resta sulla figura
   const ax=new THREE.Vector3().setFromMatrixColumn(R.M,0).normalize(),sx=Math.max(0,R.W/2-D*Math.tan(hf/2));
   C.addScaledVector(ax,Math.max(-sx,Math.min(sx,x.foot.clone().sub(C).dot(ax))));
-  const p=C.clone().addScaledVector(nrm,D);G.updateMatrixWorld();G.localToWorld(p);
-  const camYaw=Math.atan2(-nrm.y,-nrm.x);
+  const p=C.clone().addScaledVector(nrm,D);
+  // il bordo alto del video coincide con l'ultima riga della barra (richiesta di Elena): se il fotogramma non riempie il riquadro in altezza, sale fino al bordo alto
+  {const th=Math.tan(vf/2)*D,hh=R.H/2/th,top=innerHeight/2*(1-hh),s=top-q[1];if(s>0.5){const ay=new THREE.Vector3().setFromMatrixColumn(R.M,1).normalize();p.addScaledVector(ay,-s/(innerHeight/2)*th);}}
+  G.updateMatrixWorld();G.localToWorld(p);
+  let camYaw=Math.atan2(-nrm.y,-nrm.x),camPit=Math.asin(Math.max(-1,Math.min(1,-nrm.z)));
+  if(c&&c.fissa){p.set(c.x,c.y,c.z);G.localToWorld(p);camYaw=c.yaw*Math.PI/180;camPit=c.pitch*Math.PI/180;}   // video girato da lontano (es. dalla balconata): si va proprio lì
   if(EV.fov0===null)EV.fov0=EV.backTo||camera.fov;EV.backTo=null;
+  if(!EV.focus)EV.da=walk.pos.clone();   // da dove si è partiti: all'uscita ci si torna se il punto davanti al video non è raggiungibile a piedi
   EV.esc=null;EV.focus=EV.sel=x;const v=evFrame(x).v;evSrc(x.vid,x.u);   // se è già acceso (archivio, originale) continua da dov'è; se non si vedeva parte dall'inizio
   if(!v.paused||(now!=null&&v.currentTime>0)){if(Math.abs(x.vid.currentTime-v.currentTime)>0.3)x.vid.currentTime=v.currentTime;}
   else if(x.op===0)x.vid.currentTime=0;
   if(!window.evOpen&&!window.archOpen){EV.auto=true;window.evMenu(true,true);}   // scelto camminando: la barra mostra le sue righe, finché non ci si allontana
   EV.tw={t:0,p0:walk.pos.clone(),p1:p,y0:walk.yaw,y1:walk.yaw+evAng(camYaw-walk.yaw),
-    q0:walk.pitch,q1:0,f0:camera.fov,f1:evFov(c)};mvA=null;rotV=pitV=0;
+    q0:walk.pitch,q1:camPit,f0:camera.fov,f1:evFov(c)};mvA=null;rotV=pitV=0;   // q1: guarda in giù se il video è steso
   if(now!=null){EV.tw.t=1;evTween(0);for(const y of EV.list){y.op=y.m.uniforms.pieno.value=y===x?1:0;y.fr.material.uniforms.op.value=0;}}
 }
 function evTween(dt){ // avanza col tempo dei fotogrammi (max 50 ms l'uno): un fotogramma lento non fa saltare la camera
@@ -246,6 +259,11 @@ function evTween(dt){ // avanza col tempo dei fotogrammi (max 50 ms l'uno): un f
 // Si esce dalla vista a tutto schermo restando vicini: ci si ferma davanti, con la cornice grande ma intera (EV_USCITA = quota di schermo).
 // come: 2 = posizione e sguardo, 1 = solo posizione (si sta trascinando lo sguardo), 0 = si resta dove si è (tasti per camminare)
 const EV_USCITA=0.72;
+// riquadro del contenuto aperto (Figma 1699:3045): ai lati il margine del sito (--mg), in alto sotto alle righe del menu e in basso lo stesso. Il contenuto ci sta dentro intero, con le sue proporzioni. Px CSS [sinistra, alto, destra, basso]
+const evRiquadro=window.evRiquadro=()=>{const k=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bk'))||1,mg=16*k;
+  const t=(16+4*(14+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rg'))||1))+14-.0823*15)*k;   // sulla linea di base dell'ultima riga, dove finisce il suo highlight   // in alto sotto alle 5 righe del menu (come Figma 1699:3045), in basso lo stesso: il riquadro resta centratoconst v=t.toFixed(1)+'px';if(evRiquadro.v!==v){evRiquadro.v=v;document.documentElement.style.setProperty('--r2',v);}
+  return[mg,t,innerWidth-mg,innerHeight-t];};
+function evApri(x){if(!x)return;evGo(x);if(x.orig){evFrame(x);x.origOn=true;}}   // clic sull'etichetta: si va davanti e si vede subito l'originale
 function evUnfocus(come=2){
   if(!EV.focus&&EV.fov0===null)return;
   const x=EV.focus,volo=EV.tw&&EV.tw.t<0.7;EV.focus=null;EV.tw=null;
@@ -257,6 +275,12 @@ function evUnfocus(come=2){
     G.updateMatrixWorld();G.localToWorld(p);G.localToWorld(C);collide(p);dx=p.x-walk.pos.x;dy=p.y-walk.pos.y;
     if(come===2){da=evAng(Math.atan2(C.y-p.y,C.x-p.x)-walk.yaw);dp=Math.atan2(C.z-z1,Math.hypot(C.x-p.x,C.y-p.y))-walk.pitch;}
   }
+  if(x&&EV.da&&(dx||dy||x.alto)){   // eventi in balconata o contro un muro: si scende di nuovo dove si era, guardando il video
+    const G=EV.g.parent,C=new THREE.Vector3().setFromMatrixPosition(x.rect.M);G.updateMatrixWorld();G.localToWorld(C);
+    const q={x:EV.da.x,y:EV.da.y},px=walk.pos.x+dx,py=walk.pos.y+dy,n=Math.ceil(Math.hypot(px-q.x,py-q.y)/0.15);
+    for(let i=0;i<n;i++){q.x+=(px-EV.da.x)/n;q.y+=(py-EV.da.y)/n;collide(q);}
+    if(x.alto||Math.hypot(px-q.x,py-q.y)>0.4){dx=EV.da.x-walk.pos.x;dy=EV.da.y-walk.pos.y;
+      if(come===2){da=evAng(Math.atan2(C.y-EV.da.y,C.x-EV.da.x)-walk.yaw);dp=Math.atan2(C.z-z1,Math.hypot(C.x-EV.da.x,C.y-EV.da.y))-walk.pitch;}else{da=dp=0;}}}
   const back=()=>{if(EV.focus)return;const t=Math.min(1,(performance.now()-T)/800),e=t*t*(3-2*t),k=e-e0;e0=e;   // a piccoli passi: si somma a quello che fa chi naviga
     walk.pos.x+=dx*k;walk.pos.y+=dy*k;walk.yaw+=da*k;walk.pitch+=dp*k;
     camera.fov=f0+(f1-f0)*e;walk.pos.z=z0+(z1-z0)*e;evProj();applyWalk();if(t<1)requestAnimationFrame(back);else{EV.backTo=null;if(x&&EV.g&&EV.g.parent){evDist();EV.esc={x:walk.pos.x,y:walk.pos.y,d:x.d,t:0};}}};
@@ -304,7 +328,7 @@ function evHit(e,largo){   // largo = vale tutta la cornice (doppio clic); altri
   if(!EV.on||EV.focus||!EV.g||!EV.g.parent||mode!=='walk')return null;
   const b=canvas.getBoundingClientRect();_evM.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);
   _evRay.setFromCamera(_evM,camera);EV.g.updateMatrixWorld(true);
-  const tutti=window.evOpen&&!EV.auto,ls=window.evArc?(EV.solo?[EV.solo]:[]):EV.list.filter(x=>(x===EV.sel||tutti||EV.vist&&x.dn<EV_CLIC)&&evVicino(x)>0.5);
+  const tutti=window.evOpen&&!EV.auto,ls=window.evArc?(EV.solo?[EV.solo]:[]):EV.list.filter(x=>evVicino(x)>0.5);
   const dz=_evRay.ray.direction.z,terra=dz<-0.03?(walk.pos.z-walk.z0)/-dz:1e9;
   let best=null,bs=1e9;
   const hh=_evRay.intersectObjects(ls.map(x=>x.hit),false).filter(h=>h.distance>=0.8&&terra>=h.distance-0.05);
@@ -313,10 +337,22 @@ function evHit(e,largo){   // largo = vale tutta la cornice (doppio clic); altri
     const x=ls.find(q=>q.hit===h.object);if(x.op<mx*0.45)continue;if(!largo&&!x.origOn&&x.rect.W/h.distance>EV_GRANDE&&!evFigura(x))continue;const a=x.rect.W*x.rect.H/(h.distance*h.distance);if(a<bs){bs=a;best=x;}}
   return best;
 }
-const evTip=document.createElement('div');evTip.id='evTip';evTip.hidden=true;document.body.appendChild(evTip);
-function evHover(x,e){EV.hov=x;evTip.hidden=!x;if(!x)return;
-  if(evTip._x!==x){evTip._x=x;evTip.innerHTML='<svg class="ar" viewBox="0 0 7 7" aria-hidden="true"><use href="#ic-ar"/></svg>';const i=document.createElement('i');i.textContent='Doppio clic per aprire';evTip.append(x.cap&&x.cap.titolo||'Evento',i);}
-  const w=evTip.offsetWidth;evTip.style.transform='translate('+Math.round(Math.min(e.clientX+16,innerWidth-w-16))+'px,'+Math.round(e.clientY+18)+'px)';}
+const evTip=document.createElement('div');evTip.id='evLab';evTip.hidden=true;document.body.appendChild(evTip);
+evTip.innerHTML='<button type="button" class="eg"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>Guarda</button>';
+let evLabOn=false;window.evSopra=false;   // mouse su un contenuto o sul suo bottone: la stanza non gira da sola (rotazione automatica in site_layer)evTip.addEventListener('pointerenter',()=>{evLabOn=true;});evTip.addEventListener('pointerleave',()=>{evLabOn=false;});
+evTip.addEventListener('pointerdown',e=>e.stopPropagation());
+evTip.addEventListener('click',e=>{e.stopPropagation();const x=EV.hov;evLabOn=false;evVia();if(x)evApri(x);});
+const _evC=new THREE.Vector3();
+function evCentro(x){ // centro della cornice sullo schermo (px)
+  const b=canvas.getBoundingClientRect();_evC.set(0,0,0).applyMatrix4(x.fr.matrixWorld).project(camera);if(_evC.z>1)return null;
+  return[(_evC.x+1)/2*b.width+b.left,(1-_evC.y)/2*b.height+b.top];}
+function evHover(x){EV.hov=x;window.evSopra=!!x;evTip.hidden=!x;if(!x)return;
+  if(evTip._x!==x){evTip._x=x;evTip.firstChild.setAttribute('aria-label','Guarda '+(x.cap&&x.cap.titolo||'il materiale'));}
+  evPosa();}
+function evPosa(){const x=EV.hov;if(!x)return;const p=evCentro(x);if(!p){evVia();return;}
+  const k=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bk'))||1,w=evTip.offsetWidth*k,h=evTip.offsetHeight*k,mg=16*k;
+  const L=Math.max(mg,Math.min(p[0]-w/2,innerWidth-w-mg)),T=Math.max(70*k,Math.min(p[1]-h/2,innerHeight-h-mg));
+  evTip.style.transform='translate('+(L/k).toFixed(1)+'px,'+(T/k).toFixed(1)+'px)';}
 // Un clic = si cammina, sempre e subito. Doppio clic dentro una cornice = si apre il contenuto (idea di Elena): così navigazione e contenuti
 // non si confondono mai. Vale quello che c'era sotto al mouse al primo clic, prima di muoversi. Il passaggio del mouse sulla figura mostra titolo e cornice spessa.
 const EV_SOSTA=0.15,EV_FERMO=10,EV_DOPPIO=400;   // secondi prima che compaia il titolo, pixel entro cui il mouse conta come fermo, ms tra i due clic
@@ -325,8 +361,9 @@ const evVia=()=>{evSo=null;evHover(null);};
 canvas.addEventListener('pointerdown',e=>{evDown={x:e.clientX,y:e.clientY,t:performance.now()};});
 addEventListener('pointermove',e=>{
   if(evDown&&e.buttons){if(Math.hypot(e.clientX-evDown.x,e.clientY-evDown.y)>4){evVia();if(EV.focus)evUnfocus(1);}return;}
+  if(e.target.closest&&e.target.closest('#evLab'))return;   // sull'etichetta resta tutto com'è
   if(e.target!==canvas||e.buttons||!EV.on||e.pointerType==='touch'){evVia();return;}
-  if(EV.hov){evSo.e=e;evHover(EV.hov,e);return;}   // se è uscito dal contenuto se ne accorge evSosta
+  if(EV.hov){evSo.e=e;return;}   // se è uscito dal contenuto se ne accorge evSosta
   if(!evSo||Math.hypot(e.clientX-evSo.x,e.clientY-evSo.y)>EV_FERMO)evSo={x:e.clientX,y:e.clientY,s:0,e};else evSo.e=e;
 },{passive:true});
 addEventListener('wheel',evVia,{passive:true});
@@ -335,28 +372,27 @@ function evSosta(dt){ // a ogni fotogramma
   if(!evSo)return;
   if(m||!EV.on||EV.focus||EV.tw){evVia();return;}
   if(evDown)return;                     // durante il clic non cambia niente
-  const x=evHit(evSo.e);evSo.s+=dt;
+  if(evLabOn){evPosa();return;}          // col mouse sull'etichetta resta quella
+  const x=evHit(evSo.e,true);evSo.s+=dt;
   if(x)idleStop();                      // col mouse su un contenuto la vista smette di girare da sola
   if(EV.hov){evSo.via=x===EV.hov?0:(evSo.via||0)+dt;if(evSo.via>0.2){const e=evSo.e;evVia();evSo={x:e.clientX,y:e.clientY,s:0,e};}}   // la figura si muove: un attimo di tolleranza
-  else if(x&&evSo.s>=EV_SOSTA)evHover(x,evSo.e);
+  else if(x&&evSo.s>=EV_SOSTA)evHover(x);
+  evPosa();
 }
 let evUno=null;                         // primo clic: dove, quando, su quale contenuto
 addEventListener('pointerup',e=>{
   const d=evDown;evDown=null;if(e.target!==canvas||e.button||!d||Math.hypot(e.clientX-d.x,e.clientY-d.y)>6){evUno=null;return;}
   if(EV.focus){cmDown=null;evUno=null;return;}   // davanti a un evento il clic non sposta: si esce trascinando, con la rotella o con i tasti
-  const u=evUno,t=performance.now();evVia();
-  if(u&&u.x&&t-u.t<EV_DOPPIO&&Math.hypot(e.clientX-u.X,e.clientY-u.Y)<16){evUno=null;cmDown=null;evGo(u.x);return;}
-  evUno={x:evHit(e,true),t,X:e.clientX,Y:e.clientY};
+  evVia();
 },true);
 // ---- righe nella barra (Figma 1735:2009, 1735:2069): titolo, freccia "Prossimo evento", modi di visualizzarlo ----
 window.evRows=g=>{
   if(rKey(rn.r)!=='salone'){const t=document.createElement('span');t.className='et';t.textContent='Nessun evento in questa stanza';rowX(g,1,[t]);return;}
   const x=EV.cur;if(!EV.on||!x||!x.cap)return;
   const t=titX(x.cap.titolo,'Esci da '+x.cap.titolo,evEsci);
-  const nx=rBtn('mr enx','',false,()=>evNext());nx.innerHTML='<i>→</i><span>Prossimo evento</span>';nx.setAttribute('aria-label','Prossimo evento');
-  rowX(g,1,[t,nx]);
-  rowX(g,2,[rBtn('mr','Visualizza nello spazio',!x.origOn,()=>{if(x.origOn)evOpenOrig();}),
-    x.orig?rBtn('mr','Visualizza originale',!!x.origOn,()=>{if(!x.origOn)evOpenOrig();}):null]);
+  rowX(g,1,[t]);
+  rowX(g,2,[rBtn('mr','Nello spazio',!x.origOn,()=>{if(x.origOn)evOpenOrig();}),
+    x.orig?rBtn('mr','Originale',!!x.origOn,()=>{if(!x.origOn)evOpenOrig();}):null]);
 };
 // il video originale compare sullo stesso piano del video a punti, allineato pixel per pixel:
 // pixel del video a punti = pixel originale*(sx,sy) + (tx,ty), con tx,ty che cambiano nel tempo (misurati, in originale.k)
@@ -365,10 +401,10 @@ function evFrame(x){
   const o=x.orig,pv=x.pv;
   const v=window.evVideo('data/eventi/'+o.file);v._x=x;
   const tex=new THREE.VideoTexture(v);tex.minFilter=THREE.LinearFilter;tex.generateMipmaps=false;
-  const m=new THREE.ShaderMaterial({uniforms:{map:{value:tex},op:{value:0}},transparent:true,depthWrite:false,depthTest:false,side:THREE.DoubleSide,   // a tutto schermo: nessun punto della stanza davanti
+  const m=new THREE.ShaderMaterial({uniforms:{map:{value:tex},op:{value:0},cl:{value:new THREE.Vector4(-1e5,-1e5,1e5,1e5)}},transparent:true,depthWrite:false,depthTest:false,side:THREE.DoubleSide,   // a tutto schermo: nessun punto della stanza davanti
     vertexShader:`varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
-    fragmentShader:`uniform sampler2D map;uniform float op;varying vec2 vU;
-    void main(){gl_FragColor=vec4(texture2D(map,vU).rgb,op);}`}); // fotogramma intero, bordi netti
+    fragmentShader:`uniform sampler2D map;uniform float op;uniform vec4 cl;varying vec2 vU;
+    void main(){if(gl_FragCoord.x<cl.x||gl_FragCoord.y<cl.y||gl_FragCoord.x>cl.z||gl_FragCoord.y>cl.w)discard;gl_FragColor=vec4(texture2D(map,vU).rgb,op);}`}); // bordi netti; cl = riquadro in px del canvas (contenuto aperto)
   const mesh=new THREE.Mesh(new THREE.PlaneGeometry(x.rect.W,x.rect.H),m);mesh.matrixAutoUpdate=false;mesh.matrix.copy(x.rect.M);
   mesh.renderOrder=4;mesh.frustumCulled=false;mesh.visible=false;
   EV.g.add(mesh);
@@ -391,6 +427,7 @@ function evOrigTick(act){
     F.v._m=og&&want>0&&!window.pgOpen&&!(EV.tw&&EV.focus&&x!==EV.focus);
     {const su=x.origOn||F.op>0,z=og?7+ord.indexOf(x)*2:7;F.mesh.renderOrder=su?z:4;x.fr.renderOrder=su?z+1:6;}   // copre le cornici degli altri
     F.op+=(want-F.op)*0.08;if(Math.abs(want-F.op)<0.004)F.op=want;
+    {const c=F.m.uniforms.cl.value;if(x===EV.focus&&!EV.tw){const q=evRiquadro(),r=renderer.getPixelRatio(),H=renderer.domElement.height;c.set(q[0]*r,H-q[3]*r,q[2]*r,H-q[1]*r);}else c.set(-1e5,-1e5,1e5,1e5);}
     F.m.uniforms.op.value=F.op;F.mesh.visible=F.op>0;if(F.op>0)EV._busy=true;
     x.m.uniforms.op.value*=1-Math.min(1,og&&x!==EV.focus?F.op/Math.max(0.02,x.op):F.op);} // con l'originale acceso i punti spariscono del tutto
 }
@@ -423,8 +460,7 @@ const evPremi=()=>{if(window.evOpen&&EV.auto)window.smartNav(()=>{EV.auto=false;
 nEv.addEventListener('click',e=>{e.stopPropagation();evPremi();});
 ['nMac','logo'].forEach(id=>$(id).addEventListener('click',()=>window.evMenu(false),true));
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
-  if(e.code==='KeyV'&&document.body.classList.contains('rnav'))evPremi();
-  else if(e.key==='Escape'&&window.evOpen){if(EV.focus)evUnfocus();else{EV.no=EV.cur;window.evMenu(false);}}});
+  if(e.key==='Escape'&&window.evOpen){if(EV.focus)evUnfocus();else{EV.no=EV.cur;window.evMenu(false);}}});
 // a ogni fotogramma: accesi solo dentro il Salone; scansione attenuata davanti a un evento
 const _evPrevTick=siteTick;
 siteTick=dt=>{
