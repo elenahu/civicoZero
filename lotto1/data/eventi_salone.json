@@ -1,0 +1,770 @@
+{
+ "_note": "Coordinate nel sistema del salone (stesso di data/salone.json): metri, z in alto, pavimento ~ -0.05. yaw in gradi, 0 = +x (est), 90 = +y (nord). orientamento_yaw = direzione verso cui guarda il piano del video (verso la camera originale).",
+ "eventi": [
+  {
+   "id": "video",
+   "file": "video.mp4",
+   "stato": "posizionato",
+   "affidabilita": "alta (colonne, angolo NO e griglia a terra combaciano)",
+   "camera": {
+    "x": 2.27,
+    "y": -7.65,
+    "z": 0.93,
+    "yaw": 124.2,
+    "pitch": 6.0,
+    "roll": -0.6,
+    "fov_orizzontale": 54.0
+   },
+   "figure": [
+    {
+     "nome": "ragazzo con giacca di pelle",
+     "x": -0.8,
+     "y": -2.3,
+     "z": -0.05,
+     "incertezza_m": 0.5,
+     "orientamento_yaw": -60.2
+    }
+   ],
+   "video": {
+    "file": "tipo.mp4",
+    "w": 1280,
+    "h": 720,
+    "cx": 784,
+    "piedi": 717,
+    "altezza_m": 2.741
+   },
+   "didascalia": {
+    "tempo": "000",
+    "fonte": "Instagram",
+    "titolo": "15.15 Macao, former Borsa del Macello",
+    "anno": "2021",
+    "url": ""
+   },
+   "originale": {
+    "file": "originali/video.mp4",
+    "w": 720,
+    "h": 404,
+    "sx": 1.7918,
+    "sy": 1.7892,
+    "k": [
+     [
+      0,
+      -6.9,
+      -0.6
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dipinto",
+   "file": "dipinto.mp4",
+   "stato": "stimato",
+   "affidabilita": "media",
+   "note": "ripreso guardando verso sud dalla porta centrale del muro nord (in asse con la sala, ~23 m dal colonnato sud); il video è ancorato al centro della base del pannello (largo ~6 m)",
+   "camera": {
+    "x": -1.55,
+    "y": 13.0,
+    "z": 1.9,
+    "yaw": -90,
+    "pitch": 0,
+    "roll": 0,
+    "fov_orizzontale": 53
+   },
+   "figure": [
+    {
+     "nome": "pannello dipinto, largo ~6 m",
+     "x": -1.55,
+     "y": 4.1,
+     "z": -0.05,
+     "orientamento_yaw": 90.0,
+     "incertezza_m": 1.5
+    },
+    {
+     "nome": "pittore (seduto)",
+     "x": -2.3,
+     "y": 5.7,
+     "z": -0.05,
+     "orientamento_yaw": 84.1,
+     "incertezza_m": 1.5
+    }
+   ],
+   "video": {
+    "file": "dipinto.mp4",
+    "w": 980,
+    "h": 720,
+    "cx": 492,
+    "piedi": 642,
+    "altezza_m": 6.45,
+    "aspetto_y": 0.75
+   },
+   "didascalia": {
+    "tempo": "000",
+    "fonte": "YouTube",
+    "titolo": "RSAO #2 un trio di musica strana",
+    "anno": "2014",
+    "url": ""
+   },
+   "originale": {
+    "file": "originali/dipinto.mp4",
+    "w": 640,
+    "h": 360,
+    "sx": 1.5,
+    "sy": 2.0,
+    "k": [
+     [
+      0,
+      10.1,
+      0.1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "chitarra",
+   "file": "chitarra.mp4",
+   "stato": "stimato",
+   "affidabilita": "bassa",
+   "note": "palco spostato verso il centro rispetto all'angolo nord-est (piano palco ~0,5 m); posizione scelta per la leggibilità, non ricavata dal video",
+   "camera": {
+    "x": 1.5,
+    "y": 3.0,
+    "z": 1.5,
+    "yaw": 45,
+    "pitch": 5,
+    "roll": 0,
+    "fov_orizzontale": 55
+   },
+   "figure": [
+    {
+     "nome": "chitarrista",
+     "x": 4.5,
+     "y": 6.2,
+     "z": 0.5,
+     "orientamento_yaw": -133.2,
+     "incertezza_m": 3
+    },
+    {
+     "nome": "batteria",
+     "x": 5.3,
+     "y": 5.2,
+     "z": 0.5,
+     "orientamento_yaw": -149.9,
+     "incertezza_m": 3
+    }
+   ],
+   "video": {
+    "file": "chitarra.mp4",
+    "w": 980,
+    "h": 720,
+    "cx": 566,
+    "piedi": 713,
+    "altezza_m": 2.837,
+    "aspetto_y": 0.7472
+   },
+   "didascalia": {
+    "tempo": "000",
+    "fonte": "YouTube",
+    "titolo": "Atsushi Tsuyama solo Macao",
+    "anno": "2014",
+    "url": ""
+   },
+   "originale": {
+    "file": "originali/chitarra.mp4",
+    "w": 640,
+    "h": 360,
+    "sx": 1.4956,
+    "sy": 2.0015,
+    "k": [
+     [
+      0,
+      11.8,
+      2.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tango2",
+   "file": "tango2.mp4",
+   "stato": "stimato",
+   "affidabilita": "media",
+   "note": "colonnato ovest visto in diagonale; colonne e scaffali di pallet allineati al lato ovest",
+   "camera": {
+    "x": -0.75,
+    "y": 6.76,
+    "z": 1.3,
+    "yaw": 210,
+    "pitch": 0,
+    "roll": 0,
+    "fov_orizzontale": 62
+   },
+   "figure": [
+    {
+     "nome": "coppia di ballerini",
+     "x": -6.0,
+     "y": 4.8,
+     "z": -0.05,
+     "orientamento_yaw": 20.5,
+     "incertezza_m": 1.5
+    }
+   ],
+   "video": {
+    "file": "tango2.mp4",
+    "w": 980,
+    "h": 720,
+    "cx": 614,
+    "piedi": 574,
+    "altezza_m": 3.84,
+    "aspetto_y": 0.75
+   },
+   "didascalia": {
+    "tempo": "000",
+    "fonte": "YouTube",
+    "titolo": "Tango Macao #29 - Luciana Muzio & Carlo Feller",
+    "anno": "2018",
+    "url": ""
+   },
+   "originale": {
+    "file": "originali/tango2.mp4",
+    "w": 640,
+    "h": 360,
+    "sx": 1.5,
+    "sy": 2.0,
+    "k": [
+     [
+      0,
+      10.0,
+      0.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tango1",
+   "file": "tango1.mp4",
+   "stato": "stimato",
+   "affidabilita": "bassa",
+   "note": "pista nella metà est della sala, ripresa verso nord (scritta MACAO sul parapetto); spostata per non sovrapporsi a video.mp4",
+   "camera": {
+    "x": 4.3,
+    "y": -4.0,
+    "z": 1.2,
+    "yaw": 90,
+    "pitch": 3,
+    "roll": 0,
+    "fov_orizzontale": 60
+   },
+   "figure": [
+    {
+     "nome": "coppie in primo piano",
+     "x": 4.0,
+     "y": -1.0,
+     "z": -0.05,
+     "orientamento_yaw": -84.3,
+     "incertezza_m": 3
+    },
+    {
+     "nome": "coppie sullo sfondo",
+     "x": 4.8,
+     "y": 2.5,
+     "z": -0.05,
+     "orientamento_yaw": -94.4,
+     "incertezza_m": 3
+    }
+   ],
+   "video": {
+    "file": "tango1.mp4",
+    "w": 960,
+    "h": 720,
+    "cx": 493,
+    "piedi": 659,
+    "altezza_m": 2.27,
+    "aspetto_y": 1
+   },
+   "didascalia": {
+    "tempo": "000",
+    "fonte": "YouTube",
+    "titolo": "MILONGA MACAO: LUNEDI' 27 MAGGIO 2013",
+    "anno": "2013",
+    "url": ""
+   },
+   "originale": {
+    "file": "originali/tango1.mp4",
+    "w": 480,
+    "h": 360,
+    "sx": 2,
+    "sy": 2,
+    "k": [
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "riot",
+   "file": "riot.mp4",
+   "stato": "stimato",
+   "affidabilita": "molto bassa",
+   "note": "primi piani senza riferimenti: posizione scelta vicino al colonnato ovest, da spostare a piacere",
+   "camera": {
+    "x": -4.5,
+    "y": -1.0,
+    "z": 1.4,
+    "yaw": 180,
+    "pitch": 0,
+    "roll": 0,
+    "fov_orizzontale": 50
+   },
+   "figure": [
+    {
+     "nome": "ragazza con passamontagna",
+     "x": -7.0,
+     "y": -0.8,
+     "z": -0.05,
+     "orientamento_yaw": -4.6,
+     "incertezza_m": 5
+    },
+    {
+     "nome": "persona con asta",
+     "x": -7.8,
+     "y": -1.8,
+     "z": -0.05,
+     "orientamento_yaw": 13.6,
+     "incertezza_m": 5
+    }
+   ],
+   "video": {
+    "file": "riot.mp4",
+    "w": 980,
+    "h": 720,
+    "cx": 396,
+    "piedi": 714,
+    "altezza_m": 3.472,
+    "aspetto_y": 0.7489
+   },
+   "didascalia": {
+    "tempo": "000",
+    "fonte": "YouTube",
+    "titolo": "Pussy Riot - Una preghiera per la libertà",
+    "anno": "2012",
+    "url": ""
+   },
+   "originale": {
+    "file": "originali/riot.mp4",
+    "w": 640,
+    "h": 360,
+    "sx": 1.4989,
+    "sy": 2.0016,
+    "k": [
+     [
+      0,
+      10.5,
+      0.7
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bor",
+   "file": "bor.mp4",
+   "stato": "stimato",
+   "affidabilita": "molto bassa",
+   "note": "ripreso dalla balconata nord: video raddrizzato su un piano quasi orizzontale (75°) attorno al tavolo, accanto all'angolo nord-ovest del quadrato di griglia; dalla camera della balconata coincide con l'inquadratura originale",
+   "camera": {
+    "x": -12.72,
+    "y": 9.8,
+    "z": 8.3,
+    "yaw": -52.2,
+    "pitch": -31.5,
+    "roll": 0,
+    "fov_orizzontale": 21.7,
+    "fissa": true
+   },
+   "figure": [
+    {
+     "nome": "figure",
+     "x": -4.0,
+     "y": -0.5,
+     "z": 0.5,
+     "orientamento_yaw": 130.3,
+     "incertezza_m": 1.5
+    }
+   ],
+   "video": {
+    "file": "bor.mp4",
+    "w": 942,
+    "h": 1050,
+    "cx": 419,
+    "piedi": 525,
+    "altezza_m": 7.0,
+    "aspetto_y": 1,
+    "inclinazione": 75
+   },
+   "didascalia": {
+    "tempo": "000",
+    "fonte": "",
+    "titolo": "B.O.R.",
+    "anno": "",
+    "url": ""
+   },
+   "originale": {
+    "file": "originali/bor_rett.mp4",
+    "w": 942,
+    "h": 1050,
+    "sx": 1,
+    "sy": 1,
+    "k": [
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "maxwell",
+   "file": "maxwell.mp4",
+   "stato": "stimato",
+   "affidabilita": "molto bassa",
+   "note": "posizione scelta in una zona libera della sala, da sistemare",
+   "camera": {
+    "x": 2.32,
+    "y": -2.24,
+    "z": 1.6,
+    "yaw": 339.4,
+    "pitch": 0,
+    "roll": 0,
+    "fov_orizzontale": 55
+   },
+   "figure": [
+    {
+     "nome": "figure",
+     "x": 7.0,
+     "y": -4.0,
+     "z": -0.05,
+     "orientamento_yaw": 159.4,
+     "incertezza_m": 5
+    }
+   ],
+   "video": {
+    "file": "maxwell.mp4",
+    "w": 980,
+    "h": 720,
+    "cx": 568,
+    "piedi": 718,
+    "altezza_m": 3.189,
+    "aspetto_y": 0.7499
+   },
+   "didascalia": {
+    "tempo": "000",
+    "fonte": "",
+    "titolo": "Maxwell Sterling & Kenichi Iwasa",
+    "anno": "",
+    "url": ""
+   },
+   "originale": {
+    "file": "originali/maxwell.mp4",
+    "w": 848,
+    "h": 480,
+    "sx": 1.1999,
+    "sy": 1.6001,
+    "k": [
+     [
+      0,
+      -18.6,
+      -23.9
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rest",
+   "file": "rest.mp4",
+   "stato": "stimato",
+   "affidabilita": "molto bassa",
+   "note": "posizione scelta in una zona libera della sala, da sistemare",
+   "camera": {
+    "x": -0.18,
+    "y": -2.28,
+    "z": 1.6,
+    "yaw": 302.5,
+    "pitch": 0,
+    "roll": 0,
+    "fov_orizzontale": 55
+   },
+   "figure": [
+    {
+     "nome": "figure",
+     "x": 2.5,
+     "y": -6.5,
+     "z": -0.05,
+     "orientamento_yaw": 122.4,
+     "incertezza_m": 5
+    }
+   ],
+   "video": {
+    "file": "rest.mp4",
+    "w": 980,
+    "h": 720,
+    "cx": 477,
+    "piedi": 716,
+    "altezza_m": 1.916,
+    "aspetto_y": 0.7492
+   },
+   "didascalia": {
+    "tempo": "000",
+    "fonte": "",
+    "titolo": "Trailer del film “REST”",
+    "anno": "",
+    "url": ""
+   },
+   "originale": {
+    "file": "originali/rest.mp4",
+    "w": 720,
+    "h": 720,
+    "sx": 0.7487,
+    "sy": 0.9993,
+    "k": [
+     [
+      0,
+      220.4,
+      -0.4
+     ]
+    ]
+   }
+  },
+  {
+   "id": "senza_nome",
+   "file": "senza_nome.mp4",
+   "stato": "stimato",
+   "affidabilita": "molto bassa",
+   "note": "posizione scelta in una zona libera della sala, da sistemare",
+   "camera": {
+    "x": -2.8,
+    "y": -2.64,
+    "z": 1.6,
+    "yaw": 222.3,
+    "pitch": 0,
+    "roll": 0,
+    "fov_orizzontale": 55
+   },
+   "figure": [
+    {
+     "nome": "figure",
+     "x": -6.5,
+     "y": -6.0,
+     "z": -0.05,
+     "orientamento_yaw": 42.2,
+     "incertezza_m": 5
+    }
+   ],
+   "video": {
+    "file": "senza_nome.mp4",
+    "w": 980,
+    "h": 720,
+    "cx": 484,
+    "piedi": 717,
+    "altezza_m": 2.781,
+    "aspetto_y": 0.7503
+   },
+   "didascalia": {
+    "tempo": "000",
+    "fonte": "",
+    "titolo": "Kokoschka Revival",
+    "anno": "",
+    "url": ""
+   },
+   "originale": {
+    "file": "originali/senza_nome.mp4",
+    "w": 960,
+    "h": 540,
+    "sx": 1.0126,
+    "sy": 1.3496,
+    "k": [
+     [
+      0,
+      4.0,
+      -4.4
+     ]
+    ]
+   }
+  },
+  {
+   "id": "effetto",
+   "file": "effetto.mp4",
+   "stato": "stimato",
+   "affidabilita": "bassa",
+   "note": "balconata nord: camera all'estremità ovest del corridoio che guarda verso est; all'uscita si torna giù nel punto di partenza",
+   "camera": {
+    "x": -6.1,
+    "y": 10.9,
+    "z": 7.4,
+    "yaw": 0,
+    "pitch": 0,
+    "roll": 0,
+    "fov_orizzontale": 60
+   },
+   "figure": [
+    {
+     "nome": "figure",
+     "x": -5.0,
+     "y": 10.9,
+     "z": 6.5,
+     "orientamento_yaw": 180,
+     "incertezza_m": 1.5
+    }
+   ],
+   "video": {
+    "file": "effetto.mp4",
+    "w": 720,
+    "h": 1090,
+    "cx": 360,
+    "piedi": 1090,
+    "altezza_m": 1.742,
+    "aspetto_y": 0.7509
+   },
+   "didascalia": {
+    "tempo": "000",
+    "fonte": "",
+    "titolo": "Performance x disco: Effetto Della Veduta D'Insieme",
+    "anno": "",
+    "url": ""
+   },
+   "originale": {
+    "file": "originali/effetto.mp4",
+    "w": 720,
+    "h": 720,
+    "sx": 1.1266,
+    "sy": 1.5004,
+    "k": [
+     [
+      0,
+      -45.5,
+      5.3
+     ]
+    ]
+   },
+   "balconata": true
+  },
+  {
+   "id": "pugni",
+   "file": "pugni.mp4",
+   "stato": "stimato",
+   "affidabilita": "bassa",
+   "note": "balconata nord: di spalle alla ringhiera, la camera è nel corridoio e guarda verso la sala; all'uscita si torna giù nel punto di partenza",
+   "camera": {
+    "x": 3.0,
+    "y": 11.0,
+    "z": 7.4,
+    "yaw": -90,
+    "pitch": -3,
+    "roll": 0,
+    "fov_orizzontale": 55
+   },
+   "figure": [
+    {
+     "x": 3.0,
+     "y": 9.6,
+     "z": 7.0,
+     "orientamento_yaw": 90,
+     "nome": "figure",
+     "incertezza_m": 1.5
+    }
+   ],
+   "video": {
+    "file": "pugni.mp4",
+    "w": 1280,
+    "h": 720,
+    "cx": 640,
+    "piedi": 720,
+    "altezza_m": 0.58,
+    "aspetto_y": 1
+   },
+   "didascalia": {
+    "tempo": "000",
+    "fonte": "",
+    "titolo": "CINEMACELLO: I PUGNI NELLE MANI",
+    "anno": "",
+    "url": ""
+   },
+   "originale": {
+    "file": "originali/pugni.mp4",
+    "w": 640,
+    "h": 360,
+    "sx": 2,
+    "sy": 2,
+    "k": [
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "balconata": true
+  },
+  {
+   "id": "open",
+   "file": "open.mp4",
+   "stato": "stimato",
+   "affidabilita": "bassa",
+   "note": "area bar, lato ovest: bancone tra x -10,95 e -10,45 con il bordo in alto a 1,95 m nella scansione; lui è dal lato della sala, la camera dietro il bancone; il bordo del bancone del video coincide con quello della scansione",
+   "camera": {
+    "x": -11.8,
+    "y": -1.0,
+    "z": 2.2,
+    "yaw": 0,
+    "pitch": 0,
+    "roll": 0,
+    "fov_orizzontale": 50
+   },
+   "figure": [
+    {
+     "x": -10.3,
+     "y": -1.0,
+     "z": 1.81,
+     "orientamento_yaw": 180,
+     "nome": "figure",
+     "incertezza_m": 1.5
+    }
+   ],
+   "video": {
+    "file": "open.mp4",
+    "w": 1280,
+    "h": 720,
+    "cx": 640,
+    "piedi": 720,
+    "altezza_m": 0.79,
+    "aspetto_y": 1
+   },
+   "didascalia": {
+    "tempo": "000",
+    "fonte": "",
+    "titolo": "OPEN - IL FILM! NON VE NE PENTIRETE",
+    "anno": "",
+    "url": ""
+   },
+   "originale": {
+    "file": "originali/open.mp4",
+    "w": 640,
+    "h": 360,
+    "sx": 2,
+    "sy": 2,
+    "k": [
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  }
+ ],
+ "_video": "video: file in data/eventi/ (colore sopra, alfa sotto). w,h = pixel del fotogramma originale; cx,piedi = pixel che va appoggiato sul punto della prima figura; altezza_m = altezza del fotogramma in metri (regola la scala).",
+ "_didascalia": "didascalia: tempo = minutaggio nel video originale (es. '000', '1:23'); originale = video originale in data/eventi/, che parte cliccando la didascalia, allo stesso punto del video a punti.",
+ "_originale": "originale: video originale in data/eventi/originali, mostrato sullo stesso piano del video a punti. Pixel del video a punti = pixel originale * (sx,sy) + (tx,ty); k = [secondo, tx, ty] misurati confrontando i due video (si muovono perché l'inquadratura del video a punti segue la figura)."
+}
