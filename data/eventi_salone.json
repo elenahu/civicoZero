@@ -381,7 +381,8 @@
     "pitch": -31.5,
     "roll": 0,
     "fov_orizzontale": 21.7,
-    "fissa": true
+    "fissa": true,
+    "aspetto": 1
    },
    "figure": [
     {
@@ -405,9 +406,9 @@
    },
    "didascalia": {
     "tempo": "000",
-    "fonte": "",
+    "fonte": "Instagram",
     "titolo": "B.O.R.",
-    "anno": "",
+    "anno": "2020",
     "url": ""
    },
    "originale": {
@@ -422,7 +423,8 @@
       0,
       0
      ]
-    ]
+    ],
+    "piatto": "originali/bor.mp4"
    }
   },
   {
@@ -461,9 +463,9 @@
    },
    "didascalia": {
     "tempo": "000",
-    "fonte": "",
+    "fonte": "Instagram",
     "titolo": "Maxwell Sterling & Kenichi Iwasa",
-    "anno": "",
+    "anno": "2022",
     "url": ""
    },
    "originale": {
@@ -517,9 +519,9 @@
    },
    "didascalia": {
     "tempo": "000",
-    "fonte": "",
+    "fonte": "Instagram",
     "titolo": "Trailer del film “REST”",
-    "anno": "",
+    "anno": "2021",
     "url": ""
    },
    "originale": {
@@ -573,9 +575,9 @@
    },
    "didascalia": {
     "tempo": "000",
-    "fonte": "",
+    "fonte": "Instagram",
     "titolo": "Kokoschka Revival",
-    "anno": "",
+    "anno": "2020",
     "url": ""
    },
    "originale": {
@@ -629,9 +631,9 @@
    },
    "didascalia": {
     "tempo": "000",
-    "fonte": "",
+    "fonte": "Instagram",
     "titolo": "Performance x disco: Effetto Della Veduta D'Insieme",
-    "anno": "",
+    "anno": "2022",
     "url": ""
    },
    "originale": {
@@ -686,9 +688,9 @@
    },
    "didascalia": {
     "tempo": "000",
-    "fonte": "",
+    "fonte": "YouTube",
     "titolo": "CINEMACELLO: I PUGNI NELLE MANI",
-    "anno": "",
+    "anno": "2013",
     "url": ""
    },
    "originale": {
@@ -743,9 +745,9 @@
    },
    "didascalia": {
     "tempo": "000",
-    "fonte": "",
+    "fonte": "YouTube",
     "titolo": "OPEN - IL FILM! NON VE NE PENTIRETE",
-    "anno": "",
+    "anno": "2013",
     "url": ""
    },
    "originale": {
