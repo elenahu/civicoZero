@@ -88,7 +88,7 @@ body.pgo-on #sub,body.pgo-on #skip,body.pgo-on #subClose,body.pgo-on #roomHint,b
 #pLista button:hover::before,#pLista button.on::before,#pLista button:focus-visible::before{opacity:1}
 #pLista button:focus-visible{outline:none}
 #pLista button span{position:relative;overflow:hidden;text-overflow:ellipsis;min-width:0;padding:calc(1*var(--k)) 0 0 calc(15*var(--k))}
-#pLista p{margin:calc(6*var(--k)) var(--mg);padding-left:calc(15*var(--k));font-size:calc(15*var(--k))}
+#pLista p{margin:calc(6*var(--k)) var(--mg);padding-left:calc(15*var(--k));font-size:calc(16*var(--k))}
 .nu .plh,.nu .pli{display:none}
 /* stanza (1740:481) */
 .ppi{position:absolute;inset:0;pointer-events:none}
