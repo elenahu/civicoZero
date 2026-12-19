@@ -263,7 +263,7 @@ const EV_USCITA=0.72;
 const evRiquadro=window.evRiquadro=()=>{const k=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bk'))||1,mg=16*k;
   const t=(16+4*(14+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rg'))||1))+14-.0823*15)*k;   // sulla linea di base dell'ultima riga, dove finisce il suo highlight   // in alto sotto alle 5 righe del menu (come Figma 1699:3045), in basso lo stesso: il riquadro resta centratoconst v=t.toFixed(1)+'px';if(evRiquadro.v!==v){evRiquadro.v=v;document.documentElement.style.setProperty('--r2',v);}
   return[mg,t,innerWidth-mg,innerHeight-t];};
-function evApri(x){if(!x)return;evGo(x);if(x.orig){evFrame(x);x.origOn=true;}}   // clic sull'etichetta: si va davanti e si vede subito l'originale
+function evApri(x){if(!x)return;evGo(x);if(!EV.og)x.origOn=false;}   // clic su Guarda: si va davanti e si vede la versione a punti (l'originale con il bottone "Originale")
 function evUnfocus(come=2){
   if(!EV.focus&&EV.fov0===null)return;
   const x=EV.focus,volo=EV.tw&&EV.tw.t<0.7;EV.focus=null;EV.tw=null;
