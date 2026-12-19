@@ -134,6 +134,7 @@ function resize(){
   const w=window.innerWidth,h=window.innerHeight;
   renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
   uni.scale.value=h*renderer.getPixelRatio()/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)));
+  window.__ridisegna=true;   // setSize svuota il canvas: anche se la scena è ferma (archivio aperto) va ridisegnata una volta, se no resta nera
 }
 window.addEventListener('resize',resize);
 
@@ -917,7 +918,7 @@ function tick(now){
   uSoft.value=sf;uEd.value=mode==='edificio'?1:0;{const ge=mode==='edificio'?Math.round((0.4+0.6*sf)*10)/10:1;if(ge!==gEd){gEd=ge;for(const k in rooms)applyRoom(rooms[k]);}}const tr=sf>0.03;
   const lod=1-0.92*sf;if(Math.abs(lod-gLod)>0.03||(lod===1&&gLod!==1)){gLod=lod;for(const k in rooms)applyRoom(rooms[k]);}
   if(tr!==lastTr){lastTr=tr;for(const m of allMats){m.transparent=tr;m.depthWrite=!tr;m.needsUpdate=true;}}
-  {const dr=!hidden3d()&&!window.pgOpen&&!(window.archOpen&&!window.archFly&&(window.archHover||window.archHold));if(dr)renderer.render(scene,camera);window.__subLum&&window.__subLum(dr);}
+  {const dr=!hidden3d()&&!window.pgOpen&&(window.__ridisegna||!(window.archOpen&&!window.archFly&&(window.archHover||window.archHold)));window.__ridisegna=false;if(dr)renderer.render(scene,camera);window.__subLum&&window.__subLum(dr);}
   frames++;acc+=dt;
   if(acc>=0.5){$('fps').textContent=Math.round(frames/acc)+' fps';frames=0;acc=0;}
 }

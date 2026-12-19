@@ -53,10 +53,11 @@ window.smartNav2=function(mut){
   const key=e=>e.id||(e.className.replace(/\b(on|rin)\b/g,'').trim()+'|'+e.textContent);
   const bar=$('bar'),z=bar.getBoundingClientRect().width/bar.offsetWidth||1;   // #bar ha "zoom": i rettangoli sono in px dello schermo, gli spostamenti in px della barra
   const arO=e=>{const a=e.querySelector('svg.ar');return a?getComputedStyle(a).opacity:'0';};
-  const before=new Map();document.querySelectorAll(Q).forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0)before.set(key(e),{r,e,bg:getComputedStyle(e).backgroundColor,ar:arO(e)});});
+  const before=new Map();document.querySelectorAll(Q).forEach(e=>{if(e.closest('.evBx'))return;const r=e.getBoundingClientRect();if(r.width>0)before.set(key(e),{r,e,bg:getComputedStyle(e).backgroundColor,ar:arO(e)});});
   mut();
   const D={duration:300,easing:'ease-out'},now=new Set();
   document.querySelectorAll(Q).forEach(e=>{
+    if(e.closest('.evBx'))return;   // righe dentro il riquadro del contenuto: fisse, niente animazione della barra
     const r=e.getBoundingClientRect();if(!r.width||!e.animate)return;
     const k=key(e),b=before.get(k);now.add(k);
     if(!b){if(!e.id)e.animate([{opacity:0},{opacity:1}],D);return;}
@@ -96,10 +97,22 @@ function rowX(g,l,els){const d=document.createElement('div');d.className='mrow e
 function titX(txt,aria,fn){const t=rBtn('mr et',txt,false,fn);t.firstElementChild.remove();t.insertAdjacentHTML('afterbegin',CXI);t.setAttribute('aria-label',aria);return t;}   // titolo con la x
 function renderItem(g){
   const it=window.archItem;
+  if(!window.archSp&&window.evBox){window.evBox(g,{giu:[titX(it.titolo,'Chiudi '+it.titolo+' e torna all’archivio',()=>window.archBack()),
+    (it.ev||it.pos)?rBtn('mr','Nello spazio',false,()=>window.archView('sp')):null,rBtn('mr','Originale',true,()=>window.archView('og'))],rect:archRect,cornice:true,
+    lettore:()=>{const V=document.getElementById('aView');return V&&!V.hidden?V.querySelector('.ab video'):null;}});return;}
+  if(window.archSp&&window.evBox&&window.evBoxRect){window.evBox(g,{giu:[titX(it.titolo,'Chiudi '+it.titolo+' e torna all’archivio',()=>window.archBack()),
+    rBtn('mr','Nello spazio',true,()=>window.archView('sp')),rBtn('mr','Originale',false,()=>window.archView('og'))],rect:window.evBoxRect});return;}   // nello spazio: righe dentro il riquadro dell'evento, come aprendolo dalla stanza   // originale aperto: righe dentro il riquadro (Figma VIS_Og)
   rowX(g,1,[titX(it.titolo,'Chiudi '+it.titolo+' e torna all’archivio',()=>window.archBack())]);
   rowX(g,2,[(it.ev||it.pos)?rBtn('mr','Nello spazio',!!window.archSp,()=>window.archView('sp')):null,
     rBtn('mr','Originale',!window.archSp,()=>window.archView('og'))]);
 }
+function archRect(){ // riquadro dell'originale in archivio sullo schermo: il video intero (object-fit contain, in alto)
+  const V=document.getElementById('aView');if(!V||V.hidden||!V.classList.contains('on'))return null;
+  {const it=window.archItem,v=V.querySelector('.ab video.piatto')||V.querySelector('.ab video'),R=it&&it.ev&&v&&window.evRettangoloFit?window.evRettangoloFit(it.ev):null;   // evento: stesso riquadro dell'originale nello spazio (niente salti cambiando vista)
+    if(R){const st=v.style,I=(k,x)=>st.setProperty(k,x,'important');I('position','fixed');I('left',R.l+'px');I('top',R.t+'px');I('width',(R.r-R.l)+'px');I('height',(R.b-R.t)+'px');I('max-width','none');I('max-height','none');I('object-fit','cover');I('object-position','50% 50%');I('margin','0');return R;}}const v=V.querySelector('.ab video.piatto')||V.querySelector('.ab video');if(!v||!v.videoWidth){const ab=V.querySelector('.ab');if(!ab||v)return null;   // nessun video (materiale non ancora aggiunto): il riquadro è quello del contenuto, così titolo e x ci sono sempre
+    const q=ab.getBoundingClientRect(),w=Math.max(q.width,Math.min(innerWidth*0.6,900)),h=Math.max(q.height,w*9/16),l=(innerWidth-w)/2,t=q.top+q.height/2-h/2;return{l,t,r:l+w,b:t+h};}
+  const r=v.getBoundingClientRect(),s=Math.min(r.width/v.videoWidth,r.height/v.videoHeight),w=v.videoWidth*s,h=v.videoHeight*s,l=r.left+(r.width-w)/2;
+  return{l,t:r.top,r:l+w,b:r.top+h};}
 const floorOf=k=>Object.keys(MENU).find(f=>MENU[f].includes(k));
 // Barra (Figma 1637:3647, 1975:3486): sotto Macao sempre tutti i piani, e sotto il piano in cui si è le sue stanze (come la mappa).
 // Con l'Archivio aperto non si sposta niente: piani e stanze fanno da filtro (rosso = scelto). Sotto la stanza: righe del contenuto aperto.
@@ -123,7 +136,7 @@ function _renderRNav(){
       const row=document.createElement('div');row.className='mrow';const seen=new Set();
       roomsOf(f.key).forEach(rr=>{const nm=roomName(rr);if(seen.has(nm))return;seen.add(nm);const k=rKey(rr);
         const on=inA?(!!af&&!af.all&&af.room===k):(!rn.sel&&f.key===curF&&k===curR);
-        row.appendChild(rBtn('mr',nm,on,()=>{
+        row.appendChild(rBtn('mr nr',nm,on,()=>{
           if(inA){if(on){filtra({floor:f.key,room:null});return;}filtra({floor:f.key,room:k});if(r&&k!==curR)enterDirect(rr);return;}
           close();if(rr!==rn.r)enterDirect(rr);}));});
       g.appendChild(row);
@@ -191,7 +204,7 @@ function setMapNav(){
     const row=document.createElement('div');row.className='mrow';const seen=new Set();
     roomsOf(f.key).forEach(r=>{
       const nm=roomName(r);if(seen.has(nm))return;seen.add(nm);
-      const b=document.createElement('button');b.className='mr';b.innerHTML=ARW+'<span>'+nm+'</span>';
+      const b=document.createElement('button');b.className='mr nr';b.innerHTML=ARW+'<span>'+nm+'</span>';
       b.onclick=()=>{setHov(null);enterDirect(r);};
       b.onmouseenter=()=>{navHov=true;setHov(r);viewRoom(r);};b.onmouseleave=()=>{navHov=false;setHov(null);unviewRoom();};
       row.appendChild(b);
@@ -597,7 +610,7 @@ siteTick=dt=>{
     const dist=Math.hypot(walk.pos.x-d.x,walk.pos.y-d.y),R=d.r||1;
     if(dist<R&&!d._seen){
       popDoor=d;d._seen=true;popOpen=true;
-      $('dpName').textContent='→ '+(NAMES[d.a]||d.a);$('doorPop').hidden=false;
+      $('dpName').textContent='↘ '+(NAMES[d.a]||d.a);$('doorPop').hidden=false;
       for(const k in keys)keys[k]=false;rotV=0;pitV=0;
       break;
     }
@@ -640,7 +653,7 @@ $('skip').hidden=true;
  const enter=()=>{if(go||$('home').classList.contains('out'))return;go=true;   // dentro una stanza o in mappa l'intro non parte (es. Invio)
   cv.classList.add('out');document.body.classList.remove('hm');setTimeout(()=>cv.remove(),1000);setTimeout(()=>{try{window.facStart&&window.facStart();window.facHover&&window.facHover(0);}catch(e){}$('skip').hidden=false;startIntro();},1050);};
  // lista dei centri sociali: [nome, nascita - sgombero, costruzione %, entrabile]
- const CENTRI=[['casa loca','2003 - 2024',3],['la pergola','',2],['spazio libero tortuga','',4],['leoncavallo','1975 - 2025',14],['rock squat','',1],['metropolix','',3],['v33','',2],['Macao','2012 - 2021',23,true],['Bulk','1999 - 2005',12],['mandragora','',5],['stecca degli artigiani','',10],['stamperia occupata','2010 - 2011',2],['virus','1982 - 1984',1],['blackout','',4],['lambretta ex','',3],['ex cuem','',2],['laboratorio anarchico occupato','',5],['fabbrikone','',1],['la cueva','',3],['bottiglieria occupata','2010',0],['ardita','',2],['adrenaline','',1],['lab zero','',4],['orso','',2],['base di solidarietà popolare','',3],['golgonooza','',5],['csa torricelli','',1],['latteria occupta','',2],['corvaccio','',3]];
+ const CENTRI=[['casa loca','2004 - 2024',3],['La Pergola','1990 - 2009',2],['spazio libero tortuga','1993 - 1999',4],['leoncavallo','1975 - 2025',14],['rock squat','1991 - 2003',1],['metropolix','1998 - 2000',3],['v33','2003 - 2007',2],['Macao','2012 - 2021',23,true],['Deposito Bulk','1997 - 2013',12],['mandragora','1986 - 1996',5],['stecca degli artigiani','2000 - 2007',10],['stamperia occupata','2010 - 2011',2],['virus','1975 - 1989',1],['blackout','1970 - 1978',4],['lambretta ex','2012 - 2014',3],['ex cuem','2012 - 2013',2],['laboratorio anarchico occupato','2014 - 2015',5],['fabbrikone','1975 - 1980',1],['la cueva','2002 - 2003',3],['bottiglieria occupata','2010 - 2010',0],['ardita','2013 - 2013',2],['adrenaline','1980 - 2023',1],['lab zero','2010 - 2012',4],['orso','2001 - 2006',2],['base di solidarietà popolare','2013 - 2019',3],['golgonooza','1992 - 2000',5],['csa torricelli','1970 - 2026',1],['latteria occupata','2014 - 2014',2],['corvaccio','2014 - 2019',3]];
  // La lista scorre davvero (#clist, scroll nativo) ma i nomi stanno fermi in .pin: la loro posizione dipende solo da pos (0 = CIVICOZERO, 1 = primo centro…).
  // Il nome che arriva all'altezza FY diventa grande, rosso, con le info. Con pos=0 si torna alla composizione CIVICOZERO + claim.
  const LS=$('clist'),IN=LS.firstElementChild,iL=$('cInfoL'),iR=$('cInfoR');
@@ -663,10 +676,14 @@ $('skip').hidden=true;
   const f0=220;FY=.2*innerHeight+107*S+f0/2;   // CIVICOZERO: stessa misura e posto della fine dell'intro
   mc.font='900 100px "Druk Cond", Impact, sans-serif';
   // nome grande: sempre grande quanto CIVICOZERO; se non sta su una riga va a capo (NL = righe, WM = larghezza massima)
-  WM=innerWidth*.86;document.documentElement.style.setProperty('--cwm',WM.toFixed(0)+'px');
-  big=CENTRI.map(()=>f0);   // nome grande = grande quanto CIVICOZERO (richiesta di Elena)
+  // i nomi grandi non devono toccare le date a sinistra e la percentuale a destra (richiesta di Viola 19/12/2026): più piccoli di CIVICOZERO (fN)
+  // e larghi al massimo lo spazio tra le due colonne di informazioni (32 px di distanza), altrimenti vanno a capo
+  const fN=180;let wD=170;{const v=iL.querySelector('.v'),fs=v&&parseFloat(getComputedStyle(v).fontSize)||75;mc.font='900 '+fs+'px "Druk Cond", Impact, sans-serif';
+   CENTRI.forEach(c=>{if(c[1])wD=Math.max(wD,mc.measureText(String(c[1]).toUpperCase()).width);});mc.font='900 100px "Druk Cond", Impact, sans-serif';}
+  WM=Math.min(innerWidth*.86,innerWidth-2*(16+wD+32));document.documentElement.style.setProperty('--cwm',WM.toFixed(0)+'px');
+  big=CENTRI.map((c,i)=>i?fN:f0);   // CIVICOZERO resta grande come nell'intro
   // righe vere di ogni nome a quella misura (stesso a capo del CSS: balance dentro WM)
-  const pr=document.createElement('div');pr.style.cssText='position:fixed;left:-9999px;top:0;visibility:hidden;font:900 '+f0+'px/.9 "Druk Cond",Impact,sans-serif;text-transform:uppercase;text-wrap:balance;white-space:normal;width:'+WM+'px';document.body.appendChild(pr);
+  const pr=document.createElement('div');pr.style.cssText='position:fixed;left:-9999px;top:0;visibility:hidden;font:900 '+fN+'px/.9 "Druk Cond",Impact,sans-serif;text-transform:uppercase;text-wrap:balance;white-space:normal;width:'+WM+'px';document.body.appendChild(pr);
   // le righe del nome grande valgono anche in piccolo (richiesta di Elena): stesso a capo, con <br>
   NL=CENTRI.map((c,i)=>{const d=items[i];if(!i){d.textContent=c[0];return 1;}
    const w=c[0].split(' ');pr.innerHTML='';const sp=w.map((t,j)=>{const e=document.createElement('span');e.textContent=t;pr.appendChild(e);if(j<w.length-1)pr.appendChild(document.createTextNode(' '));return e;});
@@ -685,7 +702,7 @@ $('skip').hidden=true;
    d.style.transform='translate3d(0,'+yy.toFixed(2)+'px,0)';d.style.fontSize=mix(small,big[i],b[i]).toFixed(2)+'px';d.style.opacity=oi;
    const r=i?sm((sm(1-Math.abs(i-pos))-.44)/.12):0;   // il rosso non dipende da Z: scorrendo veloce diventano rossi lo stesso   // CIVICOZERO resta bianco
    d.style.color='rgb('+Math.round(mix(255,197,r))+','+Math.round(mix(255,10,r))+','+Math.round(mix(255,10,r))+')';});
-  const cl=1-sm(pos/.4);CLAIM.style.opacity=cl;CLAIM.style.transform='translateY(calc(40vh + '+(151*S-50*S*(1-cl)).toFixed(2)+'px))';
+  const cl=1-sm(pos/.4);CLAIM.style.opacity=cl;CLAIM.style.transform='translateY(calc(40vh + '+(167*S-50*S*(1-cl)).toFixed(2)+'px))';
   HNT.style.opacity=1-c01(pos*5);
   document.body.style.setProperty('--cp',op.toFixed(3));window.homeCp=op;
   const f=Math.round(pos),c=CENTRI[f];
@@ -832,7 +849,7 @@ siteTick=dt=>{
     v.preload='metadata';v.muted=true;v.onloadedmetadata=()=>{ok(u);v.removeAttribute('src');v.load();};v.onerror=()=>ok('');setTimeout(()=>ok(''),5000);v.src=u;}));
   // gli eventi nello spazio sono anche materiali dell'archivio
   window.evData().then(d=>{evs=d.eventi.filter(e=>e.video&&e.figure&&e.figure.length).map(e=>{const c=e.didascalia||{};
-    return {fonte:c.fonte,titolo:c.titolo,anno:c.anno,stanza:'salone',ev:e.id,completo:(COMPLETI[e.id]||[])[0],da:(COMPLETI[e.id]||[])[1]||0,link:e.originale&&e.originale.file?'data/eventi/'+e.originale.file:c.url};});
+    return {fonte:c.fonte,titolo:c.titolo,anno:c.anno,stanza:'salone',ev:e.id,completo:(COMPLETI[e.id]||[])[0],da:(COMPLETI[e.id]||[])[1]||0,link:e.originale&&e.originale.file?'data/eventi/'+e.originale.file:c.url,piatto:e.originale&&e.originale.piatto?'data/eventi/'+e.originale.piatto:null};});   // piatto: originale non raddrizzato (B.O.R.), da vedere a schermo
     if(window.archOpen&&!window.archItem)pick();}).catch(()=>{});
   // titoli delle colonne (Figma 1637:2864): clic = si aprono i filtri e gli ordinamenti di quella colonna, e la lista scende sotto
   const HD=A.querySelector('.ah'),TRI='<svg class="tr" viewBox="0 0 7.95 7.66" aria-hidden="true"><use class="ua" href="#ic-ar"/><use class="ug" href="#ic-giu"/></svg>',EXT=4;   // EXT = valori mostrati prima di "…"
@@ -877,7 +894,8 @@ siteTick=dt=>{
     anima(prima);colAnno();
     const h=HD.firstChild&&HD.firstChild.firstChild.offsetHeight;A.style.setProperty('--fh',(HD.offsetHeight>h+2?HD.offsetHeight-h+12:0)+'px');
   }
-  const scale=()=>A.style.setProperty('--ak','1');scale();addEventListener('resize',()=>{scale();colAnno();});
+  const scale=()=>A.style.setProperty('--ak',String(16/15));   // archivio: testi a 16 px come il resto della UI (richiesta di Viola 19/12/2026)
+  scale();addEventListener('resize',()=>{scale();colAnno();});
   function setHi(i){
     if(i===hi)return;
     const old=L.querySelector('.ar.h');if(old)old.classList.remove('h');
@@ -953,7 +971,7 @@ siteTick=dt=>{
     window.archItem=null;window.archSp=window.archHold=window.evArc=false;window.archFilter=prevF;rn.openF=rn.openR=false;rn.sel=null;if(o)rn[o]=true;
     closeView();showList();window.archRepick();renderRNav();});
   window.archClose=()=>{if(window.archOpen)closeArch();};
-  const dropV=()=>{const v=V.querySelector('video');if(v&&v._u)window.evVideoVia(v);};   // il video dell'evento torna al suo posto senza fermarsi
+  const dropV=()=>{const v=V.querySelector('video');if(v&&v._u){v.classList.remove('nascosto');window.evVideoVia(v);}};   // il video dell'evento torna al suo posto senza fermarsi
   // il video completo ha un suo audio: entra quando gli altri tacciono, e chiudendo sfuma prima di sparire
   const viaC=()=>{const v=V.querySelector('video[data-c]');if(!v||v._via)return;v._via=true;fadeVol(v,0,1200,()=>{v.pause();VOCI.delete(v);v.remove();});};
   const tieniC=()=>{const v=V.querySelector('video[data-c]');if(v){v.hidden=true;document.body.appendChild(v);}};
@@ -962,23 +980,26 @@ siteTick=dt=>{
     let h='';const yt=l.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/);
     if(yt)h='<iframe src="https://www.youtube.com/embed/'+yt[1]+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
     else if(/\.(png|jpe?g|gif|webp|avif|svg)(\?|$)/i.test(l))h='<img src="'+esc(l)+'" alt="'+esc(it.titolo)+'">';
-    else if(/\.(mp4|webm|mov)(\?|$)/i.test(l))h='<video src="'+esc(l)+'" controls autoplay playsinline></video>';
+    else if(/\.(mp4|webm|mov)(\?|$)/i.test(l))h='<video src="'+esc(l)+'" autoplay playsinline></video>';
     else if(/\.(mp3|m4a|wav|ogg)(\?|$)/i.test(l))h='<audio src="'+esc(l)+'" controls autoplay></audio>';
     else if(/\.pdf(\?|$)/i.test(l))h='<iframe src="'+esc(l)+'"></iframe>';
     else if(l)h='<a class="alink" href="'+esc(l)+'" target="_blank" rel="noopener">Apri il materiale</a>';
     else h='<p class="anone">Materiale non ancora aggiunto.</p>';
     b.innerHTML=it.ev||full?'':h;
-    if(full){const v=document.createElement('video');v.dataset.c='1';v.controls=true;v.playsInline=true;v.volume=0;v.src=full;b.appendChild(v);VOCI.add(v);
+    if(full){const v=document.createElement('video');v.dataset.c='1';v.controls=false;v.playsInline=true;v.volume=0;v.src=full;b.appendChild(v);VOCI.add(v);
       if(eraSp&&it.ev)v.currentTime=it.da+window.evVideo(l).currentTime;   // dallo spazio: continua dallo stesso momento
       quandoLibero(v,()=>{if(v._via)return;v.play().catch(()=>{});fadeVol(v,1,1800);});}
-    else if(it.ev){const v=window.evVideo(l);v._view=true;b.appendChild(v);if(v.paused){v.currentTime=0;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});}}
+    else if(it.ev){const v=window.evVideo(l);v._view=true;b.appendChild(v);if(v.paused){v.currentTime=0;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});}
+      if(it.piatto){   // B.O.R.: il video dello spazio è raddrizzato sul pavimento; qui si vede l'originale vero, muto e sincronizzato (tempo e audio restano del video dello spazio)
+        v.classList.add('nascosto');const p=document.createElement('video');p.className='piatto';p.muted=true;p.playsInline=true;p.src=it.piatto;b.appendChild(p);
+        const seg=()=>{if(!p.isConnected)return;if(p.readyState>=1&&Math.abs(p.currentTime-v.currentTime)>0.2)p.currentTime=v.currentTime;if(v.paused!==p.paused)v.paused?p.pause():p.play().catch(()=>{});requestAnimationFrame(seg);};seg();}}
     window.evRiquadro&&window.evRiquadro();clearTimeout(viewT);V.hidden=false;void V.offsetWidth;requestAnimationFrame(()=>V.classList.add('on'));
   }
   function closeView(){if(V.hidden)return;V.classList.remove('on');clearTimeout(viewT);{const v=V.querySelector('video');if(v&&v._u)v._view=false;}viaC();viewT=setTimeout(()=>{V.hidden=true;dropV();tieniC();V.querySelector('.ab').innerHTML='';},380);}
   V.addEventListener('click',e=>{const v=V.classList.contains('vf')&&V.querySelector('video');if(v&&v.controls)return;if(v){v.paused?v.play():v.pause();}else if(e.target===V)window.archBack();});   // originale: clic = pausa / riprendi
   function pick(){inRoom=ctx.type==='room'&&!!curKeyName;const F=window.archFilter;const ok=it=>{if(!inRoom&&!F)return true;const rm=it.stanza||it.room;if(!rm)return true;if(!F)return rm===curKeyName;if(F.all)return true;if(F.room)return rm===F.room;return (MENU[F.floor]||[]).includes(rm);};
     // eventi e materiali insieme, dal più recente (Figma 1735:2408); il numero è la posizione. Chi non ha una stanza si vede ovunque
-    const tt=evs.concat(all).sort((a,b)=>(+b.anno||0)-(+a.anno||0));tt.forEach((it,i)=>{it.n=String(i+1).padStart(3,'0');});base=tt.filter(ok);
+    const tt=evs.concat(all).sort((a,b)=>(+b.anno||0)-(+a.anno||0));{const cnt={};tt.forEach(it=>{const k=it.stanza||it.room||'';cnt[k]=(cnt[k]||0)+1;it.n=String(cnt[k]).padStart(3,'0');});}   /* numeri consecutivi stanza per stanza (richiesta di Viola 19/12/2026) */base=tt.filter(ok);
     items=base.filter(it=>Object.keys(FIL).every(k=>val[k](it)===FIL[k]));
     if(so)items.sort((a,b)=>so.d*String(a[so.k]||'').localeCompare(String(b[so.k]||''),'it',{numeric:true}));A.classList.toggle('full',!inRoom);build();head();}
   function openArch(){window.smartNav(()=>{window.archItem=null;window.archSp=false;window.evArc=false;window.evOpen&&window.evMenu(false);window.archHold=false;window.archHover=false;if(rn.r&&ctx.type==='room')window.archFilter={floor:rn.r.floorKey,room:rKey(rn.r)};else window.archFilter=null;rn.openF=rn.openR=false;rn.sel=null;so=null;APE.clear();for(const k in FIL)delete FIL[k];clearTimeout(hideT);window.archOpen=true;A.hidden=false;pick();void A.offsetWidth;requestAnimationFrame(()=>A.classList.add('on'));document.body.classList.add('arch');nArc.classList.add('on');setHi(-1);flown=-1;L.scrollTop=0;renderRNav();});}
@@ -1086,7 +1107,7 @@ setInterval(()=>{if(window.archOpen||popOpen)hide();},150);})();
  const S=()=>Math.min(1,innerWidth/1440,innerHeight/900),BK=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bk'))||1;
  const put=(el,st,d,dl)=>{el.style.setProperty('--d',d+'s');el.style.transitionDelay=(dl||0)+'s';el.style.opacity=st[2];el.style.transform='translateY(calc('+st[0]+'vh + '+(st[1]*S())+'px))';};
  const LS_=[{pre:[30,-3,0],in:[30,-33,1],out:[30,-75,0]},{pre:[50,-63,0],in:[50,-93,1],out:[50,-135,0]},{pre:[60,-33,0],in:[60,-63,1],out:[60,-105,0]}];
- const CZ={pre:[20,137,0],in:[20,107,1]},TG={pre:[40,181,0],in:[40,151,1]}   /* claim 16 px più giù: spazio tra CIVICOZERO e claim (richiesta di Elena, scala delle distanze) */;
+ const CZ={pre:[20,137,0],in:[20,107,1]},TG={pre:[40,197,0],in:[40,167,1]}   /* claim altri 16 px più giù (32 in tutto: scala delle distanze, richiesta di Viola 19/12/2026) */;
  L.forEach((el,i)=>put(el,LS_[i].pre,0));put(C1,CZ.pre,0);put(C2,TG.pre,0);
  // sottotitoli: partono al centro dello schermo, poi scendono in basso
  const idwDown=()=>{const h=IDW.offsetHeight||40,bot=52*BK();return -(innerHeight/2-bot-h/2);};

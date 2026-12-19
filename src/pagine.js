@@ -144,7 +144,7 @@ window.pgKey=e=>{
 // centro sociale: gli stessi nomi della home
 const COL=['N°','Città','Centro sociale','Nascita','Sgombero'],TRI='<svg class="tr" viewBox="0 0 7.95 7.66" aria-hidden="true"><use class="ua" href="#ic-ar"/><use class="ug" href="#ic-giu"/></svg>';let so=-1,giu_=false;   // colonna che ordina la lista
 COL.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=TRI+t;b.setAttribute('aria-label','Ordina per '+t);b.onclick=()=>{if(so===i)giu_?(so=-1,giu_=false):giu_=true;else{so=i;giu_=false;}[...$('pTes').children].forEach((x,j)=>{x.classList.toggle('ap',j===so);x.classList.toggle('giu',j===so&&giu_);});lista();};$('pTes').appendChild(b);});
-const anni=c=>{const m=String(c[1]||'').match(/\d{4}/g)||[];return[m[0]||'',m[1]||''];};   // "1999 - 2005" = nascita e sgombero
+const anni=c=>{const m=String(c[1]||'').match(/\d{4}/g)||[];return[m[0]||'',m.length>1?m[m.length-1]:''];};   // prima e ultima data (Leoncavallo ha due periodi)   // "1999 - 2005" = nascita e sgombero
 const senzaAcc=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 // scelti il centro sociale o la stanza, si va avanti da soli (richiesta di Elena): un attimo per vedere la scelta in rosso, poi la tappa dopo
 let tPoi=0;const poi=k=>{clearTimeout(tPoi);tPoi=setTimeout(()=>{const w=dove(P.scrollTop);if(rafP&&!gl_&&w&&w.b==null&&w.a===k)vicina(1);},600);};

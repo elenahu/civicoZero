@@ -121,3 +121,23 @@ body #logo:hover,body #logo:active,body.rnav #logo:hover,body.map #logo:hover,bo
 #tip,#arch .fc button{padding:.2333em 0 0!important;line-height:.7em!important;background-clip:padding-box!important;text-indent:1em}
 #arch .fc button *{text-indent:0}
 #tip svg.ar,#arch .fc button svg{bottom:0!important}
+
+/* contenuto aperto (Figma VIS_Og, Viola 19/12/2026): titolo e visualizzazioni dentro il riquadro, in basso a sinistra; riquadro rosso sottile */
+#bar #rNav .evBx{position:fixed;left:0;top:0;display:flex;align-items:flex-end;gap:var(--cg,0px);white-space:nowrap;pointer-events:auto;z-index:3;transition:opacity var(--t1) var(--ez)}
+#bar #rNav .evBx>*{flex:none}
+#bar #rNav .evBx .evGr{display:flex;align-items:flex-end;gap:var(--cg,0px)}
+#evBoxFr{position:fixed;box-sizing:border-box;border:max(1px,.5px) solid var(--rosso);pointer-events:none;z-index:26}
+#bar #rNav #evBoxS .evProg{flex:1 1 auto;position:relative;align-self:flex-end;height:.9333em;margin-left:0;background:#808080;cursor:pointer;pointer-events:auto;min-width:3em;font:inherit}
+#bar #rNav #evBoxS .evProg i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--rosso)}
+#bar #rNav #evBoxS .evProg span{position:absolute;right:.15em;bottom:0;line-height:.7em;color:#fff;z-index:1;white-space:nowrap;font-weight:400}
+#aView.vf .ab video::-webkit-media-controls{display:none!important}
+/* stanze nella barra e in mappa: niente freccetta (non si apre niente sotto) e niente spazio per la freccetta (Viola 19/12/2026) */
+#bar #rNav .mr.nr svg.ar,#bar #nMap .mr.nr svg.ar{display:none!important}
+/* Archivio aperto: al posto della freccetta sempre la x (= chiudi), non solo all'hover (Viola 19/12/2026) */
+body.arch #bar #nArc svg.ar{opacity:0!important}
+body.arch #bar #nArc .cx{opacity:1!important}
+/* righe dell'archivio: la banda dell'hover è alta come i bottoni della barra (0,9333 em) e finisce sulla linea di base del testo (Viola 19/12/2026) */
+#arch .ar::before{top:auto!important;bottom:calc(5.2px*var(--ak,1))!important;height:.9333em!important}
+/* B.O.R. in archivio: il video dello spazio (raddrizzato) resta nel documento per tempo e audio ma non si vede; si vede l'originale (.piatto) */
+#aView .ab video.nascosto{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+#evPiatto{position:fixed;left:0;top:0;width:0;height:0;object-fit:cover;opacity:0;pointer-events:none;z-index:26;background:#121212}
