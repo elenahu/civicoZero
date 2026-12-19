@@ -1182,8 +1182,6 @@ body.pgo-on #sub,body.pgo-on #skip,body.pgo-on #subClose,body.pgo-on #roomHint,b
 @media (min-width:701px){.pse{top:calc(283*var(--u))!important}.plh{top:calc(322*var(--u))!important}.pli{top:calc(322*var(--u) + 15*var(--k))!important}}
 
 /* prova (richiesta di Elena): freccetta sempre visibile su tutti i bottoni, non solo all'hover; dove c'è la x (chiudi) all'hover la freccetta lascia il posto alla x */
-#bar #nMac svg.ci,#bar #nArc svg.ar,#bar .lk svg.ar,#bar #rNav svg.ar,#bar #nMap svg.ar,#evLab svg.ar,#aView #aClose svg.ar,#skip svg.ar,#subClose svg.ar,.pgo svg.ar,.pst svg.ar,#intro #iEnter svg.ar,#arch .fc button svg.ar{opacity:1!important}
-body.arch #bar #nArc:hover svg.ar,body.arch #bar #nArc:active svg.ar,#bar .lk.on:hover svg.ar,#bar .lk.on:active svg.ar{opacity:0!important}
 /* testi di Partecipa nello stesso formato dei sottotitoli (richiesta di Elena): mono 15, bianco su bande rosse riga per riga, a capo dopo le frasi */
 .p1 .ptx,.p2 .ptx,.p6 .ptx{font:400 calc(15px*var(--bk,1))/calc(19px*var(--bk,1)) var(--fmono)!important;letter-spacing:calc(-.75px*var(--bk,1))!important;text-wrap:balance}
 .ptx .psb{font:inherit;letter-spacing:inherit;color:#fff;padding:0;line-height:calc(15.5px*var(--bk,1));background-image:linear-gradient(var(--rosso),var(--rosso));background-repeat:no-repeat;background-size:100% calc(14px*var(--bk,1));background-position:0 calc(100% - var(--dsc,.25)*1em);-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -1358,6 +1356,44 @@ svg.tr .ug{opacity:0}
 .p1 .ptx,.p2 .ptx,.p6 .ptx{font:400 35px/calc(.861em + 5px) var(--fnav)!important;letter-spacing:.01em!important}
 .ptx .psb{font:inherit!important;letter-spacing:inherit!important;line-height:calc(.861em + 5px)!important;padding:0 .055em!important;background-size:100% .861em!important;background-position:0 calc(100% - .34em)!important}
 @media (max-width:700px){.p1 .ptx,.p2 .ptx,.p6 .ptx{font-size:22px!important}}
+
+/* ===== cambiamenti di Elena (19/12/2026) ===== */
+/* Macao all'hover resta "Macao" (niente "Mappa"): "Mappa Macao" solo dentro la mappa */
+#nMac:hover .t2,#nMac:active .t2{max-width:0!important}
+body.mnav:not(.arch) #nMac .t2{max-width:80px!important}
+/* niente spazi tra i bottoni della barra */
+:root{--cg:0px}
+/* freccette solo su ciò che è selezionato (e all'hover, quando il bottone diventa rosso); ↘ se sotto si apre un menu, → se no (stanze, Partecipa, Chi siamo, Nello spazio / Originale) */
+svg.ar .ud{display:none}
+#bar #rNav .mr.on svg.ar .ua,#bar #nMap .mr.on svg.ar .ua,#bar .lk.on svg.ar .ua,#bar #rNav .e2 .on svg.ar .ua{display:none}
+#bar #rNav .mr.on svg.ar .ud,#bar #nMap .mr.on svg.ar .ud,#bar .lk.on svg.ar .ud,#bar #rNav .e2 .on svg.ar .ud{display:inline}
+#bar #rNav .mr.on svg.ar,#bar #nMap .mr.on svg.ar,#bar .lk.on svg.ar,#bar #rNav .e2 .on svg.ar{opacity:1!important}
+/* testi in highlight delle intro (sottotitoli della facciata e delle stanze, avvertenze dell'intro) su grigio scuro invece che rosso */
+#sub span,#intro .idis{background-image:linear-gradient(#121212,#121212)!important}
+/* il logo non è un bottone: resta a 5 px da Macao */
+#nWrap{margin-left:calc(5px - 16px)!important}
+/* niente spazio neanche tra le righe della barra (richiesta di Elena) */
+:root{--rg:0px}
+/* logo alto quanto le prime due righe della barra (dal rosso di Macao alla linea di base della seconda riga), rimisurato con testi a 16 e righe attaccate */
+body #logo,body.rnav #logo,body.map #logo,body.mnav.mfocus #logo,body.lgLt #logo,body.lgLt.rnav #logo,body.lgLt.map #logo,body.lgLt.mnav.mfocus #logo{font-size:calc(34.9px*var(--bk,1))!important;margin-top:-3.58px!important}
+/* → su tutti i bottoni che non aprono una tendina (Guarda, Entra, Chiudi, stanze, Partecipa, Chi siamo, Segnala, Invia, filtri…); ↘ solo dove si apre qualcosa sotto: Mappa Macao, piani, Archivio, colonne */
+svg.ar .ua{display:none}
+svg.ar .ud{display:inline}
+.mf svg.ar .ua{display:inline!important}
+.mf svg.ar .ud{display:none!important}
+/* righe attaccate: l'highlight della riga sotto non copre le lettere che scendono sotto la linea di base (g, p, q…) della riga sopra: i testi stanno un livello sopra a tutti gli highlight */
+#bar #rNav button span,#bar #nMap button span,#bar #nMac span{position:relative;z-index:1}
+/* → = la stessa ↘ girata, stessa misura (non rimpicciolita): esce un po' dal riquadro della freccetta */
+svg.ar{overflow:visible}
+/* bottoni in Monument Regular, niente bold (richiesta di Elena 19/12/2026): barra (Macao, Archivio, piani, stanze, righe del contenuto, Partecipa, Chi siamo), Guarda, Entra, Chiudi, bottoni di Partecipa, filtri dell'archivio */
+#bar button,#bar button *,#bar #nArc,#bar #nArc *,#bar .lk,#bar .lk *,#evLab .eg,#evLab .eg *,#iEnter,#enter,#skip,#subClose,#aView #aClose,.pgo,.pgo *,.pst,.pst *,#arch .fc button,#arch .fc button *{font-weight:400!important}
+/* "Mappa Macao" tolto ovunque: resta sempre "Macao" */
+#nMac .t2,body.mnav #nMac .t2,body.mnav:not(.arch) #nMac .t2{max-width:0!important;display:none!important}
+#bar #nLk #lPart,#bar #nLk #lDove,#bar #nLk .lk,body #bar #lPart,body #bar #lDove{font-weight:400!important}
+.pg .pgo,.pg .pst,.pg .pgo *,.pg .pst *{font-weight:400!important}
+/* nome della stanza in mappa: grigio senza freccetta (il clic non apre un menu, si entra); mentre si preme diventa rosso con la → come gli altri bottoni senza tendina */
+#tip svg.ar{opacity:0!important}
+#tip.dn svg.ar{opacity:1!important}
 </style>
 </head>
 <body class="nobar">
@@ -1406,17 +1442,17 @@ input[type=range]{flex:1;accent-color:#e9e7e2}
   <nav id="crumbs" aria-label="Percorso"></nav>
   <div id="nWrap"><button id="nMac" class="nb" type="button"><svg class="ci" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg><span class="t2">Mappa </span><span class="t1">Macao</span></button>
   <div id="nRow2">
-    <button id="nRoom" type="button"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg><span id="nRoomT"></span></button>
+    <button id="nRoom" type="button"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg><span id="nRoomT"></span></button>
     <button id="nNext" type="button" hidden><svg class="nx" viewBox="0 0 13 12" aria-hidden="true"><path d="M0 6H12M7 1L12 6L7 11" fill="none" stroke="#fff" stroke-width="1.1"/></svg><span id="nNextT"></span></button>
     <div id="nDesc"></div>
   </div>
   <div id="nMap"></div>
   <div id="rNav"></div>
-  <button id="nEv" class="nb" type="button" aria-pressed="false"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg><svg class="cx" viewBox="0 0 7 7" aria-hidden="true"><path d="M.8.8l5.4 5.4M6.2.8L.8 6.2" fill="none" stroke="currentColor" stroke-width=".9"/></svg><span class="t2">Mostra </span><span class="t1"><i>E</i><i>e</i>venti</span></button>
+  <button id="nEv" class="nb" type="button" aria-pressed="false"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg><svg class="cx" viewBox="0 0 7 7" aria-hidden="true"><path d="M.8.8l5.4 5.4M6.2.8L.8 6.2" fill="none" stroke="currentColor" stroke-width=".9"/></svg><span class="t2">Mostra </span><span class="t1"><i>E</i><i>e</i>venti</span></button>
   <a id="nArc" class="nb" href="#"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg><svg class="cx" viewBox="0 0 7 7" aria-hidden="true"><path d="M.8.8l5.4 5.4M6.2.8L.8 6.2" fill="none" stroke="currentColor" stroke-width=".9"/></svg>Archivio<span class="ax"></span></a>
   </div>
-  <div id="nLk"><a class="lk" id="lPart" href="#"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>Partecipa</a>
-  <a class="lk" id="lDove" href="#"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>Chi siamo</a></div>
+  <div id="nLk"><a class="lk" id="lPart" href="#"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg>Partecipa</a>
+  <a class="lk" id="lDove" href="#"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg>Chi siamo</a></div>
 </header>
 <div id="cover" aria-label="Centri sociali">
   <div id="clist"><div class="in"></div></div>
@@ -1433,15 +1469,15 @@ input[type=range]{flex:1;accent-color:#e9e7e2}
 <section id="intro" aria-label="Intro" hidden>
   <div class="il"><p data-i="1">Ci sono spazi che possono essere</p><p data-i="2">chiusi, svuotati, abbattuti.</p><p data-i="3">La cultura che li ha resi vivi, no.</p></div>
   <div class="ic"><p class="it1">Civicozero</p><p class="it2"><span class="hlc">La memoria è una forma di resistenza</span></p></div>
-  <button id="iEnter" hidden><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>Entra</button>
+  <button id="iEnter" hidden><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg>Entra</button>
   <div class="idw"><span class="idis">Esperienza visiva a 360°</span><span class="idis">Alza il volume o indossa le cuffie per un’esperienza reale</span><span class="idis plain">Scorri e visita i centri sociali</span></div>
   <div class="ibar"><i></i></div>
 </section>
 <section id="home" aria-label="Macao, facciata">
   <div id="homeImg" role="img" aria-label="La facciata del Macao come nuvola di punti"></div>
   <div id="sub" aria-live="polite"><span></span></div>
-  <button id="enter" hidden><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>Entra</button>
-  <button id="skip" hidden><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>Entra</button>
+  <button id="enter" hidden><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg>Entra</button>
+  <button id="skip" hidden><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg>Entra</button>
   <div id="hload">Carico l’edificio…</div>
 </section>
 <section id="guide" hidden aria-label="Come muoversi">
@@ -1483,7 +1519,7 @@ input[type=range]{flex:1;accent-color:#e9e7e2}
 <symbol id="ic-arr" viewBox="0 0 14 14"><path d="M7 13.4V1M1.3 6.6L7 .9l5.7 5.7" fill="none" stroke="#c50a0a" stroke-width="1.6"/></symbol>
 <symbol id="ic-arr2" viewBox="0 0 14 14"><path d="M7 13.5V1M1.8 6.2L7 1l5.2 5.2" fill="none" stroke="#c50a0a" stroke-width="1.5" vector-effect="non-scaling-stroke"/></symbol>
 <symbol id="ic-k" viewBox="0 0 10 10"><path d="M5 9.5V.5M1.8 3.7L5 .5l3.2 3.2" vector-effect="non-scaling-stroke"/></symbol>
-<symbol id="ic-ar" viewBox="0 0 7.95 7.66"><path d="M.53.53l6.5 6.5M1.45 6.91h5M7.2 1.66v6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol><symbol id="ic-giu" viewBox="0 0 7.95 7.66"><g transform="translate(3.975 3.83) rotate(45) scale(.76) translate(-3.975 -3.83)"><path d="M.53.53l6.5 6.5M1.45 6.91h5M7.2 1.66v6" fill="none" stroke="currentColor" stroke-width="1.97"/></g></symbol>
+<symbol id="ic-ar" viewBox="0 0 7.95 7.66"><path d="M.53.53l6.5 6.5M1.45 6.91h5M7.2 1.66v6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol><symbol id="ic-giu" viewBox="0 0 7.95 7.66"><g transform="translate(3.975 3.83) rotate(45) scale(.76) translate(-3.975 -3.83)"><path d="M.53.53l6.5 6.5M1.45 6.91h5M7.2 1.66v6" fill="none" stroke="currentColor" stroke-width="1.97"/></g></symbol><symbol id="ic-dx" viewBox="0 0 7.95 7.66" overflow="visible"><g transform="translate(3.975 3.83) rotate(-45) translate(-3.975 -3.83)"><path d="M.53.53l6.5 6.5M1.45 6.91h5M7.2 1.66v6" fill="none" stroke="currentColor" stroke-width="1.5"/></g></symbol>
 </defs></svg>
 <div id="cur" class="m-ring" hidden><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16.5" fill="#fff"/><g class="cA"><path d="M17 25.5V9.5M10.2 16.3L17 9.5l6.8 6.8" fill="none" stroke="#c50a0a" stroke-width="2.6"/></g><circle class="cD" cx="17" cy="17" r="8.6" fill="none" stroke="#c50a0a" stroke-width="2.4" stroke-dasharray="3.4 3.4"/><circle class="cC" cx="17" cy="17" r="8.6" fill="#c50a0a"/></svg></div>
 
@@ -1507,14 +1543,14 @@ input[type=range]{flex:1;accent-color:#e9e7e2}
   <div class="ps p2"><p class="ptx"><span class="psb">Puoi condividere i tuoi materiali e contribuire alla ricostruzione digitale degli spazi.<br>Immagini e video entreranno a far parte di un archivio collettivo navigabile e potranno essere utilizzati per mantenere viva la memoria di questi luoghi.</span></p></div>
   <div class="ps p3">
     <h1 class="pt">In quale centro sociale si è tenuto l’evento?</h1>
-    <p class="psu psg">Non trovi il luogo? <button type="button" class="pgo" id="pNuovo"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg><span>Segnala un nuovo centro sociale</span></button></p>
+    <p class="psu psg">Non trovi il luogo? <button type="button" class="pgo" id="pNuovo"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg><span>Segnala un nuovo centro sociale</span></button></p>
     <label class="pse"><svg viewBox="0 0 10 10.2" aria-hidden="true"><circle cx="4.1" cy="4.1" r="3.3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M6.5 6.6l2.9 3" stroke="currentColor" stroke-width="1.1"/></svg><input id="pCerca" type="text" autocomplete="off" spellcheck="false" maxlength="80" placeholder="Cerca il centro sociale" aria-label="Cerca il centro sociale"></label>
     <div class="plh" id="pTes"></div>
     <div class="pli"><div id="pLista" role="listbox" aria-label="Centri sociali"></div></div>
   </div>
   <div class="ps p4">
     <h1 class="pt">In quale stanza?</h1>
-    <p class="psu psg">Non trovi la stanza? <button type="button" class="pgo" id="pNuovaSt"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg><span>Segnala una nuova stanza in Macao</span></button></p>
+    <p class="psu psg">Non trovi la stanza? <button type="button" class="pgo" id="pNuovaSt"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg><span>Segnala una nuova stanza in Macao</span></button></p>
     <div class="ppi" id="pPianta"></div>
   </div>
   <div class="ps p5"><div id="pMod">
@@ -1541,12 +1577,12 @@ input[type=range]{flex:1;accent-color:#e9e7e2}
         <textarea id="pRic" maxlength="3000" placeholder="Racconta cosa è successo, chi c’era,&#10;cosa ricordi di quella serata…"></textarea>
         <label class="pch"><input type="checkbox" id="pOk"><span></span>Sono l’autore del materiale o ho il permesso di condividerlo.</label>
         <p class="pno">Il materiale sarà verificato prima della pubblicazione. Nessun account richiesto.</p>
-        <button type="submit" class="pgo pinv on" id="pInvia"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>Invia</button>
+        <button type="submit" class="pgo pinv on" id="pInvia"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg>Invia</button>
       </div>
     </form>
   </div></div>
   <div class="ps p6"><h1>Inviato</h1><p class="ptx"><span class="psb">Il materiale sarà verificato prima della pubblicazione.</span></p></div>
-  <button type="button" class="pgo pav" id="pAv"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>Avanti</button>
+  <button type="button" class="pgo pav" id="pAv"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg>Avanti</button>
   <div class="iscr" id="pScr">Scorri per continuare</div>
   </div></div>
 </section>
@@ -2167,7 +2203,7 @@ let selRoom=null,down=null;
 canvas.addEventListener('pointermove',e=>{
   if(mode!=='edificio'||(e.buttons&&e.buttons!==0)){$tipHide();return;}
   const r=pickRoom(e);const t=$('tip');
-  if(r){t.hidden=false;{const n=(r.title||r.label);if(t.dataset.n!==n){t.dataset.n=n;t.innerHTML='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>';t.appendChild(document.createTextNode(n));}}t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';canvas.style.cursor='pointer';}
+  if(r){t.hidden=false;{const n=(r.title||r.label);if(t.dataset.n!==n){t.dataset.n=n;t.innerHTML='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg>';t.appendChild(document.createTextNode(n));}}t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';canvas.style.cursor='pointer';}
   else{t.hidden=true;canvas.style.cursor='';}
 });
 canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};});
@@ -2431,7 +2467,7 @@ function setCrumbs(list){
     const b=document.createElement(c.go?'button':'span');
     if(c.go)b.onclick=c.go;else b.className='cur';
     if(c.on)b.classList.add('on');
-    b.innerHTML='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>';
+    b.innerHTML='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg>';
     const t=document.createElement('span');t.textContent=c.t;if(i===0)t.className='b';b.appendChild(t);
     if(c.hv){const w=document.createElement('div');w.className='hv';w.appendChild(b);w.appendChild(hvMenu(c.hv));n.appendChild(w);}
     else n.appendChild(b);
@@ -2520,8 +2556,8 @@ function _renderRNav(){
   const filtra=f=>{if(window.archItem)window.archBack();window.archFilter=f||(r?{all:true,floor:null,room:null}:null);window.archRepick&&window.archRepick();rn.sel=null;renderRNav();};
   rFloors().forEach(f=>{
     const g=document.createElement('div');g.className='mg';
-    // rosso solo l'ultimo scelto (richiesta di Elena): il piano solo se non c'è una stanza scelta sotto
-    const fOn=inA?(!!af&&!af.all&&af.floor===f.key&&!af.room):rn.sel?f.key===rn.sel:(f.key===showF&&!curR);
+    // il piano di cui si vedono le stanze è rosso (con la ↘), anche con la stanza scelta sotto (richiesta di Elena 19/12/2026)
+    const fOn=inA?(!!af&&!af.all&&af.floor===f.key):f.key===showF;
     g.appendChild(rBtn('mf',FLN[f.key]||f.name,fOn,()=>{
       if(inA){filtra(af&&!af.all&&af.floor===f.key&&!af.room?null:{floor:f.key,room:null});return;}   // di nuovo sul piano scelto: tutto Macao
       if(f.key===showF){if(rn.sel)close();return;}rn.sel=f.key;renderRNav();}));
@@ -2561,7 +2597,7 @@ function hvMenu(curKey){
   });
   wrap.appendChild(c1);return wrap;
 }
-const ARW='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>';
+const ARW='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use class="ua" href="#ic-ar"/><use class="ud" href="#ic-dx"/></svg>';   // ua = ↘ (si apre un menu sotto), ud = → (scelto senza menu sotto: la freccia indica il testo)
 function mapCrumbs(){return [{t:'Macao',on:true,go:()=>{if(focusF){focusFloor(focusF);}refreshMap();}}];}
 function refreshMap(){setCrumbs(mapCrumbs());if(mapOpen)setMapNav();}
 // --- navigazione della mappa (Figma 1427:1593): piani in alto, stanze sotto ---
@@ -3444,7 +3480,7 @@ siteTick=dt=>{
 })();
 
 // barra di navigazione in scala con la larghezza (Figma 1440): più piccola su schermi stretti
-(function(){const f=()=>document.documentElement.style.setProperty('--bk',String(14/15)   /* testi da 15 → 14 px, sempre: le grandezze dei testi non dipendono dalla finestra (richiesta di Elena) */);f();addEventListener('resize',f);})();
+(function(){const f=()=>document.documentElement.style.setProperty('--bk',String(16/15)   /* testi Monument a 16 px (richiesta di Elena, 19/12/2026), sempre: le grandezze dei testi non dipendono dalla finestra */);f();addEventListener('resize',f);})();
 
 // logo -> home con la lista dei centri sociali (ricarica senza hash)
 (function(){const lg=document.getElementById('logo');if(!lg)return;
@@ -3536,7 +3572,7 @@ setInterval(()=>{if(window.archOpen||popOpen)hide();},150);})();
 
 // ===== bottone Chiudi per i sottotitoli =====
 (function(){const sub=document.getElementById('sub');if(!sub)return;
- const b=document.createElement('button');b.id='subClose';b.innerHTML='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>Chiudi';document.body.appendChild(b);
+ const b=document.createElement('button');b.id='subClose';b.innerHTML='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg>Chiudi';document.body.appendChild(b);
  let room=null;
  const upd=()=>{const sp=sub.firstChild,on=!!(sp&&sp.classList.contains('on'))&&!sub.classList.contains('sx')&&!window.introOn;b.classList.toggle('on',on);};
  new MutationObserver(upd).observe(sub,{attributes:true,subtree:true,attributeFilter:['class']});
@@ -3892,7 +3928,7 @@ function evHit(e,largo){   // largo = vale tutta la cornice (doppio clic); altri
   return best;
 }
 const evTip=document.createElement('div');evTip.id='evLab';evTip.hidden=true;document.body.appendChild(evTip);
-evTip.innerHTML='<button type="button" class="eg"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>Guarda</button>';
+evTip.innerHTML='<button type="button" class="eg"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg>Guarda</button>';
 let evLabOn=false;window.evSopra=false;   // mouse su un contenuto o sul suo bottone: la stanza non gira da sola (rotazione automatica in site_layer)evTip.addEventListener('pointerenter',()=>{evLabOn=true;});evTip.addEventListener('pointerleave',()=>{evLabOn=false;});
 evTip.addEventListener('pointerdown',e=>e.stopPropagation());
 evTip.addEventListener('click',e=>{e.stopPropagation();const x=EV.hov;evLabOn=false;evVia();if(x)evApri(x);});
@@ -4322,7 +4358,7 @@ Promise.all([window.evData().then(d=>d.eventi.map(e=>e.didascalia||{})).catch(()
 function dettagli(){
   const L=$('pLuogo'),nm=S.nuovo?$('pCerca').value.trim():nome(S.centro),st=conStanze()&&S.stanza,v=[[nm,3]];
   if(st)v.push([FLN[ETI.find(e=>e.k===S.stanza).f],4],[NAMES[S.stanza],4]);
-  L.innerHTML='';v.forEach(([t,k])=>{if(!t)return;const b=document.createElement('button');b.type='button';b.className='pgo on';b.innerHTML='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>';b.append(t);b.setAttribute('aria-label','Cambia: '+t);b.onclick=()=>vaA(k);L.appendChild(b);});
+  L.innerHTML='';v.forEach(([t,k])=>{if(!t)return;const b=document.createElement('button');b.type='button';b.className='pgo on';b.innerHTML='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg>';b.append(t);b.setAttribute('aria-label','Cambia: '+t);b.onclick=()=>vaA(k);L.appendChild(b);});
   evLista(false);
   if(!S.es&&!S.files.length){S.es=true;const t=performance.now();S.files=[{n:'locandina_festa_1999.jpg',b:3.2e6,t:t-1e4,d:1,es:1},{n:'concerto_sala_grande.mp4',b:48e6,t:t-1e4,d:1,es:1}];file();}   // esempi del Figma: spariscono caricando un file vero
 }

@@ -284,7 +284,7 @@ Promise.all([window.evData().then(d=>d.eventi.map(e=>e.didascalia||{})).catch(()
 function dettagli(){
   const L=$('pLuogo'),nm=S.nuovo?$('pCerca').value.trim():nome(S.centro),st=conStanze()&&S.stanza,v=[[nm,3]];
   if(st)v.push([FLN[ETI.find(e=>e.k===S.stanza).f],4],[NAMES[S.stanza],4]);
-  L.innerHTML='';v.forEach(([t,k])=>{if(!t)return;const b=document.createElement('button');b.type='button';b.className='pgo on';b.innerHTML='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>';b.append(t);b.setAttribute('aria-label','Cambia: '+t);b.onclick=()=>vaA(k);L.appendChild(b);});
+  L.innerHTML='';v.forEach(([t,k])=>{if(!t)return;const b=document.createElement('button');b.type='button';b.className='pgo on';b.innerHTML='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg>';b.append(t);b.setAttribute('aria-label','Cambia: '+t);b.onclick=()=>vaA(k);L.appendChild(b);});
   evLista(false);
   if(!S.es&&!S.files.length){S.es=true;const t=performance.now();S.files=[{n:'locandina_festa_1999.jpg',b:3.2e6,t:t-1e4,d:1,es:1},{n:'concerto_sala_grande.mp4',b:48e6,t:t-1e4,d:1,es:1}];file();}   // esempi del Figma: spariscono caricando un file vero
 }

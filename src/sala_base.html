@@ -725,7 +725,7 @@ let selRoom=null,down=null;
 canvas.addEventListener('pointermove',e=>{
   if(mode!=='edificio'||(e.buttons&&e.buttons!==0)){$tipHide();return;}
   const r=pickRoom(e);const t=$('tip');
-  if(r){t.hidden=false;{const n=(r.title||r.label);if(t.dataset.n!==n){t.dataset.n=n;t.innerHTML='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>';t.appendChild(document.createTextNode(n));}}t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';canvas.style.cursor='pointer';}
+  if(r){t.hidden=false;{const n=(r.title||r.label);if(t.dataset.n!==n){t.dataset.n=n;t.innerHTML='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg>';t.appendChild(document.createTextNode(n));}}t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';canvas.style.cursor='pointer';}
   else{t.hidden=true;canvas.style.cursor='';}
 });
 canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};});

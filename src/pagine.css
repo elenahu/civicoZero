@@ -223,8 +223,6 @@ body.pgo-on #sub,body.pgo-on #skip,body.pgo-on #subClose,body.pgo-on #roomHint,b
 @media (min-width:701px){.pse{top:calc(283*var(--u))!important}.plh{top:calc(322*var(--u))!important}.pli{top:calc(322*var(--u) + 15*var(--k))!important}}
 
 /* prova (richiesta di Elena): freccetta sempre visibile su tutti i bottoni, non solo all'hover; dove c'è la x (chiudi) all'hover la freccetta lascia il posto alla x */
-#bar #nMac svg.ci,#bar #nArc svg.ar,#bar .lk svg.ar,#bar #rNav svg.ar,#bar #nMap svg.ar,#evLab svg.ar,#aView #aClose svg.ar,#skip svg.ar,#subClose svg.ar,.pgo svg.ar,.pst svg.ar,#intro #iEnter svg.ar,#arch .fc button svg.ar{opacity:1!important}
-body.arch #bar #nArc:hover svg.ar,body.arch #bar #nArc:active svg.ar,#bar .lk.on:hover svg.ar,#bar .lk.on:active svg.ar{opacity:0!important}
 /* testi di Partecipa nello stesso formato dei sottotitoli (richiesta di Elena): mono 15, bianco su bande rosse riga per riga, a capo dopo le frasi */
 .p1 .ptx,.p2 .ptx,.p6 .ptx{font:400 calc(15px*var(--bk,1))/calc(19px*var(--bk,1)) var(--fmono)!important;letter-spacing:calc(-.75px*var(--bk,1))!important;text-wrap:balance}
 .ptx .psb{font:inherit;letter-spacing:inherit;color:#fff;padding:0;line-height:calc(15.5px*var(--bk,1));background-image:linear-gradient(var(--rosso),var(--rosso));background-repeat:no-repeat;background-size:100% calc(14px*var(--bk,1));background-position:0 calc(100% - var(--dsc,.25)*1em);-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -399,3 +397,41 @@ svg.tr .ug{opacity:0}
 .p1 .ptx,.p2 .ptx,.p6 .ptx{font:400 35px/calc(.861em + 5px) var(--fnav)!important;letter-spacing:.01em!important}
 .ptx .psb{font:inherit!important;letter-spacing:inherit!important;line-height:calc(.861em + 5px)!important;padding:0 .055em!important;background-size:100% .861em!important;background-position:0 calc(100% - .34em)!important}
 @media (max-width:700px){.p1 .ptx,.p2 .ptx,.p6 .ptx{font-size:22px!important}}
+
+/* ===== cambiamenti di Elena (19/12/2026) ===== */
+/* Macao all'hover resta "Macao" (niente "Mappa"): "Mappa Macao" solo dentro la mappa */
+#nMac:hover .t2,#nMac:active .t2{max-width:0!important}
+body.mnav:not(.arch) #nMac .t2{max-width:80px!important}
+/* niente spazi tra i bottoni della barra */
+:root{--cg:0px}
+/* freccette solo su ciò che è selezionato (e all'hover, quando il bottone diventa rosso); ↘ se sotto si apre un menu, → se no (stanze, Partecipa, Chi siamo, Nello spazio / Originale) */
+svg.ar .ud{display:none}
+#bar #rNav .mr.on svg.ar .ua,#bar #nMap .mr.on svg.ar .ua,#bar .lk.on svg.ar .ua,#bar #rNav .e2 .on svg.ar .ua{display:none}
+#bar #rNav .mr.on svg.ar .ud,#bar #nMap .mr.on svg.ar .ud,#bar .lk.on svg.ar .ud,#bar #rNav .e2 .on svg.ar .ud{display:inline}
+#bar #rNav .mr.on svg.ar,#bar #nMap .mr.on svg.ar,#bar .lk.on svg.ar,#bar #rNav .e2 .on svg.ar{opacity:1!important}
+/* testi in highlight delle intro (sottotitoli della facciata e delle stanze, avvertenze dell'intro) su grigio scuro invece che rosso */
+#sub span,#intro .idis{background-image:linear-gradient(#121212,#121212)!important}
+/* il logo non è un bottone: resta a 5 px da Macao */
+#nWrap{margin-left:calc(5px - 16px)!important}
+/* niente spazio neanche tra le righe della barra (richiesta di Elena) */
+:root{--rg:0px}
+/* logo alto quanto le prime due righe della barra (dal rosso di Macao alla linea di base della seconda riga), rimisurato con testi a 16 e righe attaccate */
+body #logo,body.rnav #logo,body.map #logo,body.mnav.mfocus #logo,body.lgLt #logo,body.lgLt.rnav #logo,body.lgLt.map #logo,body.lgLt.mnav.mfocus #logo{font-size:calc(34.9px*var(--bk,1))!important;margin-top:-3.58px!important}
+/* → su tutti i bottoni che non aprono una tendina (Guarda, Entra, Chiudi, stanze, Partecipa, Chi siamo, Segnala, Invia, filtri…); ↘ solo dove si apre qualcosa sotto: Mappa Macao, piani, Archivio, colonne */
+svg.ar .ua{display:none}
+svg.ar .ud{display:inline}
+.mf svg.ar .ua{display:inline!important}
+.mf svg.ar .ud{display:none!important}
+/* righe attaccate: l'highlight della riga sotto non copre le lettere che scendono sotto la linea di base (g, p, q…) della riga sopra: i testi stanno un livello sopra a tutti gli highlight */
+#bar #rNav button span,#bar #nMap button span,#bar #nMac span{position:relative;z-index:1}
+/* → = la stessa ↘ girata, stessa misura (non rimpicciolita): esce un po' dal riquadro della freccetta */
+svg.ar{overflow:visible}
+/* bottoni in Monument Regular, niente bold (richiesta di Elena 19/12/2026): barra (Macao, Archivio, piani, stanze, righe del contenuto, Partecipa, Chi siamo), Guarda, Entra, Chiudi, bottoni di Partecipa, filtri dell'archivio */
+#bar button,#bar button *,#bar #nArc,#bar #nArc *,#bar .lk,#bar .lk *,#evLab .eg,#evLab .eg *,#iEnter,#enter,#skip,#subClose,#aView #aClose,.pgo,.pgo *,.pst,.pst *,#arch .fc button,#arch .fc button *{font-weight:400!important}
+/* "Mappa Macao" tolto ovunque: resta sempre "Macao" */
+#nMac .t2,body.mnav #nMac .t2,body.mnav:not(.arch) #nMac .t2{max-width:0!important;display:none!important}
+#bar #nLk #lPart,#bar #nLk #lDove,#bar #nLk .lk,body #bar #lPart,body #bar #lDove{font-weight:400!important}
+.pg .pgo,.pg .pst,.pg .pgo *,.pg .pst *{font-weight:400!important}
+/* nome della stanza in mappa: grigio senza freccetta (il clic non apre un menu, si entra); mentre si preme diventa rosso con la → come gli altri bottoni senza tendina */
+#tip svg.ar{opacity:0!important}
+#tip.dn svg.ar{opacity:1!important}

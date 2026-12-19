@@ -25,7 +25,7 @@ function setCrumbs(list){
     const b=document.createElement(c.go?'button':'span');
     if(c.go)b.onclick=c.go;else b.className='cur';
     if(c.on)b.classList.add('on');
-    b.innerHTML='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>';
+    b.innerHTML='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg>';
     const t=document.createElement('span');t.textContent=c.t;if(i===0)t.className='b';b.appendChild(t);
     if(c.hv){const w=document.createElement('div');w.className='hv';w.appendChild(b);w.appendChild(hvMenu(c.hv));n.appendChild(w);}
     else n.appendChild(b);
@@ -114,8 +114,8 @@ function _renderRNav(){
   const filtra=f=>{if(window.archItem)window.archBack();window.archFilter=f||(r?{all:true,floor:null,room:null}:null);window.archRepick&&window.archRepick();rn.sel=null;renderRNav();};
   rFloors().forEach(f=>{
     const g=document.createElement('div');g.className='mg';
-    // rosso solo l'ultimo scelto (richiesta di Elena): il piano solo se non c'è una stanza scelta sotto
-    const fOn=inA?(!!af&&!af.all&&af.floor===f.key&&!af.room):rn.sel?f.key===rn.sel:(f.key===showF&&!curR);
+    // il piano di cui si vedono le stanze è rosso (con la ↘), anche con la stanza scelta sotto (richiesta di Elena 19/12/2026)
+    const fOn=inA?(!!af&&!af.all&&af.floor===f.key):f.key===showF;
     g.appendChild(rBtn('mf',FLN[f.key]||f.name,fOn,()=>{
       if(inA){filtra(af&&!af.all&&af.floor===f.key&&!af.room?null:{floor:f.key,room:null});return;}   // di nuovo sul piano scelto: tutto Macao
       if(f.key===showF){if(rn.sel)close();return;}rn.sel=f.key;renderRNav();}));
@@ -155,7 +155,7 @@ function hvMenu(curKey){
   });
   wrap.appendChild(c1);return wrap;
 }
-const ARW='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>';
+const ARW='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use class="ua" href="#ic-ar"/><use class="ud" href="#ic-dx"/></svg>';   // ua = ↘ (si apre un menu sotto), ud = → (scelto senza menu sotto: la freccia indica il testo)
 function mapCrumbs(){return [{t:'Macao',on:true,go:()=>{if(focusF){focusFloor(focusF);}refreshMap();}}];}
 function refreshMap(){setCrumbs(mapCrumbs());if(mapOpen)setMapNav();}
 // --- navigazione della mappa (Figma 1427:1593): piani in alto, stanze sotto ---
@@ -1038,7 +1038,7 @@ siteTick=dt=>{
 })();
 
 // barra di navigazione in scala con la larghezza (Figma 1440): più piccola su schermi stretti
-(function(){const f=()=>document.documentElement.style.setProperty('--bk',String(14/15)   /* testi da 15 → 14 px, sempre: le grandezze dei testi non dipendono dalla finestra (richiesta di Elena) */);f();addEventListener('resize',f);})();
+(function(){const f=()=>document.documentElement.style.setProperty('--bk',String(16/15)   /* testi Monument a 16 px (richiesta di Elena, 19/12/2026), sempre: le grandezze dei testi non dipendono dalla finestra */);f();addEventListener('resize',f);})();
 
 // logo -> home con la lista dei centri sociali (ricarica senza hash)
 (function(){const lg=document.getElementById('logo');if(!lg)return;
@@ -1130,7 +1130,7 @@ setInterval(()=>{if(window.archOpen||popOpen)hide();},150);})();
 
 // ===== bottone Chiudi per i sottotitoli =====
 (function(){const sub=document.getElementById('sub');if(!sub)return;
- const b=document.createElement('button');b.id='subClose';b.innerHTML='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>Chiudi';document.body.appendChild(b);
+ const b=document.createElement('button');b.id='subClose';b.innerHTML='<svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg>Chiudi';document.body.appendChild(b);
  let room=null;
  const upd=()=>{const sp=sub.firstChild,on=!!(sp&&sp.classList.contains('on'))&&!sub.classList.contains('sx')&&!window.introOn;b.classList.toggle('on',on);};
  new MutationObserver(upd).observe(sub,{attributes:true,subtree:true,attributeFilter:['class']});

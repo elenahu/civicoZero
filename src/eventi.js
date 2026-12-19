@@ -338,7 +338,7 @@ function evHit(e,largo){   // largo = vale tutta la cornice (doppio clic); altri
   return best;
 }
 const evTip=document.createElement('div');evTip.id='evLab';evTip.hidden=true;document.body.appendChild(evTip);
-evTip.innerHTML='<button type="button" class="eg"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-ar"/></svg>Guarda</button>';
+evTip.innerHTML='<button type="button" class="eg"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg>Guarda</button>';
 let evLabOn=false;window.evSopra=false;   // mouse su un contenuto o sul suo bottone: la stanza non gira da sola (rotazione automatica in site_layer)evTip.addEventListener('pointerenter',()=>{evLabOn=true;});evTip.addEventListener('pointerleave',()=>{evLabOn=false;});
 evTip.addEventListener('pointerdown',e=>e.stopPropagation());
 evTip.addEventListener('click',e=>{e.stopPropagation();const x=EV.hov;evLabOn=false;evVia();if(x)evApri(x);});
