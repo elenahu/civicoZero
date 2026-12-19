@@ -15,9 +15,8 @@ window.pgGo=h=>{   // mostra la pagina h ('' = nessuna), senza toccare la cronol
     facc=!!introAudio&&!introEnd&&!$('home').classList.contains('out');if(facc)stopIntro();
   }
   cur=h;window.pgOpen=!!h;document.body.classList.toggle('pgo-on',!!h);
-  vedi(P,h==='partecipa');h==='partecipa'?accendi():spegni();vedi(C,h==='chi-siamo');
+  vedi(P,h==='partecipa');h==='partecipa'?accendi():spegni();vedi(C,h==='chi-siamo');h==='chi-siamo'?window.chiOn&&window.chiOn():window.chiOff&&window.chiOff();
   for(const k in LK){LK[k].classList.toggle('on',k===h);LK[k].setAttribute('aria-expanded',k===h);}
-  if(h==='chi-siamo')C.scrollTop=0;
   if(!h){mia=false;if(facc){facc=false;const o=$('audHint');if(o)o.remove();startIntro();}}
 };
 function apri(h){const nuova=!cur;try{nuova?history.pushState({pg:h},'','#'+h):history.replaceState({pg:h},'','#'+h);}catch(e){}if(nuova)mia=true;window.pgGo(h);}
@@ -118,7 +117,7 @@ function giro(now){rafP=requestAnimationFrame(giro);const dt=Math.min(.05,(now-t
   const g=P.scrollTop;y+=(g-y)*(FERMO?1:1-Math.exp(-dt*12));if(Math.abs(g-y)<.3)y=g;disegna();punti(dt);}
 // la facciata è proprio quella dell'intro: si prende in prestito il suo canvas (window.facPg la guida) e si rimette a posto chiudendo
 const FG=()=>document.getElementById('homeGL');let tFG=0;
-function prendiFac(){clearTimeout(tFG);const c=FG();if(c&&c.parentNode!==ST)ST.insertBefore(c,$('pGr'));window.facPg={a:0,x:1,s:1,off:false};}
+function prendiFac(){clearTimeout(tFG);const c=FG();if(c&&c.parentNode!==ST)ST.insertBefore(c,$('pGr'));window.facPg={a:0,x:1,s:1,f:.1,ps:1.35,off:false};}   // f, ps: facciata rada e particelle della stessa misura, come in Chi siamo
 function lasciaFac(){const via=()=>{const c=FG(),i=$('homeImg');if(c&&c.parentNode===ST)i.parentNode.insertBefore(c,i.nextSibling);window.facPg=null;};
   clearTimeout(tFG);if($('home').classList.contains('out'))tFG=setTimeout(via,430);else via();}
 function accendi(){if(rafP)return;window.colAnno&&window.colAnno();
@@ -131,6 +130,7 @@ P.addEventListener('focusin',e=>{const r=e.target.getBoundingClientRect(),k=pass
 window.pgKey=e=>{
   const campo=/INPUT|TEXTAREA/.test(e.target.tagName||'');
   if(e.key==='Escape'){e.preventDefault();if(!$('pEvL').hidden)evLista(false);else chiudi();return;}
+  if(cur==='chi-siamo'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&window.chiKey&&window.chiKey(e))return;
   if(cur!=='partecipa'||e.metaKey||e.ctrlKey||e.altKey)return;
   const giu=/^(ArrowDown|PageDown)$/.test(e.key)||e.key===' '&&!e.target.closest('button,a'),su=/^(ArrowUp|PageUp)$/.test(e.key);
   if(passo===3){
@@ -217,7 +217,7 @@ const rad=Math.PI/180,LARGA=()=>1+.5*Math.max(0,1.45/(innerWidth/innerHeight)-1)
 function stato(k){
   // fa, fx, fs = facciata dell'intro: comparsa, esplosione, polvere come nella home
   const st=S.stanza&&conStanze()?ETI.find(e=>e.k===S.stanza):null,fac={m:0,s:1,f:0,l:1,x:0,y:0,z:6,d:58,yaw:-74,pit:14,fov:34,sh:.1,fa:0,fx:1,fs:1};
-  if(k===1)return{...fac,fa:.6,fx:.3,fs:.4};
+  if(k===1)return{...fac,fa:.3,fx:.6,fs:.7};   // Figma 2131:1685: la polvere comincia a raccogliersi
   if(k===2)return{...fac,fa:1,fx:0,fs:0};
   if(k===0||k===3)return fac;
   const map={...fac,m:1,s:0,f:1,x:0,y:0,z:6.4,d:33.5*1.35*LARGA(),yaw:-53.6,pit:45.2,fov:72,sh:0,fs:0};   // = Mappa Macao (build.py: camera 14,-19,30.2 verso 0,0,6.4; fov 72)   // stessa inquadratura di Mappa Macao (resetView in sala_base: camera 55,-70,46 verso 0,0,6.4, fov 72)

@@ -1,0 +1,42 @@
+
+/* ===== CHI SIAMO a pagine (richiesta di Elena, 19/12/2026): un gesto di scroll = una pagina; dietro, le particelle formano un'immagine per ogni pagina (chi.js) ===== */
+#pChi{overflow:hidden!important;touch-action:none}
+.cstg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#cGl{position:absolute;inset:0;width:100%;height:100%}
+#pChi #homeGL{position:absolute;inset:0;opacity:var(--fo,1)!important;transition:none!important;mix-blend-mode:lighten;pointer-events:none}
+/* testi: bandiera a sinistra, sul margine, titolo Druk a 120 e testo Monument 8 sotto; sopra alle particelle con l'ombra dei testi (grigio scuro al 70%) */
+.cpg{position:absolute;left:var(--mg);top:calc(121*var(--u));width:calc(1281*var(--u));max-width:calc(100% - 2*var(--mg));will-change:transform,opacity;visibility:hidden;opacity:0}
+.cpg h1,.cpg h2{margin:0;font:900 120px/.9 var(--flogo);text-transform:uppercase;text-align:left;text-wrap:balance;letter-spacing:0;text-shadow:0 0 18px rgba(18,18,18,.7)}
+.cpg h2{max-width:calc(900*var(--u))}
+.cpg h1 em{font-style:normal;color:var(--rosso)}
+.cpg .chis{margin:8px 0 0!important;width:39.4em;max-width:100%;text-align:left!important;font-size:var(--t);line-height:1.3!important;text-shadow:0 0 10px rgba(18,18,18,.7);text-wrap:pretty}
+.cscr{position:absolute;left:0;right:0;bottom:calc(52px*var(--bk,1));text-align:center;color:#fff;font:400 calc(12px*var(--bk,1))/calc(13px*var(--bk,1)) var(--fmono);letter-spacing:calc(-.6px*var(--bk,1));pointer-events:none}
+@media (max-width:700px){
+  .cpg{top:80px}
+  .cpg h1,.cpg h2{font-size:13vw}
+}
+
+/* Figma 2131:2675 (richiesta di Elena 19/12/2026): prima parola dei titoli in rosso, Druk 120 su una riga (a capo solo dove li ha messi Elena), testo Monument 16;
+   la prima pagina solo il titolo, in alto; le altre appoggiate in basso sul margine */
+.cpg h1,.cpg h2{white-space:nowrap;text-wrap:nowrap;max-width:none!important}
+.cpg h2 em{font-style:normal;color:var(--rosso)}
+.cpg .chis{font-size:calc(15px*var(--bk,1))!important}
+.cpg:not(.c0){top:auto;bottom:var(--mg)}
+@media (max-width:700px){.cpg h1,.cpg h2{white-space:normal;text-wrap:balance}}
+
+/* testo sotto ai titoli come il claim (Figma 2131:2675, richiesta di Elena): Monument Regular 35, largo fino a 1380 */
+.cpg .chis{font:400 35px/1.1 var(--fnav)!important;text-wrap:pretty!important;width:calc(1380*var(--u))!important;max-width:100%!important;margin-top:16px!important}
+@media (max-width:700px){.cpg .chis{font-size:22px!important}}
+.cpg{width:calc(100% - 2*var(--mg))!important;max-width:none!important}
+.cpg .chis{width:auto!important;max-width:calc(1380*var(--u0,1px))!important}
+/* Monument più piccolo e più vicino al Druk (richiesta di Elena 19/12/2026) */
+.cpg .chis{font-size:24px!important;margin-top:4px!important}
+/* Monument a 16 come gli altri testi (richiesta di Elena 19/12/2026), interlinea 1,3, 4 px sotto al Druk */
+.cpg .chis{font-size:calc(15px*var(--bk,1))!important;line-height:1.3!important;max-width:calc(1380*var(--u0,1px))!important}
+@media (max-width:700px){.cpg .chis{font-size:calc(15px*var(--bk,1))!important}}
+/* Monument della stessa grandezza del claim (richiesta di Elena 19/12/2026): stessa regola di #cover .cclaim */
+.cpg .chis{font-size:min(35px,2.4306vw,3.889vh)!important;line-height:1.1!important}
+@media (max-width:700px){.cpg .chis{font-size:22px!important}}
+/* Figma: 15 px dalla linea di base del Druk alle maiuscole del Monument (misurato: con 4 px erano 23); testo su tre righe, a capo bilanciato; tutto un po' più su (+16) */
+.cpg .chis{margin-top:-4.4px!important;max-width:29em!important;text-wrap:balance!important}
+.cpg:not(.c0){bottom:calc(var(--mg) + 16px)}

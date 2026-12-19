@@ -435,3 +435,20 @@ svg.ar{overflow:visible}
 /* nome della stanza in mappa: grigio senza freccetta (il clic non apre un menu, si entra); mentre si preme diventa rosso con la → come gli altri bottoni senza tendina */
 #tip svg.ar{opacity:0!important}
 #tip.dn svg.ar{opacity:1!important}
+
+/* PRIME TAPPE DI PARTECIPA come Chi siamo (Figma 2131:1674, 1685, 1699; richiesta di Elena 19/12/2026): tre domande in Druk 120,
+   bandiera sul margine sinistro, a capo solo dove li ha messi Elena, parole in evidenza in rosso, niente punto finale; al centro dello schermo in altezza */
+.pg .pq{display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:center!important;padding:0 var(--mg)!important}
+.pg .pq h1{margin:0;font:900 120px/.9 var(--flogo)!important;text-transform:uppercase;text-align:left!important;white-space:nowrap;text-wrap:nowrap!important;max-width:none!important;letter-spacing:0;color:#fff;text-shadow:0 0 18px rgba(18,18,18,.7)}
+.pg .pq h1 em{font-style:normal;color:var(--rosso)}
+@media (max-width:700px){.pg .pq h1{font-size:13vw!important;white-space:normal;text-wrap:balance!important}}
+/* domande di Partecipa grandi come i nomi della home (220, f0; richiesta di Elena 19/12/2026): mai più alte o più larghe della finestra */
+.pg .pq h1{font-size:min(220px,23vw,calc((100vh - 152px)/2.7))!important}
+@media (max-width:700px){.pg .pq h1{font-size:13vw!important}}
+.pg .pq h1{margin:0!important}
+/* ripensamento di Elena (19/12/2026): domande di Partecipa piccole come i titoli di Chi siamo (Druk 120), a capo del Figma (due righe), in basso come in Chi siamo */
+.pg .pq{justify-content:flex-end!important;padding-bottom:calc(var(--mg) + 16px)!important}
+.pg .pq h1{font-size:120px!important}
+@media (max-width:700px){.pg .pq h1{font-size:13vw!important}}
+/* in basso ma sopra a "Scorri per continuare" (32 tra i due), che in Partecipa resta per andare avanti */
+.pg .pq{padding-bottom:calc(65px*var(--bk,1) + 32px)!important}

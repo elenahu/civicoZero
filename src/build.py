@@ -202,11 +202,11 @@ rep("renderer.setPixelRatio(ed?Math.min(window.devicePixelRatio||1,1.25):Math.mi
 rep("  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));resize();\n  camera.far=300","  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));resize();\n  camera.far=300")
 
 # ---------- layer del sito ----------
-site=open(P('site_layer.js')).read()+'\n'+open(P('eventi.js')).read()+'\n'+open(P('pagine.js')).read()   # eventi nel Salone, Partecipa e Chi siamo
+site=open(P('site_layer.js')).read()+'\n'+open(P('eventi.js')).read()+'\n'+open(P('pagine.js')).read()+'\n'+open(P('chi.js')).read()   # eventi nel Salone, Partecipa e Chi siamo (a pagine, chi.js)
 rep("orbit.enabled=false;canvas.classList.add('look');resize();help();\nload().catch(err=>{$('loadtxt').textContent='Errore nel caricamento: '+err.message;$('load').classList.remove('done');});\nrequestAnimationFrame(tick);","orbit.enabled=false;canvas.classList.add('look');resize();help();\n"+site+"\nrequestAnimationFrame(tick);")
 # html + css
 rep('<div id="load"><span id="loadtxt">Carico la scansione… 0%</span><div class="bar"><i id="loadbar"></i></div></div>',open(P('site_html.html')).read()+open(P('pagine.html')).read()+'<div id="load" class="done" style="display:none"><span id="loadtxt"></span><div class="bar"><i id="loadbar"></i></div></div>')
-rep("</style>\n</head>","</style>\n<style>"+open(P('site_css.css')).read()+open(P('eventi.css')).read()+open(P('pagine.css')).read()+"</style>\n</head>")
+rep("</style>\n</head>","</style>\n<style>"+open(P('site_css.css')).read()+open(P('eventi.css')).read()+open(P('pagine.css')).read()+open(P('chi.css')).read()+"</style>\n</head>")
 # hud nascosto (strumenti: tasto H), pannello piani fuori dall'hud
 rep('<section id="hud">','<section id="hud" hidden>')
 fl_start=s.index('  <div id="floors" hidden>');fl_end=s.index('  <div id="help"></div>')
