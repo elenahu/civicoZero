@@ -834,6 +834,9 @@ body #logo:hover,body.rnav #logo:hover,body.map #logo:hover,body.mnav.mfocus #lo
    --grigio (#121212) fondo del sito, titolo del contenuto aperto, veli e ombre (50% sopra la scena, 70% ombra dei testi)
    --rosso   attivo / scelto / hover, bordi dei campi, parole in evidenza; 20% = hover dei campi e del riquadro di caricamento */
 :root{--bianco:#fff;--grigio-chiaro:#808080;--velo:rgba(18,18,18,.5);--rosso-20:rgba(197,10,10,.2)}
+
+/* cambiando stanza la barra resta: si oscura solo lo spazio (Viola 20/12/2026) */
+body:has(#fade.on) #bar{z-index:41}
 /* ===== EVENTI (src/eventi.js) + righe titolo/"Visualizza…" nella barra, in comune con l'Archivio =====
    Figma: 1735:1777 → 1735:2408 */
 #nEv{display:none;appearance:none;border:0;border-radius:0!important;margin:0;cursor:pointer;color:#fff;box-sizing:border-box;position:relative;grid-column:2;grid-row:1;height:var(--hh);padding:0 0 0 15px;background:var(--grigio);font:700 15px/var(--ll) var(--fnav);white-space:nowrap;text-align:left;transition:background-color var(--t1) var(--ez)}
@@ -1432,6 +1435,33 @@ svg.ar{overflow:visible}
 /* in basso ma sopra a "Scorri per continuare" (32 tra i due), che in Partecipa resta per andare avanti */
 .pg .pq{padding-bottom:calc(65px*var(--bk,1) + 32px)!important}
 
+/* lista dei centri di Partecipa: la banda rossa dell'hover è alta come i bottoni (0,9333 em) e finisce sulla linea di base (Viola 20/12/2026) */
+#pLista button{height:max(calc(23*var(--k)),1.44em)!important}   /* righe mai più strette del testo, anche a finestra stretta */
+#pLista button::before{top:auto!important;height:.9333em!important;bottom:calc(50% - .406em)!important}
+
+/* "Scorri per continuare" solo nella prima tappa (Viola 20/12/2026); le tre domande restano tutte alla stessa altezza, quella della prima */
+
+/* campi da compilare tutti uguali (Viola 20/12/2026): una barra grigia come i bottoni a riposo (dalle maiuscole alla linea di base),
+   testo e segnaposto bianchi; all'hover e mentre si scrive il bordo rosso (1 px, disegnato con lo sfondo come prima). Vale per la ricerca dei centri e per Ricostruisci. */
+.pse{border:0!important;height:1.4em!important;font-size:var(--t);padding:0 .15em!important;align-items:center!important;color:#fff!important;transition:none!important;
+  --bt:calc(.28em - 1px);--bh:calc(.77em + 2px);background:linear-gradient(#808080,#808080) 0 .28em/100% .77em no-repeat!important}
+.pse input{height:1.4em!important;line-height:normal!important}
+.pse svg{margin-bottom:0!important}
+.pfb input[type=text]{background:linear-gradient(#808080,#808080) 0 .28em/100% .77em no-repeat!important}
+.pfb textarea{background:linear-gradient(#808080,#808080) 0 .23em/100% 2.07em no-repeat!important;background-attachment:local!important}
+.pse:hover,.pse:focus-within,.pfb input[type=text]:hover,.pfb input[type=text]:focus{background:linear-gradient(var(--rosso),var(--rosso)) 0 var(--bt)/100% 1px no-repeat,linear-gradient(var(--rosso),var(--rosso)) 0 1.05em/100% 1px no-repeat,
+    linear-gradient(var(--rosso),var(--rosso)) 0 var(--bt)/1px var(--bh) no-repeat,linear-gradient(var(--rosso),var(--rosso)) 100% var(--bt)/1px var(--bh) no-repeat,
+    linear-gradient(#808080,#808080) 0 .28em/100% .77em no-repeat!important}
+.pfb textarea:hover,.pfb textarea:focus{background:linear-gradient(var(--rosso),var(--rosso)) 0 var(--bt)/100% 1px no-repeat,linear-gradient(var(--rosso),var(--rosso)) 0 2.3em/100% 1px no-repeat,
+    linear-gradient(var(--rosso),var(--rosso)) 0 var(--bt)/1px var(--bh) no-repeat,linear-gradient(var(--rosso),var(--rosso)) 100% var(--bt)/1px var(--bh) no-repeat,
+    linear-gradient(#808080,#808080) 0 .23em/100% 2.07em no-repeat!important;background-attachment:local!important}
+.pse input::placeholder,.pfb input::placeholder,.pfb textarea::placeholder{color:#fff!important;opacity:1!important}
+
+/* riquadro di caricamento grigio come i campi (Viola 20/12/2026): testi bianchi, bordo rosso all'hover e mentre si trascina un file */
+.pdr{border:1px solid transparent!important;background:#808080!important;transition:border-color var(--t1) var(--ez)!important}
+.pdr:hover,.pdr.on,.pdr:focus-within{background:#808080!important;border-color:var(--rosso)!important}
+.pdr small,.pdr i{color:#fff!important}
+
 /* ===== CHI SIAMO a pagine (richiesta di Elena, 19/12/2026): un gesto di scroll = una pagina; dietro, le particelle formano un'immagine per ogni pagina (chi.js) ===== */
 #pChi{overflow:hidden!important;touch-action:none}
 .cstg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -1473,6 +1503,20 @@ svg.ar{overflow:visible}
 /* Figma: 15 px dalla linea di base del Druk alle maiuscole del Monument (misurato: con 4 px erano 23); testo su tre righe, a capo bilanciato; tutto un po' più su (+16) */
 .cpg .chis{margin-top:-4.4px!important;max-width:29em!important;text-wrap:balance!important}
 .cpg:not(.c0){bottom:calc(var(--mg) + 16px)}
+
+/* finestre strette (Viola 20/12/2026): titoli e testi rimpiccioliscono insieme (--fk calcolato in chi.js), niente più righe tagliate */
+@media (min-width:701px){
+  .cpg h1,.cpg h2,.pg .pq h1{font-size:calc(120px*var(--fk,1))!important}
+  .cpg .chis{font-size:max(12px,min(calc(35px*var(--fk,1)),3.889vh))!important;margin-top:calc(-4.4px*var(--fk,1))!important}
+  .cpg:not(.c0){bottom:calc(var(--mg) + 16px*var(--fk,1))}
+}
+@media (min-width:701px){
+  /* titoli a più righe di Partecipa («In quale centro sociale…», «In quale stanza…», «Inviato»): stesse proporzioni dei titoli su una riga */
+  #pPart .pt,#pPart .p6 h1{font-size:calc(120px*var(--fk,1))!important;width:calc(791px*var(--fk,1))!important}
+}
+
+/* parole in evidenza nei testi Monument (Viola 20/12/2026): la stessa banda rossa del claim (.hlc), dalle maiuscole alla linea di base */
+.cpg .chis .chu{padding:0 .055em;margin:0 -.055em;background:linear-gradient(var(--rosso),var(--rosso)) no-repeat 0 .179em/100% .861em;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:none}
 </style>
 </head>
 <body class="nobar">
@@ -1605,10 +1649,10 @@ input[type=range]{flex:1;accent-color:#e9e7e2}
 <section id="pChi" class="pg" hidden aria-label="Chi siamo">
   <div class="cstg" id="cSt"><canvas id="cGl" aria-hidden="true"></canvas></div>
   <div class="cpg c0"><h1>CIVICOZERO è un progetto dedicato<br>alla <em>ricostruzione</em> degli spazi<br>di controcultura di Milano<br>e alla riattivazione partecipativa<br>della loro <em>memoria</em></h1></div>
-  <div class="cpg"><h2><em>Preservare</em> la memoria</h2><p class="chis">Raccogliere e valorizzare fotografie, video, testimonianze e documenti per conservare le tracce di luoghi che rischiano di scomparire dalla memoria collettiva.</p></div>
-  <div class="cpg"><h2><em>Ricostruire</em> gli spazi</h2><p class="chis">Restituire accessibilità a centri sociali oggi sgomberati, demoliti o non più accessibili attraverso la ricostruzione digitale e la partecipazione di chi li ha vissuti.</p></div>
-  <div class="cpg"><h2><em>Contrastare</em> la mercificazione</h2><p class="chis">Opporsi a una trasformazione urbana guidata dal profitto, che sacrifica gli spazi di aggregazione indipendente e le forme di produzione culturale non mercantile.</p></div>
-  <div class="cpg"><h2><em>Immaginare</em> un’altra città</h2><p class="chis">Mantenere aperto un archivio collettivo e in continua evoluzione, capace di alimentare nuove riflessioni e possibilità per immaginare una Milano diversa.</p></div>
+  <div class="cpg"><h2><em>Preservare</em> la memoria</h2><p class="chis">Raccogliere e valorizzare fotografie, video, testimonianze e documenti per conservare le <span class="chu">tracce di luoghi</span> che rischiano di scomparire dalla <span class="chu">memoria collettiva</span>.</p></div>
+  <div class="cpg"><h2><em>Ricostruire</em> gli spazi</h2><p class="chis">Restituire accessibilità a centri sociali oggi sgomberati, demoliti o non più accessibili attraverso la <span class="chu">ricostruzione digitale</span> e la <span class="chu">partecipazione</span> di chi li ha vissuti.</p></div>
+  <div class="cpg"><h2><em>Contrastare</em> la mercificazione</h2><p class="chis">Opporsi a una trasformazione urbana guidata dal profitto, che sacrifica gli <span class="chu">spazi di aggregazione indipendente</span> e le forme di produzione culturale non mercificata.</p></div>
+  <div class="cpg"><h2><em>Immaginare</em> un’altra città</h2><p class="chis">Mantenere aperto un archivio collettivo e in continua evoluzione, capace di alimentare <span class="chu">nuove riflessioni</span> e possibilità per immaginare una <span class="chu">Milano diversa</span>.</p></div>
   <div class="iscr cscr" id="cScr">Scorri per continuare</div>
 </section>
 <section id="pPart" class="pg" hidden aria-label="Partecipa">
@@ -1635,7 +1679,7 @@ input[type=range]{flex:1;accent-color:#e9e7e2}
     <form class="pf" id="pForm" novalidate>
       <div class="pfa">
         <h2>Materiale</h2>
-        <label class="pdr" id="pDrop"><input type="file" id="pFile" multiple accept=".jpg,.jpeg,.png,.heic,.mp4,.mov"><span class="pdt"><svg width="25" height="25" viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M12.5 3.125V15.625M7.29167 8.33333L12.5 3.125L17.7083 8.33333M21.875 15.625V19.7917C21.875 20.3442 21.6555 20.8741 21.2648 21.2648C20.8741 21.6555 20.3442 21.875 19.7917 21.875H5.20833C4.6558 21.875 4.12589 21.6555 3.73519 21.2648C3.34449 20.8741 3.125 20.3442 3.125 19.7917V15.625" stroke="#808080" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Trascina qui foto o video</b><small>Oppure clicca per sfogliare i file</small></span></span><i>JPG/PNG/HEIC/MP4/MOV<br>max 200 MB</i></label>
+        <label class="pdr" id="pDrop"><input type="file" title="" id="pFile" multiple accept=".jpg,.jpeg,.png,.heic,.mp4,.mov"><span class="pdt"><svg width="25" height="25" viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M12.5 3.125V15.625M7.29167 8.33333L12.5 3.125L17.7083 8.33333M21.875 15.625V19.7917C21.875 20.3442 21.6555 20.8741 21.2648 21.2648C20.8741 21.6555 20.3442 21.875 19.7917 21.875H5.20833C4.6558 21.875 4.12589 21.6555 3.73519 21.2648C3.34449 20.8741 3.125 20.3442 3.125 19.7917V15.625" stroke="#808080" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Trascina qui foto o video</b><small>Oppure clicca per sfogliare i file</small></span></span><i>JPG/PNG/HEIC/MP4/MOV<br>max 200 MB</i></label>
         <p class="pfe" id="pFErr" role="alert" hidden></p>
         <h3 id="pFTit" hidden></h3>
         <div id="pFiles"></div>
@@ -1653,7 +1697,7 @@ input[type=range]{flex:1;accent-color:#e9e7e2}
         <textarea id="pRic" maxlength="3000" placeholder="Racconta cosa è successo, chi c’era,&#10;cosa ricordi di quella serata…"></textarea>
         <label class="pch"><input type="checkbox" id="pOk"><span></span>Sono l’autore del materiale o ho il permesso di condividerlo.</label>
         <p class="pno">Il materiale sarà verificato prima della pubblicazione. Nessun account richiesto.</p>
-        <button type="submit" class="pgo pinv on" id="pInvia"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg>Invia</button>
+        <button type="submit" class="pgo pinv" id="pInvia"><svg class="ar" viewBox="0 0 7.95 7.66" aria-hidden="true"><use href="#ic-dx"/></svg>Invia</button>
       </div>
     </form>
   </div></div>
@@ -2559,7 +2603,7 @@ function setRoomNav(r){
   const d=$('nDesc');d.innerHTML='';(DESC[key]||[]).forEach(t=>{const e=document.createElement('div');e.textContent=t;d.appendChild(e);});
   const list=roomsOf(r.floorKey),i=list.indexOf(r),nx=list.length>1?list[(i+1)%list.length]:null;
   const b=$('nNext');b.hidden=true;
-  rn={r,openF:!!window.archOpen&&rn.openF,openR:!!window.archOpen&&rn.openR,sel:null};rnSeen=new Set();renderRNav();
+  rn={r,openF:!!window.archOpen&&rn.openF,openR:!!window.archOpen&&rn.openR,sel:null};renderRNav();   // senza azzerare rnSeen: i bottoni già nella barra restano, non ricompaiono (Viola 20/12/2026)
 }
 // --- barra interna: Macao / Archivio; sotto, piano e stanza (cliccando si aprono tutti i piani o tutte le stanze del piano) ---
 // transizione "smart animate" (Figma 1427:1674 -> 1427:1485): i bottoni già presenti scorrono nella nuova posizione, i nuovi compaiono in dissolvenza; .3s ease-out
@@ -2641,7 +2685,7 @@ function _renderRNav(){
   if(map&&!inA)return;
   const r=map?null:rn.r;if(!r&&!inA)return;
   const curF=r?r.floorKey:null,curR=r?rKey(r):null,af=window.archFilter;
-  const showF=rn.sel||(inA&&af&&af.floor)||curF;
+  const showF=rn.sel||(!inA&&rn.va?rn.va.floorKey:null)||(inA&&af&&af.floor)||curF;   // rn.va: stanza appena cliccata, in arrivo
   const close=()=>{rn.sel=null;renderRNav();};
   const filtra=f=>{if(window.archItem)window.archBack();window.archFilter=f||(r?{all:true,floor:null,room:null}:null);window.archRepick&&window.archRepick();rn.sel=null;renderRNav();};
   rFloors().forEach(f=>{
@@ -2654,10 +2698,12 @@ function _renderRNav(){
     if(f.key===showF){
       const row=document.createElement('div');row.className='mrow';const seen=new Set();
       roomsOf(f.key).forEach(rr=>{const nm=roomName(rr);if(seen.has(nm))return;seen.add(nm);const k=rKey(rr);
-        const on=inA?(!!af&&!af.all&&af.room===k):(!rn.sel&&f.key===curF&&k===curR);
+        const on=inA?(!!af&&!af.all&&af.room===k):rn.va?rr===rn.va:(!rn.sel&&f.key===curF&&k===curR);
         row.appendChild(rBtn('mr nr',nm,on,()=>{
           if(inA){if(on){filtra({floor:f.key,room:null});return;}filtra({floor:f.key,room:k});if(r&&k!==curR)enterDirect(rr);return;}
-          close();if(rr!==rn.r)enterDirect(rr);}));});
+          if(rr===rn.r){close();return;}
+          // la barra resta sulla stanza scelta mentre ci si va (Viola 20/12/2026: niente giro dalla stanza di prima)
+          rn.va=rr;rn.sel=null;renderRNav();enterDirect(rr).finally(()=>{if(rn.va===rr){rn.va=null;renderRNav();}});}));});
       g.appendChild(row);
       if(inA&&window.archItem)renderItem(g);
       else if(!inA&&f.key===curF&&window.evOpen&&window.evRows)window.evRows(g);
@@ -4357,7 +4403,7 @@ function disegna(){
    if(L._y!==y){L._y=y;const hb=y+L.parentNode.clientHeight;for(const b of L.children)b.classList.toggle('su',b.offsetTop+b.offsetHeight*.2<y||b.offsetTop+b.offsetHeight*.8>hb);}}   // in fondo anche: solo righe intere, niente dissolvenza
   $('pMod').style.transform='translate3d(0,'+-(w.a===5?w.q*sMod:w.a<5?0:sMod)+'px,0)';
   $('pGr').style.opacity=w.a===0?ss(.3,1,t):w.a===1?1:w.a===2?1-ss(.1,.7,t):0;
-  $('pScr').style.opacity=w.a===0?(w.b==null?1:t<.5?1-ss(0,.25,t):ss(.8,1,t)):w.a===1?1:w.a===2?(w.b==null?1:1-ss(0,.25,t)):0;   // "Scorri per continuare" fino al centro sociale (niente Inizia)
+  $('pScr').style.opacity=w.a===0?(w.b==null?1:1-ss(0,.25,t)):0;   // "Scorri per continuare" solo nella prima tappa, come in Chi siamo (Viola 20/12/2026)
   metti(AV,w.b==null?(w.a===5?1:0):v(5),0);   // solo Invia nel modulo: centro sociale e stanza vanno avanti da soli appena scelti (richiesta di Elena), niente Avanti
   if(p!==passo){passo=p;avanti();if(p===4)etichette();if(p===5)dettagli();}
 }
@@ -4466,7 +4512,7 @@ const rad=Math.PI/180,LARGA=()=>1+.5*Math.max(0,1.45/(innerWidth/innerHeight)-1)
 function stato(k){
   // fa, fx, fs = facciata dell'intro: comparsa, esplosione, polvere come nella home
   const st=S.stanza&&conStanze()?ETI.find(e=>e.k===S.stanza):null,fac={m:0,s:1,f:0,l:1,x:0,y:0,z:6,d:58,yaw:-74,pit:14,fov:34,sh:.1,fa:0,fx:1,fs:1};
-  if(k===1)return{...fac,fa:.3,fx:.6,fs:.7};   // Figma 2131:1685: la polvere comincia a raccogliersi
+  if(k===1)return{...fac,fa:.65,fx:.4,fs:.45};   // Figma 2131:1685: la polvere comincia a raccogliersi (più particelle, Viola 20/12/2026: si vede meglio il passaggio verso la facciata)
   if(k===2)return{...fac,fa:1,fx:0,fs:0};
   if(k===0||k===3)return fac;
   const map={...fac,m:1,s:0,f:1,x:0,y:0,z:6.4,d:33.5*1.35*LARGA(),yaw:-53.6,pit:45.2,fov:72,sh:0,fs:0};   // = Mappa Macao (build.py: camera 14,-19,30.2 verso 0,0,6.4; fov 72)   // stessa inquadratura di Mappa Macao (resetView in sala_base: camera 55,-70,46 verso 0,0,6.4, fov 72)
@@ -4711,6 +4757,23 @@ window.chiOff=()=>{if(!on)return;on=false;cancelAnimationFrame(raf);raf=0;an=nul
 })();
 // la pagina può essere già aperta (indirizzo #chi-siamo) prima che questo file sia letto
 if(!document.getElementById('pChi').hidden&&window.chiOn)window.chiOn();
+
+// ===== finestre strette (richiesta di Viola 20/12/2026): i titoli Druk su una riga non devono uscire dallo schermo.
+// Si calcola un unico fattore per Chi siamo e uno per le prime tappe di Partecipa (la riga più lunga deve stare tra i margini)
+// e lo si applica sia ai titoli (120 px × fattore) sia ai testi sotto (--fk), così tutto rimpicciolisce insieme e le proporzioni restano.
+(function(){
+  const mc=document.createElement('canvas').getContext('2d');
+  const righe=h=>{const L=[''];h.childNodes.forEach(n=>{if(n.nodeName==='BR')L.push('');else L[L.length-1]+=n.textContent;});return L.map(t=>t.trim().toUpperCase()).filter(Boolean);};
+  function fattore(sel){const fam=getComputedStyle(document.documentElement).getPropertyValue('--flogo')||'Impact';mc.font='900 120px '+fam;
+    const mg=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mg'))||16;let w=0;
+    document.querySelectorAll(sel).forEach(h=>righe(h).forEach(t=>{w=Math.max(w,mc.measureText(t).width);}));
+    return w?Math.min(1,(innerWidth-2*mg)/(w*1.02)):1;}
+  function adatta(){const c=document.getElementById('pChi'),p=document.getElementById('pPart');
+    if(c)c.style.setProperty('--fk',fattore('#pChi .cpg h1,#pChi .cpg h2').toFixed(4));
+    if(p)p.style.setProperty('--fk',fattore('#pPart .pq h1').toFixed(4));}
+  addEventListener('resize',adatta);(document.fonts&&document.fonts.ready||Promise.resolve()).then(adatta);adatta();
+  new MutationObserver(adatta).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});
+})();
 
 requestAnimationFrame(tick);
 })();

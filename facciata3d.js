@@ -1,5 +1,5 @@
 /* Home: facciata del Macao come nuvola di punti con leggero effetto di profondita'.
-   Muovi il mouse (o trascina / inclina il telefono) per guardare di lato, di pochissimo. */
+   Muovi il mouse (o trascina col dito sul telefono): la facciata segue il puntatore. */
 (function(){
 const home=document.getElementById('home'),img=document.getElementById('homeImg');
 if(!home)return;
@@ -81,9 +81,12 @@ function limiti(asp){if(asp===limA)return;limA=asp;const g=asp+0.1,n=ANG.length-
   if(lo>hi)lo=hi=(lo+hi)/2;LIM=[lo,hi];}
 const inLim=(v,m)=>{const a=LIM[0]+m,b=LIM[1]-m;return a>b?(a+b)/2:Math.max(a,Math.min(b,v));};
 addEventListener('pointerdown',e=>{if(e.button>0)return;drag=true;lx=e.clientX;ly=e.clientY;});
-addEventListener('pointermove',e=>{if(!drag||!started)return;lastMv=performance.now();tx=inLim(inLim(tx,0)+(e.clientX-lx)*5.75/innerWidth,0);ty=Math.max(-1.8,Math.min(1.2,ty+(e.clientY-ly)*5.6/innerHeight));lx=e.clientX;ly=e.clientY;});
+addEventListener('pointermove',e=>{if(!started)return;
+  if(e.pointerType==='mouse'){   // col mouse la facciata segue il puntatore, senza cliccare (richiesta di Viola 20/12/2026): sinistra-destra = gira entro i limiti, su-giù = inclina un po'
+    conMouse=true;lastMv=performance.now();const m=(LIM[0]+LIM[1])/2,r=(LIM[1]-LIM[0])/2*.85;tx=inLim(m+(e.clientX/innerWidth*2-1)*r,0);ty=Math.max(-1.8,Math.min(1.2,(e.clientY/innerHeight*2-1)*1.2));lx=e.clientX;ly=e.clientY;return;}
+  if(!drag)return;lastMv=performance.now();tx=inLim(inLim(tx,0)+(e.clientX-lx)*5.75/innerWidth,0);ty=Math.max(-1.8,Math.min(1.2,ty+(e.clientY-ly)*5.6/innerHeight));lx=e.clientX;ly=e.clientY;});
 addEventListener('pointerup',()=>{drag=false});addEventListener('pointercancel',()=>{drag=false});
-let _pt=0,xtra=0,odd=false;
+let _pt=0,xtra=0,odd=false,conMouse=false;   // conMouse: si usa il mouse, quindi niente oscillazione da sola (la facciata resta dove punta il mouse)
 function frame(t){const _dt=_pt?Math.min(0.1,(t-_pt)/1000):0;_pt=t;if(started&&(drag||performance.now()-lastMv<400))xtra+=_dt*3.5;
   requestAnimationFrame(frame);
   document.body.classList.toggle('facdrag',started&&!home.classList.contains('out'));
@@ -94,7 +97,7 @@ function frame(t){const _dt=_pt?Math.min(0.1,(t-_pt)/1000):0;_pt=t;if(started&&(
   const dpr=Math.min(devicePixelRatio||1,2),W=Math.round(innerWidth*dpr),H=Math.round(innerHeight*dpr);
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
   const s=(t-t0)/1000,idle=Math.min(1,Math.max(0,1-Math.hypot(tx,ty)*4));
-  swW+=((drag||performance.now()-lastMv<1500?0:1)-swW)*0.012;limiti(W/H);const am=Math.min(OSC,(LIM[1]-LIM[0])/2),ax=pg?inLim(0,am)+Math.sin(s*0.2)*am:started?inLim(tx,swW*am)+swW*Math.sin(s*0.2)*am:inLim(0,am);if(cx===null)cx=ax;const ay=pg?Math.sin(s*0.13+1.0)*0.22:started?Math.max(-1.8,Math.min(1.2,ty+swW*Math.sin(s*0.13+1.0)*0.22)):0;   // fermo: oscilla piano; click e trascina per ruotare
+  swW+=((conMouse||drag||performance.now()-lastMv<1500?0:1)-swW)*0.012;limiti(W/H);const am=Math.min(OSC,(LIM[1]-LIM[0])/2),ax=pg?inLim(0,am)+Math.sin(s*0.2)*am:started?inLim(tx,swW*am)+swW*Math.sin(s*0.2)*am:inLim(0,am);if(cx===null)cx=ax;const ay=pg?Math.sin(s*0.13+1.0)*0.22:started?Math.max(-1.8,Math.min(1.2,ty+swW*Math.sin(s*0.13+1.0)*0.22)):0;   // fermo: oscilla piano; click e trascina per ruotare
   cx+=(ax-cx)*0.025;cy+=(ay-cy)*0.025;
   gl.viewport(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.uniform3fv(L('ctr'),[ctr[0]+cx*PAN+CAMX,ctr[1],ctr[2]+CAMZ]);gl.uniform2f(L('yp'),BASEYAW-cx*MAXYAW,PITCH0+BASEPITCH+cy*MAXPITCH);

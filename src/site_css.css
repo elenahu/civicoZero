@@ -818,3 +818,6 @@ body #logo:hover,body.rnav #logo:hover,body.map #logo:hover,body.mnav.mfocus #lo
    --grigio (#121212) fondo del sito, titolo del contenuto aperto, veli e ombre (50% sopra la scena, 70% ombra dei testi)
    --rosso   attivo / scelto / hover, bordi dei campi, parole in evidenza; 20% = hover dei campi e del riquadro di caricamento */
 :root{--bianco:#fff;--grigio-chiaro:#808080;--velo:rgba(18,18,18,.5);--rosso-20:rgba(197,10,10,.2)}
+
+/* cambiando stanza la barra resta: si oscura solo lo spazio (Viola 20/12/2026) */
+body:has(#fade.on) #bar{z-index:41}

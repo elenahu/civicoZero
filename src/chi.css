@@ -40,3 +40,17 @@
 /* Figma: 15 px dalla linea di base del Druk alle maiuscole del Monument (misurato: con 4 px erano 23); testo su tre righe, a capo bilanciato; tutto un po' più su (+16) */
 .cpg .chis{margin-top:-4.4px!important;max-width:29em!important;text-wrap:balance!important}
 .cpg:not(.c0){bottom:calc(var(--mg) + 16px)}
+
+/* finestre strette (Viola 20/12/2026): titoli e testi rimpiccioliscono insieme (--fk calcolato in chi.js), niente più righe tagliate */
+@media (min-width:701px){
+  .cpg h1,.cpg h2,.pg .pq h1{font-size:calc(120px*var(--fk,1))!important}
+  .cpg .chis{font-size:max(12px,min(calc(35px*var(--fk,1)),3.889vh))!important;margin-top:calc(-4.4px*var(--fk,1))!important}
+  .cpg:not(.c0){bottom:calc(var(--mg) + 16px*var(--fk,1))}
+}
+@media (min-width:701px){
+  /* titoli a più righe di Partecipa («In quale centro sociale…», «In quale stanza…», «Inviato»): stesse proporzioni dei titoli su una riga */
+  #pPart .pt,#pPart .p6 h1{font-size:calc(120px*var(--fk,1))!important;width:calc(791px*var(--fk,1))!important}
+}
+
+/* parole in evidenza nei testi Monument (Viola 20/12/2026): la stessa banda rossa del claim (.hlc), dalle maiuscole alla linea di base */
+.cpg .chis .chu{padding:0 .055em;margin:0 -.055em;background:linear-gradient(var(--rosso),var(--rosso)) no-repeat 0 .179em/100% .861em;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:none}
