@@ -40,7 +40,7 @@ function setRoomNav(r){
   const d=$('nDesc');d.innerHTML='';(DESC[key]||[]).forEach(t=>{const e=document.createElement('div');e.textContent=t;d.appendChild(e);});
   const list=roomsOf(r.floorKey),i=list.indexOf(r),nx=list.length>1?list[(i+1)%list.length]:null;
   const b=$('nNext');b.hidden=true;
-  rn={r,openF:!!window.archOpen&&rn.openF,openR:!!window.archOpen&&rn.openR,sel:null};rnSeen=new Set();renderRNav();
+  rn={r,openF:!!window.archOpen&&rn.openF,openR:!!window.archOpen&&rn.openR,sel:null};renderRNav();   // senza azzerare rnSeen: i bottoni già nella barra restano, non ricompaiono (Viola 20/12/2026)
 }
 // --- barra interna: Macao / Archivio; sotto, piano e stanza (cliccando si aprono tutti i piani o tutte le stanze del piano) ---
 // transizione "smart animate" (Figma 1427:1674 -> 1427:1485): i bottoni già presenti scorrono nella nuova posizione, i nuovi compaiono in dissolvenza; .3s ease-out
@@ -122,7 +122,7 @@ function _renderRNav(){
   if(map&&!inA)return;
   const r=map?null:rn.r;if(!r&&!inA)return;
   const curF=r?r.floorKey:null,curR=r?rKey(r):null,af=window.archFilter;
-  const showF=rn.sel||(inA&&af&&af.floor)||curF;
+  const showF=rn.sel||(!inA&&rn.va?rn.va.floorKey:null)||(inA&&af&&af.floor)||curF;   // rn.va: stanza appena cliccata, in arrivo
   const close=()=>{rn.sel=null;renderRNav();};
   const filtra=f=>{if(window.archItem)window.archBack();window.archFilter=f||(r?{all:true,floor:null,room:null}:null);window.archRepick&&window.archRepick();rn.sel=null;renderRNav();};
   rFloors().forEach(f=>{
@@ -135,10 +135,12 @@ function _renderRNav(){
     if(f.key===showF){
       const row=document.createElement('div');row.className='mrow';const seen=new Set();
       roomsOf(f.key).forEach(rr=>{const nm=roomName(rr);if(seen.has(nm))return;seen.add(nm);const k=rKey(rr);
-        const on=inA?(!!af&&!af.all&&af.room===k):(!rn.sel&&f.key===curF&&k===curR);
+        const on=inA?(!!af&&!af.all&&af.room===k):rn.va?rr===rn.va:(!rn.sel&&f.key===curF&&k===curR);
         row.appendChild(rBtn('mr nr',nm,on,()=>{
           if(inA){if(on){filtra({floor:f.key,room:null});return;}filtra({floor:f.key,room:k});if(r&&k!==curR)enterDirect(rr);return;}
-          close();if(rr!==rn.r)enterDirect(rr);}));});
+          if(rr===rn.r){close();return;}
+          // la barra resta sulla stanza scelta mentre ci si va (Viola 20/12/2026: niente giro dalla stanza di prima)
+          rn.va=rr;rn.sel=null;renderRNav();enterDirect(rr).finally(()=>{if(rn.va===rr){rn.va=null;renderRNav();}});}));});
       g.appendChild(row);
       if(inA&&window.archItem)renderItem(g);
       else if(!inA&&f.key===curF&&window.evOpen&&window.evRows)window.evRows(g);

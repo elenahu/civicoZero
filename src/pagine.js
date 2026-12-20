@@ -108,7 +108,7 @@ function disegna(){
    if(L._y!==y){L._y=y;const hb=y+L.parentNode.clientHeight;for(const b of L.children)b.classList.toggle('su',b.offsetTop+b.offsetHeight*.2<y||b.offsetTop+b.offsetHeight*.8>hb);}}   // in fondo anche: solo righe intere, niente dissolvenza
   $('pMod').style.transform='translate3d(0,'+-(w.a===5?w.q*sMod:w.a<5?0:sMod)+'px,0)';
   $('pGr').style.opacity=w.a===0?ss(.3,1,t):w.a===1?1:w.a===2?1-ss(.1,.7,t):0;
-  $('pScr').style.opacity=w.a===0?(w.b==null?1:t<.5?1-ss(0,.25,t):ss(.8,1,t)):w.a===1?1:w.a===2?(w.b==null?1:1-ss(0,.25,t)):0;   // "Scorri per continuare" fino al centro sociale (niente Inizia)
+  $('pScr').style.opacity=w.a===0?(w.b==null?1:1-ss(0,.25,t)):0;   // "Scorri per continuare" solo nella prima tappa, come in Chi siamo (Viola 20/12/2026)
   metti(AV,w.b==null?(w.a===5?1:0):v(5),0);   // solo Invia nel modulo: centro sociale e stanza vanno avanti da soli appena scelti (richiesta di Elena), niente Avanti
   if(p!==passo){passo=p;avanti();if(p===4)etichette();if(p===5)dettagli();}
 }
@@ -217,7 +217,7 @@ const rad=Math.PI/180,LARGA=()=>1+.5*Math.max(0,1.45/(innerWidth/innerHeight)-1)
 function stato(k){
   // fa, fx, fs = facciata dell'intro: comparsa, esplosione, polvere come nella home
   const st=S.stanza&&conStanze()?ETI.find(e=>e.k===S.stanza):null,fac={m:0,s:1,f:0,l:1,x:0,y:0,z:6,d:58,yaw:-74,pit:14,fov:34,sh:.1,fa:0,fx:1,fs:1};
-  if(k===1)return{...fac,fa:.3,fx:.6,fs:.7};   // Figma 2131:1685: la polvere comincia a raccogliersi
+  if(k===1)return{...fac,fa:.65,fx:.4,fs:.45};   // Figma 2131:1685: la polvere comincia a raccogliersi (più particelle, Viola 20/12/2026: si vede meglio il passaggio verso la facciata)
   if(k===2)return{...fac,fa:1,fx:0,fs:0};
   if(k===0||k===3)return fac;
   const map={...fac,m:1,s:0,f:1,x:0,y:0,z:6.4,d:33.5*1.35*LARGA(),yaw:-53.6,pit:45.2,fov:72,sh:0,fs:0};   // = Mappa Macao (build.py: camera 14,-19,30.2 verso 0,0,6.4; fov 72)   // stessa inquadratura di Mappa Macao (resetView in sala_base: camera 55,-70,46 verso 0,0,6.4, fov 72)

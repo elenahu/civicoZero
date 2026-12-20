@@ -124,3 +124,20 @@ window.chiOff=()=>{if(!on)return;on=false;cancelAnimationFrame(raf);raf=0;an=nul
 })();
 // la pagina può essere già aperta (indirizzo #chi-siamo) prima che questo file sia letto
 if(!document.getElementById('pChi').hidden&&window.chiOn)window.chiOn();
+
+// ===== finestre strette (richiesta di Viola 20/12/2026): i titoli Druk su una riga non devono uscire dallo schermo.
+// Si calcola un unico fattore per Chi siamo e uno per le prime tappe di Partecipa (la riga più lunga deve stare tra i margini)
+// e lo si applica sia ai titoli (120 px × fattore) sia ai testi sotto (--fk), così tutto rimpicciolisce insieme e le proporzioni restano.
+(function(){
+  const mc=document.createElement('canvas').getContext('2d');
+  const righe=h=>{const L=[''];h.childNodes.forEach(n=>{if(n.nodeName==='BR')L.push('');else L[L.length-1]+=n.textContent;});return L.map(t=>t.trim().toUpperCase()).filter(Boolean);};
+  function fattore(sel){const fam=getComputedStyle(document.documentElement).getPropertyValue('--flogo')||'Impact';mc.font='900 120px '+fam;
+    const mg=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mg'))||16;let w=0;
+    document.querySelectorAll(sel).forEach(h=>righe(h).forEach(t=>{w=Math.max(w,mc.measureText(t).width);}));
+    return w?Math.min(1,(innerWidth-2*mg)/(w*1.02)):1;}
+  function adatta(){const c=document.getElementById('pChi'),p=document.getElementById('pPart');
+    if(c)c.style.setProperty('--fk',fattore('#pChi .cpg h1,#pChi .cpg h2').toFixed(4));
+    if(p)p.style.setProperty('--fk',fattore('#pPart .pq h1').toFixed(4));}
+  addEventListener('resize',adatta);(document.fonts&&document.fonts.ready||Promise.resolve()).then(adatta);adatta();
+  new MutationObserver(adatta).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});
+})();

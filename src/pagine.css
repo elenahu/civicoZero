@@ -452,3 +452,30 @@ svg.ar{overflow:visible}
 @media (max-width:700px){.pg .pq h1{font-size:13vw!important}}
 /* in basso ma sopra a "Scorri per continuare" (32 tra i due), che in Partecipa resta per andare avanti */
 .pg .pq{padding-bottom:calc(65px*var(--bk,1) + 32px)!important}
+
+/* lista dei centri di Partecipa: la banda rossa dell'hover è alta come i bottoni (0,9333 em) e finisce sulla linea di base (Viola 20/12/2026) */
+#pLista button{height:max(calc(23*var(--k)),1.44em)!important}   /* righe mai più strette del testo, anche a finestra stretta */
+#pLista button::before{top:auto!important;height:.9333em!important;bottom:calc(50% - .406em)!important}
+
+/* "Scorri per continuare" solo nella prima tappa (Viola 20/12/2026); le tre domande restano tutte alla stessa altezza, quella della prima */
+
+/* campi da compilare tutti uguali (Viola 20/12/2026): una barra grigia come i bottoni a riposo (dalle maiuscole alla linea di base),
+   testo e segnaposto bianchi; all'hover e mentre si scrive il bordo rosso (1 px, disegnato con lo sfondo come prima). Vale per la ricerca dei centri e per Ricostruisci. */
+.pse{border:0!important;height:1.4em!important;font-size:var(--t);padding:0 .15em!important;align-items:center!important;color:#fff!important;transition:none!important;
+  --bt:calc(.28em - 1px);--bh:calc(.77em + 2px);background:linear-gradient(#808080,#808080) 0 .28em/100% .77em no-repeat!important}
+.pse input{height:1.4em!important;line-height:normal!important}
+.pse svg{margin-bottom:0!important}
+.pfb input[type=text]{background:linear-gradient(#808080,#808080) 0 .28em/100% .77em no-repeat!important}
+.pfb textarea{background:linear-gradient(#808080,#808080) 0 .23em/100% 2.07em no-repeat!important;background-attachment:local!important}
+.pse:hover,.pse:focus-within,.pfb input[type=text]:hover,.pfb input[type=text]:focus{background:linear-gradient(var(--rosso),var(--rosso)) 0 var(--bt)/100% 1px no-repeat,linear-gradient(var(--rosso),var(--rosso)) 0 1.05em/100% 1px no-repeat,
+    linear-gradient(var(--rosso),var(--rosso)) 0 var(--bt)/1px var(--bh) no-repeat,linear-gradient(var(--rosso),var(--rosso)) 100% var(--bt)/1px var(--bh) no-repeat,
+    linear-gradient(#808080,#808080) 0 .28em/100% .77em no-repeat!important}
+.pfb textarea:hover,.pfb textarea:focus{background:linear-gradient(var(--rosso),var(--rosso)) 0 var(--bt)/100% 1px no-repeat,linear-gradient(var(--rosso),var(--rosso)) 0 2.3em/100% 1px no-repeat,
+    linear-gradient(var(--rosso),var(--rosso)) 0 var(--bt)/1px var(--bh) no-repeat,linear-gradient(var(--rosso),var(--rosso)) 100% var(--bt)/1px var(--bh) no-repeat,
+    linear-gradient(#808080,#808080) 0 .23em/100% 2.07em no-repeat!important;background-attachment:local!important}
+.pse input::placeholder,.pfb input::placeholder,.pfb textarea::placeholder{color:#fff!important;opacity:1!important}
+
+/* riquadro di caricamento grigio come i campi (Viola 20/12/2026): testi bianchi, bordo rosso all'hover e mentre si trascina un file */
+.pdr{border:1px solid transparent!important;background:#808080!important;transition:border-color var(--t1) var(--ez)!important}
+.pdr:hover,.pdr.on,.pdr:focus-within{background:#808080!important;border-color:var(--rosso)!important}
+.pdr small,.pdr i{color:#fff!important}
