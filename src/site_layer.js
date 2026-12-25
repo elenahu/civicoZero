@@ -394,7 +394,7 @@ const voiceOn=()=>!!(introAudio&&!introAudio.paused&&!introAudio.ended);
 // per aggiungere una stanza: file in intro/ e una riga qui; senza voce il testo va a tempo come prima
 const ROOM_VOICE={salone:{src:'intro/salone.m4a',t:[0,8.75],end:10.8},riunioni:{src:'intro/riunioni.m4a',t:[0],end:8.4},
   cinema:{src:'intro/cinema.m4a',t:[0],end:7.8},lettura:{src:'intro/lettura.m4a',t:[0],end:11.3},freeshop:{src:'intro/freeshop.m4a',t:[0],end:18.8},soffitta:{src:'intro/soffitta.m4a',t:[0],end:8.6},
-  palestra:{src:'intro/palestra.m4a',t:[0],end:11.3}};
+  palestra:{src:'intro/palestra.m4a',t:[0,6.0],end:11.3}};
 const voiceUrl={};
 // scaricato intero (blob): così si può saltare nel file anche con i server senza Range
 const loadVoice=k=>voiceUrl[k]||(voiceUrl[k]=fetch(ROOM_VOICE[k].src,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>URL.createObjectURL(b)).catch(()=>ROOM_VOICE[k].src));
@@ -559,7 +559,7 @@ async function enterDirect(r){
 function hoverTick(dt){
   if(candR!==hovR){candT+=dt;if(candT>(candR?0.18:0.35))commitHov(candR);}
   orbit.autoRotate=(mode==='edificio'&&!window.archOpen&&!orbDown&&(!hovR||navHov)&&!camTw&&$('rc').hidden);
-  const k=1-Math.exp(-dt*3.5),ed=mode==='edificio';
+  const k=1-Math.exp(-dt*3.5),ed=mode==='edificio'&&!window.__partiDentro;   // modalità foto/video: nessuna stanza attenuata
   if(camTw){camTw.t=Math.min(1,camTw.t+dt/(camTw.d||0.9));const e=camTw.t*camTw.t*(3-2*camTw.t);
     camera.position.lerpVectors(camTw.p0,camTw.p1,e);orbit.target.lerpVectors(camTw.t0,camTw.t1,e);orbit.update();if(camTw.t>=1)camTw=null;}
   const inHov=r=>ed&&hovR&&hovG.includes(r);

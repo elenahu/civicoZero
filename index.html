@@ -1440,6 +1440,10 @@ svg.ar{overflow:visible}
 #pLista button::before{top:auto!important;height:.9333em!important;bottom:calc(50% - .406em)!important}
 
 /* "Scorri per continuare" solo nella prima tappa (Viola 20/12/2026); le tre domande restano tutte alla stessa altezza, quella della prima */
+/* tutte e tre le domande: margine in basso uguale a Chi siamo, anche la prima (richiesta di Elena 21/12/2026);
+   l'altezza vera (sopra a "Scorri per continuare") è in fondo a chi.css */
+.pg .pq{padding-bottom:calc(var(--mg) + 16px)!important}
+@media (min-width:701px){.pg .pq{padding-bottom:calc(var(--mg) + 16px*var(--fk,1))!important}}
 
 /* campi da compilare tutti uguali (Viola 20/12/2026): una barra grigia come i bottoni a riposo (dalle maiuscole alla linea di base),
    testo e segnaposto bianchi; all'hover e mentre si scrive il bordo rosso (1 px, disegnato con lo sfondo come prima). Vale per la ricerca dei centri e per Ricostruisci. */
@@ -1517,6 +1521,13 @@ svg.ar{overflow:visible}
 
 /* parole in evidenza nei testi Monument (Viola 20/12/2026): la stessa banda rossa del claim (.hlc), dalle maiuscole alla linea di base */
 .cpg .chis .chu{padding:0 .055em;margin:0 -.055em;background:linear-gradient(var(--rosso),var(--rosso)) no-repeat 0 .179em/100% .861em;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:none}
+
+/* "Scorri per continuare" tutti alla stessa altezza (intro, home, Chi siamo, Partecipa; richiesta di Elena 21/12/2026): --scr-b dal fondo.
+   I titoli in basso di Chi siamo e Partecipa stanno sopra alla scritta, alla stessa altezza tra loro: --tit-b (= scritta + 28 di spazio) */
+:root{--scr-b:calc(28px*var(--bk,1));--tit-b:calc(var(--scr-b) + 42px*var(--bk,1))}
+#intro .iscr,#cover .iscr,.pg .iscr,.cscr{bottom:var(--scr-b)!important}
+.cpg:not(.c0){bottom:var(--tit-b)!important}
+.pg .pq{padding-bottom:var(--tit-b)!important}
 </style>
 </head>
 <body class="nobar">
@@ -2528,7 +2539,7 @@ let warm=0;const homeEl=document.getElementById('home');
 function hidden3d(){if(!homeEl||homeEl.classList.contains('out')||!siteReady)return false;return ++warm>20;}
 function tick(now){
   requestAnimationFrame(tick);uT.value=performance.now()/1000;
-  const dt=Math.min(0.05,(now-last)/1000);last=now;uFine.value=(mode==='walk')?0.5:0;
+  const dt=Math.min(0.05,(now-last)/1000);last=now;const PD=!!window.__partiDentro;uFine.value=(mode==='walk'||PD)?0.5:0;   // PD: modalità foto/video, particelle come dentro anche da fuori
   if(mode==='walk'){
     const sp=0.7*((keys.ShiftLeft||keys.ShiftRight)?2.6:1)*dt;
     const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)+tF;
@@ -2544,8 +2555,8 @@ function tick(now){
     }
   }else orbit.update();
   const dist=mode==='edificio'?camera.position.distanceTo(orbit.target):0;
-  const x=Math.max(0,Math.min(1,(dist-22)/60));const sf=mode==='edificio'?x*x*(3-2*x):0;
-  uSoft.value=sf;uEd.value=mode==='edificio'?1:0;{const ge=mode==='edificio'?Math.round((0.4+0.6*sf)*10)/10:1;if(ge!==gEd){gEd=ge;for(const k in rooms)applyRoom(rooms[k]);}}const tr=sf>0.03;
+  const x=Math.max(0,Math.min(1,(dist-22)/60));const sf=(mode==='edificio'&&!PD)?x*x*(3-2*x):0;
+  uSoft.value=sf;uEd.value=(mode==='edificio'&&!PD)?1:0;{const ge=(mode==='edificio'&&!PD)?Math.round((0.4+0.6*sf)*10)/10:1;if(ge!==gEd){gEd=ge;for(const k in rooms)applyRoom(rooms[k]);}}const tr=sf>0.03;
   const lod=1-0.92*sf;if(Math.abs(lod-gLod)>0.03||(lod===1&&gLod!==1)){gLod=lod;for(const k in rooms)applyRoom(rooms[k]);}
   if(tr!==lastTr){lastTr=tr;for(const m of allMats){m.transparent=tr;m.depthWrite=!tr;m.needsUpdate=true;}}
   {const dr=!hidden3d()&&!window.pgOpen&&(window.__ridisegna||!(window.archOpen&&!window.archFly&&(window.archHover||window.archHold)));window.__ridisegna=false;if(dr)renderer.render(scene,camera);window.__subLum&&window.__subLum(dr);}
@@ -2957,7 +2968,7 @@ const voiceOn=()=>!!(introAudio&&!introAudio.paused&&!introAudio.ended);
 // per aggiungere una stanza: file in intro/ e una riga qui; senza voce il testo va a tempo come prima
 const ROOM_VOICE={salone:{src:'intro/salone.m4a',t:[0,8.75],end:10.8},riunioni:{src:'intro/riunioni.m4a',t:[0],end:8.4},
   cinema:{src:'intro/cinema.m4a',t:[0],end:7.8},lettura:{src:'intro/lettura.m4a',t:[0],end:11.3},freeshop:{src:'intro/freeshop.m4a',t:[0],end:18.8},soffitta:{src:'intro/soffitta.m4a',t:[0],end:8.6},
-  palestra:{src:'intro/palestra.m4a',t:[0],end:11.3}};
+  palestra:{src:'intro/palestra.m4a',t:[0,6.0],end:11.3}};
 const voiceUrl={};
 // scaricato intero (blob): così si può saltare nel file anche con i server senza Range
 const loadVoice=k=>voiceUrl[k]||(voiceUrl[k]=fetch(ROOM_VOICE[k].src,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>URL.createObjectURL(b)).catch(()=>ROOM_VOICE[k].src));
@@ -3122,7 +3133,7 @@ async function enterDirect(r){
 function hoverTick(dt){
   if(candR!==hovR){candT+=dt;if(candT>(candR?0.18:0.35))commitHov(candR);}
   orbit.autoRotate=(mode==='edificio'&&!window.archOpen&&!orbDown&&(!hovR||navHov)&&!camTw&&$('rc').hidden);
-  const k=1-Math.exp(-dt*3.5),ed=mode==='edificio';
+  const k=1-Math.exp(-dt*3.5),ed=mode==='edificio'&&!window.__partiDentro;   // modalità foto/video: nessuna stanza attenuata
   if(camTw){camTw.t=Math.min(1,camTw.t+dt/(camTw.d||0.9));const e=camTw.t*camTw.t*(3-2*camTw.t);
     camera.position.lerpVectors(camTw.p0,camTw.p1,e);orbit.target.lerpVectors(camTw.t0,camTw.t1,e);orbit.update();if(camTw.t>=1)camTw=null;}
   const inHov=r=>ed&&hovR&&hovG.includes(r);
@@ -4249,7 +4260,7 @@ async function evSet(on){
   if(EV.pend||EV.fail)return;
   if(on){EV.pend=true;try{await evBuild();}catch(e){EV.fail=true;console.error(e);}EV.pend=false;
     const sal=SAL();if(EV.fail||!sal||!evWant())return;
-    if(EV.g.parent!==sal.g)sal.g.add(EV.g);EV.g.visible=true;}
+    if(EV.g.parent!==sal.g)sal.g.add(EV.g);EV.g.visible=!window.__senzaEventi;}   // modalità video: niente finestre dei contenuti
   EV.on=on;
   if(!on){EV.solo=EV.sel=null;evHover(null);evUnfocus();}
 }

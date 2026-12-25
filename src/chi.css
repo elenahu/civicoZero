@@ -54,3 +54,10 @@
 
 /* parole in evidenza nei testi Monument (Viola 20/12/2026): la stessa banda rossa del claim (.hlc), dalle maiuscole alla linea di base */
 .cpg .chis .chu{padding:0 .055em;margin:0 -.055em;background:linear-gradient(var(--rosso),var(--rosso)) no-repeat 0 .179em/100% .861em;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:none}
+
+/* "Scorri per continuare" tutti alla stessa altezza (intro, home, Chi siamo, Partecipa; richiesta di Elena 21/12/2026): --scr-b dal fondo.
+   I titoli in basso di Chi siamo e Partecipa stanno sopra alla scritta, alla stessa altezza tra loro: --tit-b (= scritta + 28 di spazio) */
+:root{--scr-b:calc(28px*var(--bk,1));--tit-b:calc(var(--scr-b) + 42px*var(--bk,1))}
+#intro .iscr,#cover .iscr,.pg .iscr,.cscr{bottom:var(--scr-b)!important}
+.cpg:not(.c0){bottom:var(--tit-b)!important}
+.pg .pq{padding-bottom:var(--tit-b)!important}

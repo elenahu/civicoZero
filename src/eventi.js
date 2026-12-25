@@ -515,7 +515,7 @@ async function evSet(on){
   if(EV.pend||EV.fail)return;
   if(on){EV.pend=true;try{await evBuild();}catch(e){EV.fail=true;console.error(e);}EV.pend=false;
     const sal=SAL();if(EV.fail||!sal||!evWant())return;
-    if(EV.g.parent!==sal.g)sal.g.add(EV.g);EV.g.visible=true;}
+    if(EV.g.parent!==sal.g)sal.g.add(EV.g);EV.g.visible=!window.__senzaEventi;}   // modalità video: niente finestre dei contenuti
   EV.on=on;
   if(!on){EV.solo=EV.sel=null;evHover(null);evUnfocus();}
 }

@@ -898,7 +898,7 @@ let warm=0;const homeEl=document.getElementById('home');
 function hidden3d(){if(!homeEl||homeEl.classList.contains('out')||!siteReady)return false;return ++warm>20;}
 function tick(now){
   requestAnimationFrame(tick);uT.value=performance.now()/1000;
-  const dt=Math.min(0.05,(now-last)/1000);last=now;uFine.value=(mode==='walk')?0.5:0;
+  const dt=Math.min(0.05,(now-last)/1000);last=now;const PD=!!window.__partiDentro;uFine.value=(mode==='walk'||PD)?0.5:0;   // PD: modalità foto/video, particelle come dentro anche da fuori
   if(mode==='walk'){
     const sp=0.7*((keys.ShiftLeft||keys.ShiftRight)?2.6:1)*dt;
     const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)+tF;
@@ -914,8 +914,8 @@ function tick(now){
     }
   }else orbit.update();
   const dist=mode==='edificio'?camera.position.distanceTo(orbit.target):0;
-  const x=Math.max(0,Math.min(1,(dist-22)/60));const sf=mode==='edificio'?x*x*(3-2*x):0;
-  uSoft.value=sf;uEd.value=mode==='edificio'?1:0;{const ge=mode==='edificio'?Math.round((0.4+0.6*sf)*10)/10:1;if(ge!==gEd){gEd=ge;for(const k in rooms)applyRoom(rooms[k]);}}const tr=sf>0.03;
+  const x=Math.max(0,Math.min(1,(dist-22)/60));const sf=(mode==='edificio'&&!PD)?x*x*(3-2*x):0;
+  uSoft.value=sf;uEd.value=(mode==='edificio'&&!PD)?1:0;{const ge=(mode==='edificio'&&!PD)?Math.round((0.4+0.6*sf)*10)/10:1;if(ge!==gEd){gEd=ge;for(const k in rooms)applyRoom(rooms[k]);}}const tr=sf>0.03;
   const lod=1-0.92*sf;if(Math.abs(lod-gLod)>0.03||(lod===1&&gLod!==1)){gLod=lod;for(const k in rooms)applyRoom(rooms[k]);}
   if(tr!==lastTr){lastTr=tr;for(const m of allMats){m.transparent=tr;m.depthWrite=!tr;m.needsUpdate=true;}}
   {const dr=!hidden3d()&&!window.pgOpen&&(window.__ridisegna||!(window.archOpen&&!window.archFly&&(window.archHover||window.archHold)));window.__ridisegna=false;if(dr)renderer.render(scene,camera);window.__subLum&&window.__subLum(dr);}

@@ -458,6 +458,10 @@ svg.ar{overflow:visible}
 #pLista button::before{top:auto!important;height:.9333em!important;bottom:calc(50% - .406em)!important}
 
 /* "Scorri per continuare" solo nella prima tappa (Viola 20/12/2026); le tre domande restano tutte alla stessa altezza, quella della prima */
+/* tutte e tre le domande: margine in basso uguale a Chi siamo, anche la prima (richiesta di Elena 21/12/2026);
+   l'altezza vera (sopra a "Scorri per continuare") è in fondo a chi.css */
+.pg .pq{padding-bottom:calc(var(--mg) + 16px)!important}
+@media (min-width:701px){.pg .pq{padding-bottom:calc(var(--mg) + 16px*var(--fk,1))!important}}
 
 /* campi da compilare tutti uguali (Viola 20/12/2026): una barra grigia come i bottoni a riposo (dalle maiuscole alla linea di base),
    testo e segnaposto bianchi; all'hover e mentre si scrive il bordo rosso (1 px, disegnato con lo sfondo come prima). Vale per la ricerca dei centri e per Ricostruisci. */
